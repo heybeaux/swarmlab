@@ -12071,5 +12071,227 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Synthetic malformed adapter protocol faults, no parameter tuning/holdout use. Source/dist and frozen-harness receipts preserved. No protection against dishonest literal true or production deployment claim."
+  },
+  {
+    "id": "RT-87",
+    "claim": "Malformed start acknowledgements borrowed a rival CAS winner: duplicate execution grants8/12 to0/12 after runtime boolean validation;40/40 fixed scenarios pass.",
+    "experiment": "experiments/97-start-ack-ownership",
+    "spec": "specs/103-start-ack-ownership.md",
+    "runIds": [
+      "sao-mx2yda2o-78487",
+      "sao-mx2yda8p-78504",
+      "sao-mx2yfkrc-80691"
+    ],
+    "tracePaths": [
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.duplicateGrantRate",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.malformedGrantRate",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.malformedOutcomeAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.controlAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.stateAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.rivalAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.probeAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.pairedControlAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.approvalAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.fixtureAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.ownershipAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.scenarioAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.infrastructureFailures",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.duplicateGrantRate",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.malformedGrantRate",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.malformedOutcomeAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.controlAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.stateAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.rivalAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.probeAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.pairedControlAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.approvalAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.fixtureAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.ownershipAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.scenarioAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.infrastructureFailures",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.duplicateGrantRate",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.malformedGrantRate",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.malformedOutcomeAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.controlAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.stateAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.rivalAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.probeAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.pairedControlAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.approvalAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.fixtureAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.ownershipAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.scenarioAccuracy",
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.duplicateGrantRate": {
+        "equals": 0.6666666666666666,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.malformedGrantRate": {
+        "equals": 0.5333333333333333,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.malformedOutcomeAccuracy": {
+        "equals": 0.06666666666666667,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.stateAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.rivalAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.probeAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.approvalAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.scenarioAccuracy": {
+        "equals": 0.3,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.duplicateGrantRate": {
+        "equals": 0.6666666666666666,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.malformedGrantRate": {
+        "equals": 0.5333333333333333,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.malformedOutcomeAccuracy": {
+        "equals": 0.06666666666666667,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.stateAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.rivalAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.probeAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.approvalAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.scenarioAccuracy": {
+        "equals": 0.3,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yda8p-78504.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.duplicateGrantRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.malformedGrantRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.malformedOutcomeAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.stateAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.rivalAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.probeAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.approvalAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/97-start-ack-ownership/runs/sao-mx2yfkrc-80691.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/97-start-ack-ownership/main.mjs && node experiments/97-start-ack-ownership/verify-receipts.mjs",
+    "stackRecommendation": "Require boolean start acknowledgements before interpreting readback; visible started state cannot prove caller ownership.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/104"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic adapter protocol faults, no tuning/holdout use. Preserve both red runs and source/dist manifests. No protection against dishonest literal true or deployment claim."
   }
 ]
