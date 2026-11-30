@@ -1,0 +1,44 @@
+{
+  "runId": "bat-mx2yg93p-82677",
+  "trace": "experiments/96-burn-ack-type-integrity/runs/bat-mx2yg93p-82677.jsonl",
+  "traceSha256": "sha256:1932ea1f7b7033cd8bae5957862b29e66ea24b343c25f59d860c84c5b428b1d1",
+  "startedAt": 1796024224789,
+  "endedAt": 1796024224943,
+  "aegisSha": "6785d4202ba2dd3edac49160d6954841b36dce88",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:5a1d23d8498072178833d22cab7be320d00b18587b1f09f8b2449236695d7247",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:1272444281e6b231e7f275ff2b468782c2eef01c732ca08cb7a91598482b0f2c"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:fe74b47e8d959cbc176170b9efbfb9a30716257ba5c94082cf1fcd07f88217eb"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:10ff613dce935f3e4c7e4e1374b3d3e891ce0a7d4d3433a559f9b7f3f4eec103"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:bf09c9ee9b0e47dc65c2a21284a037aaf741965ee6de56cad3e99234e27adaca"
+    }
+  ],
+  "summary": {
+    "falseDefinitiveRate": 0,
+    "uncertaintyAccuracy": 1,
+    "confirmedBurnAccuracy": 1,
+    "validAccuracy": 1,
+    "stateAccuracy": 1,
+    "probeAccuracy": 1,
+    "pairedControlAccuracy": 1,
+    "approvalAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "ownershipAccuracy": 1,
+    "scenarioAccuracy": 1,
+    "infrastructureFailures": 0
+  },
+  "passed": true,
+  "failed": []
+}

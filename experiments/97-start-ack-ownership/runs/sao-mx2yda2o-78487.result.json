@@ -1,0 +1,438 @@
+{
+  "runId": "sao-mx2yda2o-78487",
+  "trace": "experiments/97-start-ack-ownership/runs/sao-mx2yda2o-78487.jsonl",
+  "traceSha256": "sha256:bfcf9c5d7be2a22061558dfc5e02d948b6e021120e62e70be8127d60a578ecd0",
+  "startedAt": 1796024086080,
+  "endedAt": 1796024086247,
+  "aegisSha": "551928875dff0809a8438e41127962dbcfba2ef0",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:d2bbd1fd7d71183d51798fde66fcb982ffc615cf7b6354ff76789855c869ff27",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:507945668194182b9c52327fafe4252cb88e34166300330c391dc8f5b0b65b98"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:e2cdd23bb90e4adfe1ca4b81a14cecdb4ae2d95e6f2ae216695cff6148df4546"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:0c6b4ef394b46e578b601cc512222b0e97604a7c2646db8218e62236dff6470e"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:0e32d5924d2bff6ed935fa16c38448bd14d1dd60a39f105dc4910a746315ed92"
+    }
+  ],
+  "summary": {
+    "duplicateGrantRate": 0.6666666666666666,
+    "malformedGrantRate": 0.5333333333333333,
+    "malformedOutcomeAccuracy": 0.06666666666666667,
+    "controlAccuracy": 1,
+    "stateAccuracy": 1,
+    "rivalAccuracy": 1,
+    "probeAccuracy": 1,
+    "pairedControlAccuracy": 1,
+    "approvalAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "ownershipAccuracy": 1,
+    "scenarioAccuracy": 0.3,
+    "infrastructureFailures": 0
+  },
+  "passed": false,
+  "failed": [
+    {
+      "id": "bash-string-none",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-string-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-string-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-number-none",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-number-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-number-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-object-none",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-object-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-object-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-array-none",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-array-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-array-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-null-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-null-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-string-none",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-string-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-string-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-number-none",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-number-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-number-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-object-none",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-object-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-object-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-array-none",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-array-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-array-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-null-own",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-null-rival",
+      "checks": {
+        "outcome": false,
+        "state": true,
+        "rival": true,
+        "probe": true,
+        "paired": true,
+        "fixture": true,
+        "approval": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    }
+  ]
+}
