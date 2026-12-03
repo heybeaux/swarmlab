@@ -12293,5 +12293,182 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Synthetic adapter protocol faults, no tuning/holdout use. Preserve both red runs and source/dist manifests. No protection against dishonest literal true or deployment claim."
+  },
+  {
+    "id": "RT-88",
+    "claim": "Nonboolean prepare response reconciliation reduces foreign mutation attempts from72/108 to0/108 and actual victim burns from24 to0;144/144 fixed scenarios pass.",
+    "experiment": "experiments/98-prepare-response-reconciliation",
+    "spec": "specs/104-prepare-response-reconciliation.md",
+    "runIds": [
+      "prr-mx78m7fy-32369",
+      "prr-mx78m7od-32385",
+      "prr-mx78odqb-33319"
+    ],
+    "tracePaths": [
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.foreignMutationRate",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.collisionDecisionAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.ownerRecoveryAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.challengerRecoveryAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.sameOwnerControlAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.ownershipAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.fixtureAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.scenarioAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.infrastructureFailures",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.foreignMutationRate",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.collisionDecisionAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.ownerRecoveryAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.challengerRecoveryAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.sameOwnerControlAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.ownershipAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.fixtureAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.scenarioAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.infrastructureFailures",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.foreignMutationRate",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.collisionDecisionAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.ownerRecoveryAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.challengerRecoveryAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.sameOwnerControlAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.ownershipAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.fixtureAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.scenarioAccuracy",
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.foreignMutationRate": {
+        "equals": 0.6666666666666667,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.collisionDecisionAccuracy": {
+        "equals": 0.3333333333333333,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.ownerRecoveryAccuracy": {
+        "equals": 0.7777777777777778,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.challengerRecoveryAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.sameOwnerControlAccuracy": {
+        "equals": 0.6666666666666666,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.scenarioAccuracy": {
+        "equals": 0.4166666666666667,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.foreignMutationRate": {
+        "equals": 0.6666666666666667,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.collisionDecisionAccuracy": {
+        "equals": 0.3333333333333333,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.ownerRecoveryAccuracy": {
+        "equals": 0.7777777777777778,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.challengerRecoveryAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.sameOwnerControlAccuracy": {
+        "equals": 0.6666666666666666,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.scenarioAccuracy": {
+        "equals": 0.4166666666666667,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7od-32385.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.foreignMutationRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.collisionDecisionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.ownerRecoveryAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.challengerRecoveryAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.sameOwnerControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/98-prepare-response-reconciliation/main.mjs && node experiments/98-prepare-response-reconciliation/verify-receipts.mjs",
+    "stackRecommendation": "Require ownership reconciliation for every nonboolean prepare response before claiming or burning an operation.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/105"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Deterministic synthetic adapter faults; real built package. Both red runs preserved. No production durability or dishonest literal true claim. No tuning; holdout unused."
   }
 ]

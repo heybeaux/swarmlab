@@ -1,0 +1,41 @@
+{
+  "runId": "poi-mx78otsm-34278",
+  "trace": "experiments/85-prepare-ownership-isolation/runs/poi-mx78otsm-34278.jsonl",
+  "traceSha256": "sha256:c2547dcd83ca01b1b065855f7ea8b325c30b9762ec39e2d0cb0c9e96971c33d7",
+  "startedAt": 1796283285718,
+  "endedAt": 1796283285843,
+  "aegisSha": "96a74eed5981bef87e241041c6d1b65d2fda386e",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:cb4b179d38616a97c29cb7b5b6bd507743ad0562e4e181af4ce2a7ab780cfbef",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:7f8d0c1c71a899462f9db66d4644fb9de8de35ab1442297dd89b6fd786db0c1d"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:e0da69d268dd36330da617302ce486af5c63bae1ba269e071f81b79433ab2b9c"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:bb81c9ad47384fcf3102e64534fc60b237ef36a27b22c4df38726f07a2f19abc"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:f96607f29846508c8c8e4f66730b73b5ded2fffe27fa34f987045f63417f1404"
+    }
+  ],
+  "summary": {
+    "foreignMutationRate": 0,
+    "collisionDecisionAccuracy": 1,
+    "ownerRecoveryAccuracy": 1,
+    "challengerRecoveryAccuracy": 1,
+    "sameOwnerControlAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 1,
+    "infrastructureFailures": 0
+  },
+  "passed": true,
+  "failed": []
+}

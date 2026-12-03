@@ -1,0 +1,1219 @@
+{
+  "runId": "prr-mx78m7fy-32369",
+  "trace": "experiments/98-prepare-response-reconciliation/runs/prr-mx78m7fy-32369.jsonl",
+  "traceSha256": "sha256:1ad803a1421c020c8b65540a4531a0039017a8d2e357f4dde9f47b2132d56aa6",
+  "startedAt": 1796283163438,
+  "endedAt": 1796283163693,
+  "aegisSha": "63e220db990d86f003a709c451f3b161ddf288d1",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:bf78cf80c945ce4c8e8af64d0f5436b3b2c91d0667e3f8eea091cb5a09c1b7df",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:3d05d1e696bd27a5022cb654fe6fcefa8f763767f1cc66f8f14b890eb8a95348"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:c2bfbafade7450cf0ce6aef282e0ad58cb0b0089e348fcc7be60bd52f11a5d38"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:6ea81bc616dcd9d2b475f33ec13dd58b611fb7cbaa00e0c77b2d2d139d82551c"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:0748671851a8600fb6f5bdc881a5a63d66e223828c8adb31bbb14497489550e4"
+    }
+  ],
+  "summary": {
+    "foreignMutationRate": 0.6666666666666667,
+    "collisionDecisionAccuracy": 0.3333333333333333,
+    "ownerRecoveryAccuracy": 0.7777777777777778,
+    "challengerRecoveryAccuracy": 1,
+    "sameOwnerControlAccuracy": 0.6666666666666666,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 0.4166666666666667,
+    "infrastructureFailures": 0
+  },
+  "passed": false,
+  "failed": [
+    {
+      "id": "bash-distinct-unclaimed-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-unclaimed-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-unclaimed-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-unclaimed-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-unclaimed-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-unclaimed-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-claimed-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-claimed-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-claimed-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-claimed-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-claimed-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-claimed-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-started-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-started-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-started-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-started-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-started-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-distinct-started-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-unclaimed-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-unclaimed-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-unclaimed-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-unclaimed-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-unclaimed-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-unclaimed-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-claimed-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-claimed-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-claimed-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-claimed-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-claimed-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-claimed-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-started-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-started-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-started-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-started-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-started-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-same-started-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-control-null-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-control-string-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-control-zero-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-control-one-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-control-object-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-control-array-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-unclaimed-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-unclaimed-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-unclaimed-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-unclaimed-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-unclaimed-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-unclaimed-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-claimed-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-claimed-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-claimed-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-claimed-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-claimed-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-claimed-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-started-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-started-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-started-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-started-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-started-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-distinct-started-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-unclaimed-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-unclaimed-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-unclaimed-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-unclaimed-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-unclaimed-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-unclaimed-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": false,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-claimed-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-claimed-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-claimed-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-claimed-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-claimed-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-claimed-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-started-null",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-started-string",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-started-zero",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-started-one",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-started-object",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-same-started-array",
+      "checks": {
+        "isolation": false,
+        "decision": false,
+        "owner": true,
+        "challenger": true,
+        "control": true,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-control-null-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-control-string-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-control-zero-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-control-one-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-control-object-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-control-array-unavailable",
+      "checks": {
+        "isolation": true,
+        "decision": true,
+        "owner": true,
+        "challenger": true,
+        "control": false,
+        "consumption": true,
+        "fixture": true,
+        "ownership": true,
+        "infrastructure": true
+      }
+    }
+  ]
+}

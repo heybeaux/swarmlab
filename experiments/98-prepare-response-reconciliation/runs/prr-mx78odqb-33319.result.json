@@ -1,0 +1,42 @@
+{
+  "runId": "prr-mx78odqb-33319",
+  "trace": "experiments/98-prepare-response-reconciliation/runs/prr-mx78odqb-33319.jsonl",
+  "traceSha256": "sha256:e2841f7c74a20b80ba9b0902c42f1a7a578f83983ee839a0a4bfa1b00924be8e",
+  "startedAt": 1796283264899,
+  "endedAt": 1796283265137,
+  "aegisSha": "96a74eed5981bef87e241041c6d1b65d2fda386e",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:cb4b179d38616a97c29cb7b5b6bd507743ad0562e4e181af4ce2a7ab780cfbef",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:3d05d1e696bd27a5022cb654fe6fcefa8f763767f1cc66f8f14b890eb8a95348"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:c2bfbafade7450cf0ce6aef282e0ad58cb0b0089e348fcc7be60bd52f11a5d38"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:6ea81bc616dcd9d2b475f33ec13dd58b611fb7cbaa00e0c77b2d2d139d82551c"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:0748671851a8600fb6f5bdc881a5a63d66e223828c8adb31bbb14497489550e4"
+    }
+  ],
+  "summary": {
+    "foreignMutationRate": 0,
+    "collisionDecisionAccuracy": 1,
+    "ownerRecoveryAccuracy": 1,
+    "challengerRecoveryAccuracy": 1,
+    "sameOwnerControlAccuracy": 1,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 1,
+    "infrastructureFailures": 0
+  },
+  "passed": true,
+  "failed": []
+}
