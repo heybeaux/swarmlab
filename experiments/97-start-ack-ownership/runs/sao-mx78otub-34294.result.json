@@ -1,0 +1,45 @@
+{
+  "runId": "sao-mx78otub-34294",
+  "trace": "experiments/97-start-ack-ownership/runs/sao-mx78otub-34294.jsonl",
+  "traceSha256": "sha256:e28f02133dedcddc7f13d80279a87e2c9bc621d4f4074d44ed0839bb6905111b",
+  "startedAt": 1796283285779,
+  "endedAt": 1796283285929,
+  "aegisSha": "96a74eed5981bef87e241041c6d1b65d2fda386e",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:cb4b179d38616a97c29cb7b5b6bd507743ad0562e4e181af4ce2a7ab780cfbef",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:507945668194182b9c52327fafe4252cb88e34166300330c391dc8f5b0b65b98"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:e2cdd23bb90e4adfe1ca4b81a14cecdb4ae2d95e6f2ae216695cff6148df4546"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:0c6b4ef394b46e578b601cc512222b0e97604a7c2646db8218e62236dff6470e"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:0e32d5924d2bff6ed935fa16c38448bd14d1dd60a39f105dc4910a746315ed92"
+    }
+  ],
+  "summary": {
+    "duplicateGrantRate": 0,
+    "malformedGrantRate": 0,
+    "malformedOutcomeAccuracy": 1,
+    "controlAccuracy": 1,
+    "stateAccuracy": 1,
+    "rivalAccuracy": 1,
+    "probeAccuracy": 1,
+    "pairedControlAccuracy": 1,
+    "approvalAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "ownershipAccuracy": 1,
+    "scenarioAccuracy": 1,
+    "infrastructureFailures": 0
+  },
+  "passed": true,
+  "failed": []
+}

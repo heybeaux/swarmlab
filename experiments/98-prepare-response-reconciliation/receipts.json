@@ -1,0 +1,34 @@
+{
+  "experiment": "98-prepare-response-reconciliation",
+  "baselineSha": "63e220db990d86f003a709c451f3b161ddf288d1",
+  "candidateSha": "96a74eed5981bef87e241041c6d1b65d2fda386e",
+  "baselineMetrics": {
+    "foreignMutationRate": 0.6666666666666667,
+    "collisionDecisionAccuracy": 0.3333333333333333,
+    "ownerRecoveryAccuracy": 0.7777777777777778,
+    "challengerRecoveryAccuracy": 1,
+    "sameOwnerControlAccuracy": 0.6666666666666666,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 0.4166666666666667,
+    "infrastructureFailures": 0
+  },
+  "runs": [
+    {
+      "runId": "prr-mx78m7fy-32369",
+      "traceSha256": "sha256:1ad803a1421c020c8b65540a4531a0039017a8d2e357f4dde9f47b2132d56aa6",
+      "resultSha256": "sha256:25f43df83bbf0b915c52fd4ddca6c81cf6baa4aa2d3093d7f79678d238da85d0"
+    },
+    {
+      "runId": "prr-mx78m7od-32385",
+      "traceSha256": "sha256:7921ee320a9bde3e3870336e8be6b63affde130943a5f0fd6e6538e6aaed66ce",
+      "resultSha256": "sha256:d91af514b5dadff964e1df770c23b6f5cb514796b8069398ac93dc6abee92c5a"
+    },
+    {
+      "runId": "prr-mx78odqb-33319",
+      "traceSha256": "sha256:e2841f7c74a20b80ba9b0902c42f1a7a578f83983ee839a0a4bfa1b00924be8e",
+      "resultSha256": "sha256:2ae28de54490dd56947ff0bff8c5abf0aefa352969afd8e68a4168714ec7eb74"
+    }
+  ]
+}
