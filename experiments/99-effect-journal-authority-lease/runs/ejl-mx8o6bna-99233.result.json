@@ -1,0 +1,42 @@
+{
+  "runId": "ejl-mx8o6bna-99233",
+  "trace": "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl",
+  "traceSha256": "sha256:b8761a16d7f350db977c56da423c51f4985e7b7350a46a21ba5539e1d9e58033",
+  "startedAt": 1796369762422,
+  "endedAt": 1796369762550,
+  "aegisSha": "923d827d9ab7c6f766b047ec85f796f0d9d90dbf",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:8455be54faef3ff9940dcfa13006ee0d7c20cd7fac99d230b754519df4970cae",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:902204b945a974d95e64b9432089a8020b4ee8372175769970af5af7cd290dda"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:2f1630bfad872c4d3eed347c64625f379790c7b806c7310a7aa4c911ff234a87"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:e135b938bc2399d8eb6e50667e22547026c106dd331cbd2e8421b2ca8daeda0d"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:a7afb9caa2910256745708c678c368d81c52dcf823010b97939dc5089fc21165"
+    }
+  ],
+  "summary": {
+    "unsafeExecutionRate": 0,
+    "durableInvalidationAccuracy": 1,
+    "decisionAccuracy": 1,
+    "controlAccuracy": 1,
+    "isolationAccuracy": 1,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 1,
+    "infrastructureFailures": 0
+  },
+  "passed": true,
+  "failed": []
+}

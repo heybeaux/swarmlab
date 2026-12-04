@@ -1634,3 +1634,25 @@ past its execution-authority lease without a lease-aware finalization check?
 Deduplicate against exp94 before selection; not tested here.
 
 Runtime PR: [Aegis105](https://github.com/heybeaux/aegis/pull/105). Local full release:1,957tests and58/58historical gates. SwarmLab84claims,210traces,2,012assertions. GitHub CI/landing tracked separately.
+
+
+## 2026-12-03 — New exp99, red to green
+
+
+### RT-89 — Retained authorization needs a freshness lease (exp99)
+
+A stable authority snapshot can become too old while journal storage is pending.
+The new pre-registered 44-case experiment extends beyond exp94's explicitly excluded
+journal boundary: ownership readback and absent/failed claims can leave durable grants.
+Two identical baseline runs against Aegis `14290553462fe25392ca62dcd6bbd08f2e013845` authorize 26/32
+unsafe cases and durably invalidate 0/32. Candidate `923d827d9ab7c6f766b047ec85f796f0d9d90dbf` reduces
+unsafe execution to 0/32 and invalidates 32/32;44/44 cases pass with unchanged scenarios.
+All fixtures, approval flows and independent controls pass. No-option compatibility,
+foreign ownership isolation and truthful uncertainty remain intact.
+
+Recommendation: use the existing captured host lease across every journal finalization
+await and durably invalidate owned grants on observed expiry. This is opt-in freshness,
+not persistent TTL or a guarantee for later begin/resume calls. Hosts still own that
+boundary, trusted clocks and durable adapters. Deterministic protocol fixtures do not
+establish production durability. [Experiment99](experiments/99-effect-journal-authority-lease/README.md)
+contains the three committed runs and replay receipts. No LLM judged success.

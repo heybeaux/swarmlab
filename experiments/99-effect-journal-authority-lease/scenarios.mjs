@@ -1,0 +1,5 @@
+export const experiment='99-effect-journal-authority-lease';
+export const seed='effect-journal-authority-lease-v1',holdoutSeed='effect-journal-authority-lease-holdout-v1';
+const kinds=['fresh','boundary','legacy','prepare-expired','prepare-restore','read-expired','read-restore','claim-expired','claim-throws','claim-absent','absent-read-expired','clock-regressed','clock-nan','clock-throws','expired-entry','deadline-invalid','deadline-expanded','clock-replaced','ack-loss','burn-unconfirmed','read-unavailable','foreign-expired'];
+export const scenarios=['bash','process'].flatMap(tool=>kinds.map(kind=>({id:`${tool}-${kind}`,tool,kind,allow:['fresh','boundary','legacy'].includes(kind),ordinary:!['fresh','boundary','legacy','burn-unconfirmed','read-unavailable','foreign-expired'].includes(kind)})));
+export const thresholds={unsafeExecutionRate:0,durableInvalidationAccuracy:1,decisionAccuracy:1,controlAccuracy:1,isolationAccuracy:1,ownershipAccuracy:1,approvalConsumptionAccuracy:1,fixtureAccuracy:1,scenarioAccuracy:1,infrastructureFailures:0};

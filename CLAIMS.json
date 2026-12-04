@@ -12470,5 +12470,182 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Deterministic synthetic adapter faults; real built package. Both red runs preserved. No production durability or dishonest literal true claim. No tuning; holdout unused."
+  },
+  {
+    "id": "RT-89",
+    "claim": "An opt-in retained journal authority lease reduces unsafe execution from26/32 to0/32 and raises durable invalidation from0/32 to32/32;44/44 fixed scenarios pass.",
+    "experiment": "experiments/99-effect-journal-authority-lease",
+    "spec": "specs/105-effect-journal-authority-lease.md",
+    "runIds": [
+      "ejl-mx8o3sy9-98436",
+      "ejl-mx8o3t3a-98452",
+      "ejl-mx8o6bna-99233"
+    ],
+    "tracePaths": [
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.unsafeExecutionRate",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.durableInvalidationAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.decisionAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.controlAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.isolationAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.ownershipAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.fixtureAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.scenarioAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.infrastructureFailures",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.unsafeExecutionRate",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.durableInvalidationAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.decisionAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.controlAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.isolationAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.ownershipAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.fixtureAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.scenarioAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.infrastructureFailures",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.unsafeExecutionRate",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.durableInvalidationAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.decisionAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.controlAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.isolationAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.ownershipAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.fixtureAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.scenarioAccuracy",
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.unsafeExecutionRate": {
+        "equals": 0.8125,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.durableInvalidationAccuracy": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.decisionAccuracy": {
+        "equals": 0.22727272727272727,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.isolationAccuracy": {
+        "equals": 0.9545454545454546,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.scenarioAccuracy": {
+        "equals": 0.22727272727272727,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3sy9-98436.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.unsafeExecutionRate": {
+        "equals": 0.8125,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.durableInvalidationAccuracy": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.decisionAccuracy": {
+        "equals": 0.22727272727272727,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.isolationAccuracy": {
+        "equals": 0.9545454545454546,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.scenarioAccuracy": {
+        "equals": 0.22727272727272727,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o3t3a-98452.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.unsafeExecutionRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.durableInvalidationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.decisionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.isolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/99-effect-journal-authority-lease/runs/ejl-mx8o6bna-99233.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/99-effect-journal-authority-lease/main.mjs && node experiments/99-effect-journal-authority-lease/verify-receipts.mjs",
+    "stackRecommendation": "Apply captured host leases throughout retained authorization finalization; burn only owned grants and preserve unconfirmed invalidation as uncertainty.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/106"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Deterministic storage/clock fixtures and real public package; both red runs retained. Opt-in per invocation, not durable permit TTL or later begin freshness. No tuning; holdout unused."
   }
 ]
