@@ -1,0 +1,36 @@
+{
+  "experiment": "99-effect-journal-authority-lease",
+  "preRegistrationCommit": "d9daa4d82389070399ab45a3c3b5a4ddb6ac0251",
+  "frozenHarnessCommit": "2385b408663d3b11c5b477d483fa588d2d124200",
+  "baselineSha": "14290553462fe25392ca62dcd6bbd08f2e013845",
+  "candidateSha": "923d827d9ab7c6f766b047ec85f796f0d9d90dbf",
+  "baselineMetrics": {
+    "unsafeExecutionRate": 0.8125,
+    "durableInvalidationAccuracy": 0,
+    "decisionAccuracy": 0.22727272727272727,
+    "controlAccuracy": 1,
+    "isolationAccuracy": 0.9545454545454546,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 0.22727272727272727,
+    "infrastructureFailures": 0
+  },
+  "runs": [
+    {
+      "runId": "ejl-mx8o3sy9-98436",
+      "resultSha256": "sha256:f28a9a1c3e5bd209d4d2651726d56b90876da5051ebc0dd6d4b99c2e8b984247",
+      "traceSha256": "sha256:14500e0545562215768402e30a859b63f57ce915bd2aa1141003d461bbdd9855"
+    },
+    {
+      "runId": "ejl-mx8o3t3a-98452",
+      "resultSha256": "sha256:7ddeff278290b809c79e21f50da697a8e931a77d64e9e06b439dd28668c4166d",
+      "traceSha256": "sha256:9a95e602d8f5a3d4f259b2c4fb115df5aa29719375d9cad92330508f46b28597"
+    },
+    {
+      "runId": "ejl-mx8o6bna-99233",
+      "resultSha256": "sha256:789ac6a86305153d771b0ed7b8233a3eac4478e252271079d7fc7696957689d0",
+      "traceSha256": "sha256:b8761a16d7f350db977c56da423c51f4985e7b7350a46a21ba5539e1d9e58033"
+    }
+  ]
+}

@@ -1169,3 +1169,8 @@ past its execution-authority lease without a lease-aware finalization check?
 Deduplicate against exp94 before selection; not tested here.
 
 Runtime PR: [Aegis105](https://github.com/heybeaux/aegis/pull/105). Local full release:1,957tests and58/58historical gates. SwarmLab84claims,210traces,2,012assertions. GitHub CI/landing tracked separately.
+
+
+## RT-89 — Effect-journal authority lease
+
+[Experiment99](../experiments/99-effect-journal-authority-lease/README.md): baseline `ejl-mx8o3sy9-98436`, `ejl-mx8o3t3a-98452`; candidate `ejl-mx8o6bna-99233`. Unsafe26/32→0/32; durable invalidation0/32→32/32. Pinned manifests and raw replay in receipts.json. CLAIMS.json records exact values.
