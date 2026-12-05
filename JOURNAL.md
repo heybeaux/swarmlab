@@ -1656,3 +1656,10 @@ not persistent TTL or a guarantee for later begin/resume calls. Hosts still own 
 boundary, trusted clocks and durable adapters. Deterministic protocol fixtures do not
 establish production durability. [Experiment99](experiments/99-effect-journal-authority-lease/README.md)
 contains the three committed runs and replay receipts. No LLM judged success.
+
+
+## 2026-12-04 — exp100 begin-time authority lease
+
+New [exp100](experiments/100-begin-authority-lease/README.md) / Spec106: real Aegis `1f8565960349b6ab4a3dce753eec6284914abd4d` allows 22/22 invalid-lease starts in two identical baseline runs; `68c4c17d74dc1d8f9af95f91d9590ac4d3f86fe8` allows 0/22 and passes 40/40 scenarios. Owned pre-start grants burn; post-start fences remain. Raw red/red/green, exact manifests, preregistration and frozen harness recorded in experiment receipts. Missing opt-in begin capability, not a pre-existing TTL promise. 27 new tests (20 baseline failures), 98 focused passing. Regression/CI/merge status separate in nightly ledger. Other resume wrappers and post-return freshness excluded; holdout unused.
+
+Full release: 2,010 tests, 58/58 historical gates. Evidence: 86 claims, 216 traces, 2,072 assertions. Exp97/99 pass as regressions only. Replay rejects 29 tamper cases. Runtime PR: https://github.com/heybeaux/aegis/pull/107.
