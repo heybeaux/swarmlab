@@ -70,3 +70,5 @@ JSONL and metrics, package SHA/source/dist and harness manifests. Focused tests,
 full pnpm release:check and npm run verify:evidence after novel work. Add replay,
 tamper tests and pinned real-package CI. Linked PRs, clean passing CI before merge;
 pending checks terminal status allowed. Record uncertainty separately from memory.
+
+Build environment correction before observations: installed pnpm is too old for the lockfile. Use `npx --yes pnpm@10.9.0` for all pnpm commands; no lockfile changes.
