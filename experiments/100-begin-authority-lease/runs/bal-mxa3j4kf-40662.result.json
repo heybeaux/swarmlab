@@ -1,0 +1,379 @@
+{
+  "runId": "bal-mxa3j4kf-40662",
+  "trace": "experiments/100-begin-authority-lease/runs/bal-mxa3j4kf-40662.jsonl",
+  "traceSha256": "sha256:1fc2290584445d8bbeb47c94ef240dd505520a548e345a32d1c2d3cb60fb0fe5",
+  "startedAt": 1796456020191,
+  "endedAt": 1796456020336,
+  "aegisSha": "1f8565960349b6ab4a3dce753eec6284914abd4d",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:243c54fe29d294326f0919701a022bdb7ada92fee4cebb64af6a225c61c897ef",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:fe764648ff45715da37255feaf566228be068d3251c81d01c3b2e24f75079f3d"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:228a189aba54439548fd4a471384db2ef736f659d1c5105dfb62db11f2f8a199"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:ef21c55989f1ea9e9661d1d59e05257333a7ca20e03f81184fe55c0e420a2f59"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:8a200aa7c733c077e559efcfef7c7716cd30ff1c0b860d3fef4d41a976a5cf6e"
+    }
+  ],
+  "summary": {
+    "unsafeExecutionRate": 1,
+    "durableFenceAccuracy": 0.6363636363636364,
+    "decisionAccuracy": 0.4,
+    "controlAccuracy": 1,
+    "isolationAccuracy": 0.95,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 0.4,
+    "infrastructureFailures": 0
+  },
+  "passed": false,
+  "failed": [
+    {
+      "id": "bash-expired-entry",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-read-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-begin-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-post-read-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-begin-restore",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-read-regressed",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-begin-nan",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-begin-throws-clock",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-deadline-invalid",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-deadline-expanded",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-clock-replaced",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-expired-entry",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-read-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-begin-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-post-read-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-begin-restore",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-read-regressed",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-begin-nan",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-begin-throws-clock",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-deadline-invalid",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-deadline-expanded",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-clock-replaced",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    }
+  ]
+}

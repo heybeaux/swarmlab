@@ -1,0 +1,36 @@
+{
+  "experiment": "100-begin-authority-lease",
+  "preRegistrationCommit": "db3263f0ce68dfb7e2afc8b1bb94eb9503ce4b61",
+  "frozenHarnessCommit": "c86771b6b21da6a6501149bd0db9d26220cfcce4",
+  "baselineSha": "1f8565960349b6ab4a3dce753eec6284914abd4d",
+  "candidateSha": "68c4c17d74dc1d8f9af95f91d9590ac4d3f86fe8",
+  "baselineMetrics": {
+    "unsafeExecutionRate": 1,
+    "durableFenceAccuracy": 0.6363636363636364,
+    "decisionAccuracy": 0.4,
+    "controlAccuracy": 1,
+    "isolationAccuracy": 0.95,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 0.4,
+    "infrastructureFailures": 0
+  },
+  "runs": [
+    {
+      "runId": "bal-mxa3j4kf-40662",
+      "resultSha256": "sha256:77db2f20fc430ea26d7d5e56d3693f7a1db01d30d08939b5d46c04a667c52a89",
+      "traceSha256": "sha256:1fc2290584445d8bbeb47c94ef240dd505520a548e345a32d1c2d3cb60fb0fe5"
+    },
+    {
+      "runId": "bal-mxa3j4pp-40678",
+      "resultSha256": "sha256:d7a145c21dec6308780a922271f5ff81d012ca7b0cc6bfa43c78cdf5966e9a69",
+      "traceSha256": "sha256:e5ad586a81cccb784eaecdb709bb2647fcd7af2fb964b1403f53abcfbbaa8210"
+    },
+    {
+      "runId": "bal-mxa3lo0s-41708",
+      "resultSha256": "sha256:1858ffeebb1738b1930d3808e02cadb268bc23daaee4c40e1c8f45c1744e782b",
+      "traceSha256": "sha256:800a40d500ef5ae6cf6513c225f3781c7b73398de2649dcfce375c4564dfc3a9"
+    }
+  ]
+}
