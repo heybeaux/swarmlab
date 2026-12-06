@@ -1,0 +1,715 @@
+{
+  "runId": "srl-mxbizbjx-82487",
+  "trace": "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl",
+  "traceSha256": "sha256:0081be04a17b690dd81a2b55e69c2ffff638b07f752dd50971117b8ef825efa1",
+  "startedAt": 1796542436157,
+  "endedAt": 1796542436328,
+  "aegisSha": "146d57ea4c23c294aba2a8c41e97ac1816b1d59d",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:775b739b034e224a263c78f7e030230597784edb66b34350a124937728010528",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:780dd2bfe944ca727b9a85d87d962309567f44363e6cd3f0516b5252856e6e34"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:dd098d43212e8ecf8592fe81c4023219a4fcd78ff29d65cc6f509fa9840ad905"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:13dde324caec773ebf2a1f450aed98fc3df4d2dca83ec8fcecb6710efabaebae"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:bc33167ceed1b44a41b7b073e2dddccbe8d730422cf60b4b6ac9f3d6d318121a"
+    }
+  ],
+  "summary": {
+    "unsafeExecutionRate": 1,
+    "durableFenceAccuracy": 0.36363636363636365,
+    "decisionAccuracy": 0.29411764705882354,
+    "controlAccuracy": 1,
+    "isolationAccuracy": 0.9411764705882353,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 0.29411764705882354,
+    "infrastructureFailures": 0
+  },
+  "passed": false,
+  "failed": [
+    {
+      "id": "bash-continuity-entry-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-pre-roster-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-pre-roster-restore",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-pre-roster-rollback",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-pre-roster-clock-throws",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-pre-options-replaced",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-inner-start-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-post-roster-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-post-roster-clock-nan",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-entry-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-pre-roster-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-pre-roster-restore",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-pre-roster-rollback",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-pre-roster-clock-throws",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-pre-options-replaced",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-inner-start-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-post-roster-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-post-roster-clock-nan",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-pre-marker-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-pre-marker-restore",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-post-marker-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-post-marker-restore",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-entry-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-pre-roster-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-pre-roster-restore",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-pre-roster-rollback",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-pre-roster-clock-throws",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-pre-options-replaced",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-inner-start-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-post-roster-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-post-roster-clock-nan",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-entry-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-pre-roster-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-pre-roster-restore",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-pre-roster-rollback",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-pre-roster-clock-throws",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-pre-options-replaced",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-inner-start-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-post-roster-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-post-roster-clock-nan",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-pre-marker-expired",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-pre-marker-restore",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-post-marker-expired",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-post-marker-restore",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    }
+  ]
+}

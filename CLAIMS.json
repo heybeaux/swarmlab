@@ -12824,5 +12824,182 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Real Aegis public API, deterministic clocks/storage, identical repeated red rows. Missing opt-in capability, not an old TTL promise. No tuning; reserved holdout unused. Other wrappers, clock trust, actual effects, production durability and post-return races excluded."
+  },
+  {
+    "id": "RT-91",
+    "claim": "Strict-roster begin wrappers share one captured lease across outer and inner authority waits; invalid lease execution44/44 to0/44.",
+    "experiment": "101-strict-roster-lease",
+    "spec": "specs/107-strict-roster-lease.md",
+    "runIds": [
+      "srl-mxbizbdv-82470",
+      "srl-mxbizbjx-82487",
+      "srl-mxbj1rm3-83464"
+    ],
+    "tracePaths": [
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.unsafeExecutionRate",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.durableFenceAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.decisionAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.controlAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.isolationAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.ownershipAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.fixtureAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.scenarioAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.infrastructureFailures",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.unsafeExecutionRate",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.durableFenceAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.decisionAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.controlAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.isolationAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.ownershipAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.fixtureAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.scenarioAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.infrastructureFailures",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.unsafeExecutionRate",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.durableFenceAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.decisionAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.controlAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.isolationAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.ownershipAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.fixtureAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.scenarioAccuracy",
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.unsafeExecutionRate": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.durableFenceAccuracy": {
+        "equals": 0.36363636363636365,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.decisionAccuracy": {
+        "equals": 0.29411764705882354,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.isolationAccuracy": {
+        "equals": 0.9411764705882353,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.scenarioAccuracy": {
+        "equals": 0.29411764705882354,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbdv-82470.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.unsafeExecutionRate": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.durableFenceAccuracy": {
+        "equals": 0.36363636363636365,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.decisionAccuracy": {
+        "equals": 0.29411764705882354,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.isolationAccuracy": {
+        "equals": 0.9411764705882353,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.scenarioAccuracy": {
+        "equals": 0.29411764705882354,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbizbjx-82487.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.unsafeExecutionRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.durableFenceAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.decisionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.isolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/101-strict-roster-lease/runs/srl-mxbj1rm3-83464.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/101-strict-roster-lease/main.mjs && node experiments/101-strict-roster-lease/verify-receipts.mjs",
+    "stackRecommendation": "Carry one sticky lease through composed begin boundaries; burn owned pre-CAS grants and retain post-CAS fences.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/108"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Real public package. No persisted TTL, production durability or post-return freshness claim. Holdout reserved unused."
   }
 ]
