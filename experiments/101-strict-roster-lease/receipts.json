@@ -1,0 +1,36 @@
+{
+  "experiment": "101-strict-roster-lease",
+  "preRegistrationCommit": "2f957e7ad88b9cfc1dfd9b93259a7611a0a94df7",
+  "frozenHarnessCommit": "e8f69f21b3a8535b73893f42321fbdd32b836026",
+  "baselineSha": "146d57ea4c23c294aba2a8c41e97ac1816b1d59d",
+  "candidateSha": "b97935f6c96ea206c13c85354b1939c148a3a32a",
+  "baselineMetrics": {
+    "unsafeExecutionRate": 1,
+    "durableFenceAccuracy": 0.36363636363636365,
+    "decisionAccuracy": 0.29411764705882354,
+    "controlAccuracy": 1,
+    "isolationAccuracy": 0.9411764705882353,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 0.29411764705882354,
+    "infrastructureFailures": 0
+  },
+  "runs": [
+    {
+      "runId": "srl-mxbizbdv-82470",
+      "resultSha256": "sha256:8eb90e86102d7e6c18a54644e9531aab95ac6663fdbb13da0cf445cdd545c599",
+      "traceSha256": "sha256:15f47d33c6710a02e9b61040ec1e8ece5b90058c96e6cf9e2af98588918f4dfc"
+    },
+    {
+      "runId": "srl-mxbizbjx-82487",
+      "resultSha256": "sha256:d616b7b7307acf01fafdf97625dac14e10fae3b063db7c168870e958499d22a5",
+      "traceSha256": "sha256:0081be04a17b690dd81a2b55e69c2ffff638b07f752dd50971117b8ef825efa1"
+    },
+    {
+      "runId": "srl-mxbj1rm3-83464",
+      "resultSha256": "sha256:4d4423a755d43477681103ce4809ed2823ece549225316774247f10a9475ddf2",
+      "traceSha256": "sha256:66dcd8cef92a2a54549af7ee51eb5a1c396b1bde697b7b0abfb1a45ad5bbcede"
+    }
+  ]
+}
