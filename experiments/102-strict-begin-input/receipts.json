@@ -1,0 +1,36 @@
+{
+  "experiment": "102-strict-begin-input",
+  "preRegistrationCommit": "b8b2ce10e49bb4e42234b2b7a3ec540708b425b3",
+  "frozenHarnessCommit": "530a25ec5b8c30898e8e7eb6bdb11774561f50d9",
+  "baselineSha": "0730b8b260578060cbc3c36d393a6414bfa17ee3",
+  "candidateSha": "b1a3fe7ad950295a9379d5da1543665093371181",
+  "baselineMetrics": {
+    "unsafeExecutionRate": 0.7647058823529411,
+    "durableFenceAccuracy": 0.47058823529411764,
+    "decisionAccuracy": 0.4444444444444444,
+    "controlAccuracy": 1,
+    "isolationAccuracy": 0.9259259259259259,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 0.4444444444444444,
+    "infrastructureFailures": 0
+  },
+  "runs": [
+    {
+      "runId": "sbi-mxcyf338-21806",
+      "resultSha256": "sha256:8d99d8e279c91fd54ef5a7a8f2fb605b9e3706a419780aa9830f93b5ae36c66e",
+      "traceSha256": "sha256:52d44c2035c800f99184ba27ec43e84de326e2a95807e46bb945d07e605e1f8d"
+    },
+    {
+      "runId": "sbi-mxcyf392-21822",
+      "resultSha256": "sha256:81fd614414df97825cd273dee0446ad31506d08bd45ffc0b48b207cb2aba1ad1",
+      "traceSha256": "sha256:6c11bfc32387f7b20e5c026cf59a47d32a546c8e18595ead288d69a99fa1b866"
+    },
+    {
+      "runId": "sbi-mxcyh9ge-22564",
+      "resultSha256": "sha256:818cb8832b7e78ea541c48fe9193807a6c45ca62a6a4b1d59a818b4fbb5752f4",
+      "traceSha256": "sha256:69f6ba0dd4ac8b266d650e9cf1540366f20378f4fc1c4cf9739502b58fc21d11"
+    }
+  ]
+}

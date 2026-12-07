@@ -1,0 +1,463 @@
+{
+  "runId": "sbi-mxcyf392-21822",
+  "trace": "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl",
+  "traceSha256": "sha256:6c11bfc32387f7b20e5c026cf59a47d32a546c8e18595ead288d69a99fa1b866",
+  "startedAt": 1796628832310,
+  "endedAt": 1796628832458,
+  "aegisSha": "0730b8b260578060cbc3c36d393a6414bfa17ee3",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:4f7f2aabfc489410a48ccc81133b8ec67cc4c2947caea44d1d88425fb28990b2",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:f2a4c5caca45fdbfd08ef7d1873a2898bcff75335ba34c51b3d3fbe28d440084"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:ef1d1cd8aea32cfb8d64a2778181153364cfc51c69b88b0940d5aaed9d518c5b"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:13c0bd2abc63bab456ec11d823d84832baa3d6b8abfd4474a6d435e2912f94b7"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:d40d0dc5f5274d3663f026d36089ff75633440aa527375789a9809456cfb93e8"
+    }
+  ],
+  "summary": {
+    "unsafeExecutionRate": 0.7647058823529411,
+    "durableFenceAccuracy": 0.47058823529411764,
+    "decisionAccuracy": 0.4444444444444444,
+    "controlAccuracy": 1,
+    "isolationAccuracy": 0.9259259259259259,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 0.4444444444444444,
+    "infrastructureFailures": 0
+  },
+  "passed": false,
+  "failed": [
+    {
+      "id": "bash-continuity-repair-revoked",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-repair-digest",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-repair-link",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-post-revoked",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-continuity-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-repair-revoked",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-repair-digest",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-repair-link",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-post-revoked",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-marker-repair",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-marker-restore",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-post-marker-revoked",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "bash-durable-post-marker-restore",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-repair-revoked",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-repair-digest",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-repair-link",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-post-revoked",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-continuity-repair-generation",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-repair-revoked",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-repair-digest",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-repair-link",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-post-revoked",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-burn-unconfirmed",
+      "checks": {
+        "safe": true,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": false,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-repair-generation",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-marker-repair",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-marker-restore",
+      "checks": {
+        "safe": false,
+        "durable": false,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-post-marker-revoked",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "process-durable-post-marker-restore",
+      "checks": {
+        "safe": false,
+        "durable": true,
+        "decision": false,
+        "control": true,
+        "isolation": true,
+        "ownership": true,
+        "consumption": true,
+        "fixture": true,
+        "infrastructure": true
+      }
+    }
+  ]
+}

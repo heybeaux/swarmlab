@@ -13001,5 +13001,182 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Real public package. No persisted TTL, production durability or post-return freshness claim. Holdout reserved unused."
+  },
+  {
+    "id": "RT-92",
+    "claim": "Strict begin entry snapshots remain binding across outer policy/roster waits: unsafe execution26/34 to0/34, same54 scenarios.",
+    "experiment": "102-strict-begin-input",
+    "spec": "specs/108-strict-begin-input.md",
+    "runIds": [
+      "sbi-mxcyf338-21806",
+      "sbi-mxcyf392-21822",
+      "sbi-mxcyh9ge-22564"
+    ],
+    "tracePaths": [
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.unsafeExecutionRate",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.durableFenceAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.decisionAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.controlAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.isolationAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.ownershipAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.fixtureAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.scenarioAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.infrastructureFailures",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.unsafeExecutionRate",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.durableFenceAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.decisionAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.controlAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.isolationAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.ownershipAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.fixtureAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.scenarioAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.infrastructureFailures",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.unsafeExecutionRate",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.durableFenceAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.decisionAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.controlAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.isolationAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.ownershipAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.fixtureAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.scenarioAccuracy",
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.unsafeExecutionRate": {
+        "equals": 0.7647058823529411,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.durableFenceAccuracy": {
+        "equals": 0.47058823529411764,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.decisionAccuracy": {
+        "equals": 0.4444444444444444,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.isolationAccuracy": {
+        "equals": 0.9259259259259259,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.scenarioAccuracy": {
+        "equals": 0.4444444444444444,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf338-21806.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.unsafeExecutionRate": {
+        "equals": 0.7647058823529411,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.durableFenceAccuracy": {
+        "equals": 0.47058823529411764,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.decisionAccuracy": {
+        "equals": 0.4444444444444444,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.isolationAccuracy": {
+        "equals": 0.9259259259259259,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.scenarioAccuracy": {
+        "equals": 0.4444444444444444,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyf392-21822.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.unsafeExecutionRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.durableFenceAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.decisionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.isolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/102-strict-begin-input/runs/sbi-mxcyh9ge-22564.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/102-strict-begin-input/main.mjs && node experiments/102-strict-begin-input/verify-receipts.mjs",
+    "stackRecommendation": "Capture entry inputs before outer awaits and retain observed drift across strict begin composition.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/109"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Real public package, deterministic plain-data fixtures. No hidden ABA, post-return, production storage or external effect claim; holdout unused."
   }
 ]
