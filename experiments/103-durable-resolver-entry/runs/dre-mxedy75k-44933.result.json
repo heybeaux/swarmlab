@@ -1,0 +1,42 @@
+{
+  "runId": "dre-mxedy75k-44933",
+  "trace": "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl",
+  "traceSha256": "sha256:57b90475a1c4a23e2c2ef1d0b91d89d37c257eff64423e3bca6f147160276dcc",
+  "startedAt": 1796715384248,
+  "endedAt": 1796715384374,
+  "aegisSha": "b73ef0a24960538e253d1a203e1bb55615c6f286",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:37afc76092c2c55f67bb7b9827a3cfb75d8809b9db2ecea045044c9d087f2597",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:f3ceb507ec6e88110193cb77585d30dc20419fc451e925a4064d559403d8f912"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:9e84eac7d33ea0718524ce1e9ad4c1f1445d1f69396e036eb3fbdeee121b8a97"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:c6ac162d83d10e973610efb6cfef82dc07419362b6b33e6d3058c76a3446e2c2"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:0f98ccfaa7e5448da4d9a1a3a01faa47244efb3ab819379d42be794cc2dcbdd7"
+    }
+  ],
+  "summary": {
+    "unsafeRetryRate": 0,
+    "durableFenceAccuracy": 1,
+    "decisionAccuracy": 1,
+    "controlAccuracy": 1,
+    "isolationAccuracy": 1,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "scenarioAccuracy": 1,
+    "infrastructureFailures": 0
+  },
+  "passed": true,
+  "failed": []
+}
