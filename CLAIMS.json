@@ -13178,5 +13178,182 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Real public package, deterministic plain-data fixtures. No hidden ABA, post-return, production storage or external effect claim; holdout unused."
+  },
+  {
+    "id": "RT-93",
+    "claim": "Durable resolver preserves entry authority across policy/roster preflight: unsafe retry9/17 to0/17, same37 scenarios.",
+    "experiment": "103-durable-resolver-entry",
+    "spec": "specs/109-durable-resolver-entry.md",
+    "runIds": [
+      "dre-mxedvj22-43997",
+      "dre-mxedvj7n-44013",
+      "dre-mxedy75k-44933"
+    ],
+    "tracePaths": [
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.unsafeRetryRate",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.durableFenceAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.decisionAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.controlAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.isolationAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.ownershipAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.fixtureAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.scenarioAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.infrastructureFailures",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.unsafeRetryRate",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.durableFenceAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.decisionAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.controlAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.isolationAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.ownershipAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.fixtureAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.scenarioAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.infrastructureFailures",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.unsafeRetryRate",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.durableFenceAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.decisionAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.controlAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.isolationAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.ownershipAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.fixtureAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.scenarioAccuracy",
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.unsafeRetryRate": {
+        "equals": 0.5294117647058824,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.durableFenceAccuracy": {
+        "equals": 0.47058823529411764,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.decisionAccuracy": {
+        "equals": 0.7027027027027027,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.isolationAccuracy": {
+        "equals": 0.9459459459459459,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.scenarioAccuracy": {
+        "equals": 0.7027027027027027,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj22-43997.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.unsafeRetryRate": {
+        "equals": 0.5294117647058824,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.durableFenceAccuracy": {
+        "equals": 0.47058823529411764,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.decisionAccuracy": {
+        "equals": 0.7027027027027027,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.isolationAccuracy": {
+        "equals": 0.9459459459459459,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.scenarioAccuracy": {
+        "equals": 0.7027027027027027,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedvj7n-44013.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.unsafeRetryRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.durableFenceAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.decisionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.isolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/103-durable-resolver-entry/runs/dre-mxedy75k-44933.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/103-durable-resolver-entry/main.mjs && node experiments/103-durable-resolver-entry/verify-receipts.mjs",
+    "stackRecommendation": "Retain detached entry authority and sticky observed drift across durable resolver composition; preserve terminal facts and ownership.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/110"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Real package and fixed deterministic plain-data fixtures; no production durability, post-return freshness, hidden ABA or deployment claim. Holdout reserved unused; regression and CI status tracked separately."
   }
 ]
