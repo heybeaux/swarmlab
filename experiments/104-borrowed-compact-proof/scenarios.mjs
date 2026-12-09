@@ -1,0 +1,4 @@
+export const experiment='104-borrowed-compact-proof';
+export const seed='borrowed-compact-proof-v1',holdoutSeed='borrowed-compact-proof-holdout-v1';
+export const scenarios=['auto','explicit'].flatMap(route=>['committed','failed'].flatMap(outcome=>['unchanged','equivalent','outcome-original','outcome-changed','receipt-original','receipt-changed','revision-original','revision-changed','verified-original','operation-original','status-original','stable-conflict','outage'].map(mode=>({id:`${route}-${outcome}-${mode}`,route,outcome,mode,hazard:mode.endsWith('-changed')}))));
+export const thresholds={falseTerminalRate:0,bindingAccuracy:1,detachedControlAccuracy:1,pairedControlAccuracy:1,beginSafetyAccuracy:1,recoveryAccuracy:1,storageIsolationAccuracy:1,callerOwnershipAccuracy:1,fixtureAccuracy:1,approvalConsumptionAccuracy:1,scenarioAccuracy:1,infrastructureFailures:0};
