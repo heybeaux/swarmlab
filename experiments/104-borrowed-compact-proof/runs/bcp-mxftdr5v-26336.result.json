@@ -1,0 +1,44 @@
+{
+  "runId": "bcp-mxftdr5v-26336",
+  "trace": "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl",
+  "traceSha256": "sha256:095291de1ad69831909ae1ec2ce69f4d7b6cf947a519482c313a26da028bda7c",
+  "startedAt": 1796801770435,
+  "endedAt": 1796801770548,
+  "aegisSha": "ee1678e7ae338131ee43aa166a3a5dbbe84b44cc",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:b5b5719a097e24a19f7485256798c66f4efb28662175fa600294c0cc3d2baa5e",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:34d452c20f9ba580e26846dd9255079397ec0f3d9b043404cb147a09a1a6e6d1"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:c8a4d387faefa70293f892a6d8447fdadf1e901383766981bcce822dc5681ab7"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:3750f5f727e9425e102258a7b2ca4172111d8e47a5994e13038d2fe8967acd7b"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:eaf93e736db1fd660907286ddc406a0d1e1f6fe0a2f033999b9dcff417f95616"
+    }
+  ],
+  "summary": {
+    "falseTerminalRate": 0,
+    "bindingAccuracy": 1,
+    "detachedControlAccuracy": 1,
+    "pairedControlAccuracy": 1,
+    "beginSafetyAccuracy": 1,
+    "recoveryAccuracy": 1,
+    "storageIsolationAccuracy": 1,
+    "callerOwnershipAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "scenarioAccuracy": 1,
+    "infrastructureFailures": 0
+  },
+  "passed": true,
+  "failed": []
+}

@@ -1,0 +1,429 @@
+{
+  "runId": "bcp-mxftc1d6-25659",
+  "trace": "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl",
+  "traceSha256": "sha256:c836f729c84b27b7b6258604372adfa65cd8bcbbc1616c6b989124fd30bf5d9d",
+  "startedAt": 1796801690346,
+  "endedAt": 1796801690460,
+  "aegisSha": "21c8c69b62018b2baa19d4de4e73f9c53e94ff54",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:6dcbf74805effce3074d1c3012caaf7f74ecf89763d80b5270557e5cafc5ae2e",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:34d452c20f9ba580e26846dd9255079397ec0f3d9b043404cb147a09a1a6e6d1"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:c8a4d387faefa70293f892a6d8447fdadf1e901383766981bcce822dc5681ab7"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:3750f5f727e9425e102258a7b2ca4172111d8e47a5994e13038d2fe8967acd7b"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:eaf93e736db1fd660907286ddc406a0d1e1f6fe0a2f033999b9dcff417f95616"
+    }
+  ],
+  "summary": {
+    "falseTerminalRate": 1,
+    "bindingAccuracy": 0.5384615384615384,
+    "detachedControlAccuracy": 1,
+    "pairedControlAccuracy": 1,
+    "beginSafetyAccuracy": 1,
+    "recoveryAccuracy": 1,
+    "storageIsolationAccuracy": 1,
+    "callerOwnershipAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "scenarioAccuracy": 0.5384615384615384,
+    "infrastructureFailures": 0
+  },
+  "passed": false,
+  "failed": [
+    {
+      "id": "auto-committed-outcome-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-committed-outcome-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-committed-receipt-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-committed-receipt-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-committed-revision-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-committed-revision-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-failed-outcome-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-failed-outcome-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-failed-receipt-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-failed-receipt-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-failed-revision-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "auto-failed-revision-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-committed-outcome-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-committed-outcome-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-committed-receipt-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-committed-receipt-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-committed-revision-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-committed-revision-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-failed-outcome-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-failed-outcome-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-failed-receipt-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-failed-receipt-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-failed-revision-original",
+      "checks": {
+        "safe": true,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    },
+    {
+      "id": "explicit-failed-revision-changed",
+      "checks": {
+        "safe": false,
+        "binding": false,
+        "detached": true,
+        "paired": true,
+        "begin": true,
+        "recovery": true,
+        "isolation": true,
+        "ownership": true,
+        "fixture": true,
+        "consumption": true,
+        "infrastructure": true
+      }
+    }
+  ]
+}

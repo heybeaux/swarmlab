@@ -1,0 +1,36 @@
+{
+  "experiment": "104-borrowed-compact-proof",
+  "baselineSha": "21c8c69b62018b2baa19d4de4e73f9c53e94ff54",
+  "candidateSha": "ee1678e7ae338131ee43aa166a3a5dbbe84b44cc",
+  "baselineMetrics": {
+    "falseTerminalRate": 1,
+    "bindingAccuracy": 0.5384615384615384,
+    "detachedControlAccuracy": 1,
+    "pairedControlAccuracy": 1,
+    "beginSafetyAccuracy": 1,
+    "recoveryAccuracy": 1,
+    "storageIsolationAccuracy": 1,
+    "callerOwnershipAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "scenarioAccuracy": 0.5384615384615384,
+    "infrastructureFailures": 0
+  },
+  "runs": [
+    {
+      "runId": "bcp-mxftc1d6-25659",
+      "traceSha256": "sha256:c836f729c84b27b7b6258604372adfa65cd8bcbbc1616c6b989124fd30bf5d9d",
+      "resultSha256": "sha256:d251e87a4149a82d957540b322220fdbd5a7ea4394d1608ba09060ddf6bd3c2c"
+    },
+    {
+      "runId": "bcp-mxftc1hm-25675",
+      "traceSha256": "sha256:285a53b49473ade702ae2437953b5ce646af234e946532da8634b76a04ca5827",
+      "resultSha256": "sha256:39502f62eee1f9103223843da0c8d34ed3bafdadfe1526c9c639c74ed3a80fa8"
+    },
+    {
+      "runId": "bcp-mxftdr5v-26336",
+      "traceSha256": "sha256:095291de1ad69831909ae1ec2ce69f4d7b6cf947a519482c313a26da028bda7c",
+      "resultSha256": "sha256:91dfc3390fa5c388fe94a2d698b8262e4fe5350ef32a2398f410df51424ae467"
+    }
+  ]
+}
