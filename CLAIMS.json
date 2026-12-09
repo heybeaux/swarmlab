@@ -13355,5 +13355,212 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Real package and fixed deterministic plain-data fixtures; no production durability, post-return freshness, hidden ABA or deployment claim. Holdout reserved unused; regression and CI status tracked separately."
+  },
+  {
+    "id": "RT-94",
+    "claim": "Borrowed compact proof snapshot prevents terminal substitution across authority reads: false acceptance12/12 to0/12, same52 scenarios.",
+    "experiment": "104-borrowed-compact-proof",
+    "spec": "specs/110-borrowed-compact-proof.md",
+    "runIds": [
+      "bcp-mxftc1d6-25659",
+      "bcp-mxftc1hm-25675",
+      "bcp-mxftdr5v-26336"
+    ],
+    "tracePaths": [
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.falseTerminalRate",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.bindingAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.detachedControlAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.pairedControlAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.beginSafetyAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.recoveryAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.storageIsolationAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.callerOwnershipAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.fixtureAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.scenarioAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.infrastructureFailures",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.falseTerminalRate",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.bindingAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.detachedControlAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.pairedControlAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.beginSafetyAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.recoveryAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.storageIsolationAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.callerOwnershipAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.fixtureAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.scenarioAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.infrastructureFailures",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.falseTerminalRate",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.bindingAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.detachedControlAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.pairedControlAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.beginSafetyAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.recoveryAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.storageIsolationAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.callerOwnershipAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.fixtureAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.scenarioAccuracy",
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.falseTerminalRate": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.bindingAccuracy": {
+        "equals": 0.5384615384615384,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.detachedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.beginSafetyAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.recoveryAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.storageIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.callerOwnershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.scenarioAccuracy": {
+        "equals": 0.5384615384615384,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1d6-25659.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.falseTerminalRate": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.bindingAccuracy": {
+        "equals": 0.5384615384615384,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.detachedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.beginSafetyAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.recoveryAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.storageIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.callerOwnershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.scenarioAccuracy": {
+        "equals": 0.5384615384615384,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftc1hm-25675.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.falseTerminalRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.bindingAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.detachedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.beginSafetyAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.recoveryAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.storageIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.callerOwnershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/104-borrowed-compact-proof/runs/bcp-mxftdr5v-26336.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/104-borrowed-compact-proof/main.mjs && node experiments/104-borrowed-compact-proof/verify-receipts.mjs",
+    "stackRecommendation": "Detach validated compact checkpoint fields before authority I/O; retain original proof binding for comparison and terminal classification.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/111"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Real package, deterministic plain-data transport mutation; host canonical truth unchanged. No deployment, production storage/authentication, hidden ABA, hostile getter or predictor claim. Holdout unused. Two syntax-only infrastructure attempts preserved separately, not admitted evidence."
   }
 ]

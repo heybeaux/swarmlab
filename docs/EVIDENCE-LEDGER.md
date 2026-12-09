@@ -1289,3 +1289,7 @@ prove protocol behavior, not production durability/authentication, hidden ABA,
 post-return freshness, deployment or external-effect cancellation. No .acr changes;
 Territory refresh not needed.
 Next hypothesis: Can mutation of a host-returned durable policy marker during later authority reads alter its validated binding? Deduplicate borrowed host-object ownership across lifecycle APIs before selection.
+
+## RT-94 — Borrowed compact proof integrity
+
+Exp104: current Aegis accepted12/12 conflicting replacement proofs; candidate accepted0/12 and passed52/52 unchanged scenarios. See [experiment](../experiments/104-borrowed-compact-proof/README.md), [Spec110](../specs/110-borrowed-compact-proof.md), committed red/red/green receipts, and [Aegis PR111](https://github.com/heybeaux/aegis/pull/111). Replay and tamper checks verify raw observations. Existing exp49/89 are regressions only.
