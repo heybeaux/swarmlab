@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dji-mxlj066v-75654",
+    "role": "baseline",
+    "sha256": "d1378fabb7680139ec27117518c2552a0844aad8efe6e6dae2b6974be67f9d2d",
+    "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+    "packageSha": "40a0731d33ed352665e80bd4a6b424eda2811182d2662f060b83a8cc71232066",
+    "summary": {
+      "falseLabelRate": 0.9230769230769231,
+      "scenarioAccuracy": 0.4,
+      "pairedControlAccuracy": 1,
+      "orderAccuracy": 1,
+      "inputIsolationAccuracy": 1,
+      "fixtureAccuracy": 1,
+      "infrastructureFailures": 0
+    }
+  },
+  {
+    "id": "dji-mxlj0evi-75959",
+    "role": "baseline",
+    "sha256": "f733fbab9a48ae2edc0f2a0c2f3d213511603d6453fdce1315e3b3501f493f10",
+    "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+    "packageSha": "40a0731d33ed352665e80bd4a6b424eda2811182d2662f060b83a8cc71232066",
+    "summary": {
+      "falseLabelRate": 0.9230769230769231,
+      "scenarioAccuracy": 0.4,
+      "pairedControlAccuracy": 1,
+      "orderAccuracy": 1,
+      "inputIsolationAccuracy": 1,
+      "fixtureAccuracy": 1,
+      "infrastructureFailures": 0
+    }
+  },
+  {
+    "id": "dji-mxlj1xud-77813",
+    "role": "candidate",
+    "sha256": "f358d56a5c7b2ec1e7b216b3cc85b99cc0be598e60530573362a99b48c204c25",
+    "aegisSha": "c90e2e91167a700df2766715bea02aa896c107bb",
+    "packageSha": "2e6a2da3cd14b7517ce034875e4040b2a960c1992602dee0bf1e6c85022a3352",
+    "summary": {
+      "falseLabelRate": 0,
+      "scenarioAccuracy": 1,
+      "pairedControlAccuracy": 1,
+      "orderAccuracy": 1,
+      "inputIsolationAccuracy": 1,
+      "fixtureAccuracy": 1,
+      "infrastructureFailures": 0
+    }
+  }
+]

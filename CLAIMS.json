@@ -13562,5 +13562,137 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Real package, deterministic plain-data transport mutation; host canonical truth unchanged. No deployment, production storage/authentication, hidden ABA, hostile getter or predictor claim. Holdout unused. Two syntax-only infrastructure attempts preserved separately, not admitted evidence."
+  },
+  {
+    "id": "RT-95",
+    "claim": "Collector identity checks prevent explicit contradictions and exact ambiguity from becoming labels in the frozen exp105 corpus.",
+    "experiment": "experiments/105-dataset-join-identity",
+    "spec": "specs/111-dataset-join-identity.md",
+    "runIds": [
+      "dji-mxlj066v-75654",
+      "dji-mxlj0evi-75959",
+      "dji-mxlj1xud-77813"
+    ],
+    "tracePaths": [
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.falseLabelRate",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.scenarioAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.pairedControlAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.orderAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.inputIsolationAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.fixtureAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.infrastructureFailures",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.falseLabelRate",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.scenarioAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.pairedControlAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.orderAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.inputIsolationAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.fixtureAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.infrastructureFailures",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.falseLabelRate",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.scenarioAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.pairedControlAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.orderAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.inputIsolationAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.fixtureAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.falseLabelRate": {
+        "equals": 0.9230769230769231,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.scenarioAccuracy": {
+        "equals": 0.4,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.orderAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.inputIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.falseLabelRate": {
+        "equals": 0.9230769230769231,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.scenarioAccuracy": {
+        "equals": 0.4,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.orderAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.inputIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.falseLabelRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.orderAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.inputIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/105-dataset-join-identity/main.mjs && node experiments/105-dataset-join-identity/verify.mjs",
+    "stackRecommendation": "Check mutually present identity and prohibit fuzzy override of exact contradictions or ambiguity.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/112"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic valid records through real CLI; not authentication or model-quality evidence. Same 40 cases, no tuning. Two red baselines preserved. CI and release status separate."
   }
 ]
