@@ -2952,3 +2952,22 @@ No actual effect, deployment, production authentication/durability, hostile-gett
 post-return freshness or predictor claim. Reserved holdout unused. No .acr changes;
 Territory refresh unnecessary.
 Next hypothesis: Can borrowed journal effect records mutate across later revision/witness reads and replace a previously validated terminal receipt? Deduplicate before selecting.
+
+## 2026-12-15 — Exp107: output columns must not change the denominator
+
+Pre-registration `ed77136`, frozen harness `a0c3be0`. Real public Aegis benchmark
+API on baseline `795950fd60a7dc14e11e1a531fe24bfaac2fd192` reports correct reduction
+and subset parity in **15/30** cases, identically twice. Full controls, input integrity
+and key ordering pass30/30. Candidate `7984a9abdff4f0e94e873762ae1d90491f1d33cb` passes **30/30**
+with the same six populations and five selections.
+
+The benchmark previously used zero baseline failures whenever callers omitted `none`.
+It now computes that counterfactual privately; returned configurations remain unchanged.
+This improves measurement correctness, not runtime policy or trained predictor quality.
+Two focused regression tests added; the subset test fails on baseline. Raw red/green
+observations and hash-bound receipts live in [exp107](experiments/107-config-subset-measurement/README.md).
+No threshold tuning or holdout use; no .acr changes or Territory refresh. CI/merge
+state is recorded separately in the nightly ledger.
+Next hypothesis: Does report serialization preserve a caller's measured results without mutation? Deduplicate before selecting.
+
+Validation: 8 focused tests pass (1 fails on baseline); full Aegis release check passes, including 58/58 historical gates. SwarmLab evidence verification passes:91claims,231traces,2216assertions. These are regression checks, not novel evidence. Runtime-package PR: https://github.com/heybeaux/aegis/pull/114.
