@@ -13562,5 +13562,122 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Real package, deterministic plain-data transport mutation; host canonical truth unchanged. No deployment, production storage/authentication, hidden ABA, hostile getter or predictor claim. Holdout unused. Two syntax-only infrastructure attempts preserved separately, not admitted evidence."
+  },
+  {
+    "id": "RT-97",
+    "claim": "Config subset selection preserves synthetic failed-call reduction after computing the implicit baseline.",
+    "experiment": "experiments/107-config-subset-measurement",
+    "spec": "specs/113-config-subset-measurement.md",
+    "runIds": [
+      "subset-1797406386680-29114",
+      "subset-1797406389072-29157",
+      "subset-1797406444611-29987"
+    ],
+    "tracePaths": [
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.reductionAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.subsetAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.controlAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.keyAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.inputIntegrity",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.infrastructureFailures",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.reductionAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.subsetAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.controlAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.keyAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.inputIntegrity",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.infrastructureFailures",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.reductionAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.subsetAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.controlAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.keyAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.inputIntegrity",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.reductionAccuracy": {
+        "equals": 0.5,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.subsetAccuracy": {
+        "equals": 0.5,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.keyAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.reductionAccuracy": {
+        "equals": 0.5,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.subsetAccuracy": {
+        "equals": 0.5,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.keyAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.reductionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.subsetAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.keyAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "node experiments/107-config-subset-measurement/verify.mjs",
+    "stackRecommendation": "Compute counterfactual baseline independently of requested report columns.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/114"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic measurement correctness only. Two red runs and one green; raw receipts independently replayed. No runtime or predictor improvement claim."
   }
 ]
