@@ -1,0 +1,11 @@
+
+ RUN  v3.2.6 /Users/beauxwalton/projects/worktrees/aegis-2026-12-17-exp109/packages/aegis-bench
+
+ ✓ test/report.test.ts (4 tests) 1ms
+ ✓ test/determinism.test.ts (3 tests) 630ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  23:34:02
+   Duration  884ms (transform 69ms, setup 0ms, collect 297ms, tests 632ms, environment 0ms, prepare 68ms)
+

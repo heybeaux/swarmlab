@@ -15,3 +15,10 @@ Build real public @heybeaux/aegis-bench in /Users/beauxwalton/projects/worktrees
 Exact baseline twice and warranted post-fix command from SwarmLab worktree:
 `AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2026-12-17-exp109 node experiments/109-safety-verdict-accounting/main.mjs`
 Store exact git SHA, source/build/harness hashes, run IDs, raw observations and score receipts. After novel work run focused safety tests, pnpm run release:check and npm run verify:evidence. No .acr changes planned. No production reliability inference from synthetic labels.
+
+
+## 2026-12-17 — Exp109 safety verdict accounting: honest null
+
+Preregistration `ded28da`, harness `2641080`. Real Aegis `795950fd60a7dc14e11e1a531fe24bfaac2fd192` passed both 36-row runs: sva-1797579167077-35412, sva-1797579167136-35400. Confusion, rate, latency and ownership accuracy all1; exceptions0. All verdict pairs, empty and imbalanced populations, row reversal and repeated IDs are covered. Raw rows are identical; receipt replay and216 metric-tamper assertions pass.
+
+No Aegis change is warranted. This tests synthetic measurement accounting, not runtime policy, predictor quality or production reliability. No thresholds tuned or holdout used. Regression/CI/merge status is recorded separately in the nightly ledger. No .acr changes. Next hypothesis: borrowed full journal records during begin preflight/CAS; deduplicate against exp106 resolver coverage before selection.
