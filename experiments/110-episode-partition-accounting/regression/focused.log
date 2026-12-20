@@ -1,0 +1,52 @@
+
+> @heybeaux/aegis-bench@0.1.0 test /Users/beauxwalton/projects/worktrees/aegis-2026-12-19-exp110/packages/aegis-bench
+> vitest run -- test/tooluse.test.ts
+
+
+ RUN  v3.2.6 /Users/beauxwalton/projects/worktrees/aegis-2026-12-19-exp110/packages/aegis-bench
+
+ ✓ test/swarmlab-evidence.test.ts (20 tests) 14ms
+ ✓ test/rt08-runtime-policy.test.ts (2 tests) 2ms
+ ✓ test/rt11-runtime-policy.test.ts (2 tests) 2ms
+ ✓ test/rt10-runtime-policy.test.ts (2 tests) 2ms
+ ✓ test/rt09-runtime-policy.test.ts (2 tests) 2ms
+ ✓ test/rt07-runtime-policy.test.ts (2 tests) 2ms
+ ✓ test/rt13-runtime-policy.test.ts (2 tests) 3ms
+ ✓ test/rt14-runtime-policy.test.ts (2 tests) 2ms
+ ✓ test/rt12-runtime-policy.test.ts (2 tests) 2ms
+ ✓ test/rt16-runtime-policy.test.ts (2 tests) 3ms
+ ✓ test/rt15-runtime-policy.test.ts (2 tests) 3ms
+ ✓ test/real.test.ts (8 tests) 9ms
+ ✓ test/tooluse.test.ts (6 tests) 3ms
+stdout | test/parity-autoharness.test.ts > AutoHarness parity — tests/test_risk.py corpus > writes a parity report artifact + prints summary
+
+=== AutoHarness parity: tests/test_risk.py ===
+source SHA      : 3561e468f9ca9f9bf282512e695bd32e4e90fef4
+extracted cases : 47
+excluded        : 3
+applicable      : 44
+passed          : 44
+failed          : 0
+parity          : 100.0%
+
+--- excluded (with reason) ---
+  TestCustomRules::test_invalid_level_rejected
+      Framework-API: tests add_custom_rule() level validation; Aegis validates rules at JSON load, not via a runtime setter.
+  TestCustomRules::test_invalid_regex_rejected
+      Framework-API: tests add_custom_rule() regex validation; same — load-time concern, no runtime setter.
+  TestRiskClassifierMisc::test_invalid_mode_rejected
+      Framework-API: tests RiskClassifier(mode=...) constructor validation; Aegis has no runtime mode param.
+
+report written: /Users/beauxwalton/projects/worktrees/aegis-2026-12-19-exp110/packages/aegis-bench/results/parity-autoharness-2026-06-14.json
+
+
+ ✓ test/parity-autoharness.test.ts (2 tests) 3ms
+ ✓ test/report.test.ts (4 tests) 1ms
+ ✓ test/determinism.test.ts (3 tests) 717ms
+   ✓ determinism > same seed -> byte-identical JSON  359ms
+
+ Test Files  16 passed (16)
+      Tests  63 passed (63)
+   Start at  23:33:45
+   Duration  1.09s (transform 359ms, setup 0ms, collect 1.57s, tests 772ms, environment 2ms, prepare 1.26s)
+

@@ -13562,5 +13562,76 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Real package, deterministic plain-data transport mutation; host canonical truth unchanged. No deployment, production storage/authentication, hidden ABA, hostile getter or predictor claim. Holdout unused. Two syntax-only infrastructure attempts preserved separately, not admitted evidence."
+  },
+  {
+    "id": "EXP110-NULL",
+    "claim": "The no-harness tool-use benchmark preserves call-weighted cumulative rates across the frozen unequal and empty episode partitions; honest null, no Aegis improvement claimed.",
+    "experiment": "experiments/110-episode-partition-accounting",
+    "spec": "specs/116-episode-partition-accounting.md",
+    "runIds": [
+      "epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899",
+      "epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006"
+    ],
+    "tracePaths": [
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899.jsonl",
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899.jsonl#last.prefixAccuracy",
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899.jsonl#last.aggregateAccuracy",
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899.jsonl#last.inputIntegrity",
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899.jsonl#last.exceptions",
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006.jsonl#last.prefixAccuracy",
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006.jsonl#last.aggregateAccuracy",
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006.jsonl#last.inputIntegrity",
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006.jsonl#last.exceptions"
+    ],
+    "expectedValues": {
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899.jsonl#last.prefixAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899.jsonl#last.aggregateAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991537-844a9b88-521d-4311-9cba-7f1fbb298899.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006.jsonl#last.prefixAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006.jsonl#last.aggregateAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/110-episode-partition-accounting/runs/epa-1797751991632-3ad33bbc-462d-44df-8644-61b9d1525006.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/110-episode-partition-accounting/main.mjs",
+    "stackRecommendation": "Retain current accounting. No Aegis patch warranted. Synthetic baseline measurement only.",
+    "stackReposAndPRs": [
+      {
+        "repo": "https://github.com/heybeaux/aegis",
+        "commits": [
+          "795950fd60a7dc14e11e1a531fe24bfaac2fd192"
+        ],
+        "prs": []
+      }
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Pre-registration363347f; harness d579314. Two identical 40-row runs. Independent raw receipt verifier checks scenario coverage and every observation; no runtime-policy claim."
   }
 ]

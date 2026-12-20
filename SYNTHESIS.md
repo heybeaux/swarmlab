@@ -2952,3 +2952,8 @@ No actual effect, deployment, production authentication/durability, hostile-gett
 post-return freshness or predictor claim. Reserved holdout unused. No .acr changes;
 Territory refresh unnecessary.
 Next hypothesis: Can borrowed journal effect records mutate across later revision/witness reads and replace a previously validated terminal receipt? Deduplicate before selecting.
+
+
+## Exp110 — Episode partition accounting (2026-12-19)
+
+Honest null against Aegis `795950fd60a7dc14e11e1a531fe24bfaac2fd192`: two identical 40-observation runs passed prefixAccuracy=1, aggregateAccuracy=1, inputIntegrity=1, exceptions=0. Unequal episode lengths, empty episodes and nonconsecutive episode IDs preserve the no-harness baseline accounting. This is synthetic measurement correctness, not evidence of runtime policy or predictor improvement. No Aegis patch warranted. See [spec116](specs/116-episode-partition-accounting.md), claim EXP110-NULL and experiment raw receipts. CI/PR landing remains pending.

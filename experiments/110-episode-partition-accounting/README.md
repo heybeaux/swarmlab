@@ -18,3 +18,8 @@ Build real Aegis at /Users/beauxwalton/projects/worktrees/aegis-2026-12-19-exp11
 Baseline (twice), and identical post-fix command if warranted, from SwarmLab:
 `AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2026-12-19-exp110 node experiments/110-episode-partition-accounting/main.mjs`
 Record full raw observations, exact git SHA, source/dist/harness hashes and run IDs. Regression only after novel work: focused tooluse tests, pnpm run release:check, npm run verify:evidence. No .acr changes planned. No inference about production security or real learning effectiveness.
+
+## Observed baseline
+Two identical 40-row runs: prefixAccuracy=1, aggregateAccuracy=1, inputIntegrity=1, exceptions=0. Honest null; no Aegis change. Raw receipts and score traces are in runs/. Verify with `node experiments/110-episode-partition-accounting/verify.mjs`.
+
+Regression verification (not novel evidence): Aegis benchmark suite 63 tests passed; full release:check passed including 58/58 historical evidence gates; SwarmLab verify:evidence passed (91 claims,230 traces,2206 assertions). Logs are in regression/. No .acr change; Territory refresh unnecessary.
