@@ -1,0 +1,348 @@
+
+> aegis-root@ release:check /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111
+> pnpm build && pnpm typecheck && pnpm test && pnpm run bench:swarmlab-evidence
+
+
+> aegis-root@ build /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111
+> pnpm -r build
+
+Scope: 6 of 7 workspace projects
+packages/core build$ tsup src/index.ts src/test-helpers.ts --format esm --dts --sourcemap
+packages/core build: CLI Building entry: src/index.ts, src/test-helpers.ts
+packages/core build: CLI Using tsconfig: tsconfig.json
+packages/core build: CLI tsup v8.5.1
+packages/core build: CLI Target: es2022
+packages/core build: ESM Build start
+packages/core build: ESM dist/test-helpers.js     3.52 KB
+packages/core build: ESM dist/index.js            150.20 KB
+packages/core build: ESM dist/test-helpers.js.map 10.77 KB
+packages/core build: ESM dist/index.js.map        369.03 KB
+packages/core build: ESM ⚡️ Build success in 22ms
+packages/core build: DTS Build start
+packages/core build: DTS ⚡️ Build success in 780ms
+packages/core build: DTS dist/index.d.ts          91.40 KB
+packages/core build: DTS dist/test-helpers.d.ts   3.58 KB
+packages/core build: DTS dist/types-CaHXWziv.d.ts 14.34 KB
+packages/core build: Done
+packages/aegis build$ tsup src/index.ts --format esm --dts --sourcemap
+packages/aegis build: CLI Building entry: src/index.ts
+packages/aegis build: CLI Using tsconfig: tsconfig.json
+packages/aegis build: CLI tsup v8.5.1
+packages/aegis build: CLI Target: es2022
+packages/aegis build: ESM Build start
+packages/aegis build: ESM dist/index.js     49.87 KB
+packages/aegis build: ESM dist/index.js.map 103.35 KB
+packages/aegis build: ESM ⚡️ Build success in 14ms
+packages/aegis build: DTS Build start
+packages/aegis build: DTS ⚡️ Build success in 433ms
+packages/aegis build: DTS dist/index.d.ts 28.46 KB
+packages/aegis build: Done
+packages/aegis-label build$ tsup src/index.ts --format esm --dts --sourcemap
+packages/aegis-collect build$ tsup src/index.ts src/outcome.ts src/build-dataset.ts --format esm --dts --sourcemap
+packages/aegis-label build: CLI Building entry: src/index.ts
+packages/aegis-label build: CLI Using tsconfig: tsconfig.json
+packages/aegis-label build: CLI tsup v8.5.1
+packages/aegis-label build: CLI Target: es2022
+packages/aegis-label build: ESM Build start
+packages/aegis-label build: ESM dist/index.js     21.61 KB
+packages/aegis-label build: ESM dist/index.js.map 75.12 KB
+packages/aegis-label build: ESM ⚡️ Build success in 14ms
+packages/aegis-collect build: CLI Building entry: src/build-dataset.ts, src/index.ts, src/outcome.ts
+packages/aegis-collect build: CLI Using tsconfig: tsconfig.json
+packages/aegis-collect build: CLI tsup v8.5.1
+packages/aegis-label build: DTS Build start
+packages/aegis-collect build: CLI Target: es2022
+packages/aegis-collect build: ESM Build start
+packages/aegis-collect build: ESM dist/chunk-P7IHDRC4.js     533.00 B
+packages/aegis-collect build: ESM dist/chunk-Q6FB3QJ3.js     1.84 KB
+packages/aegis-collect build: ESM dist/index.js              4.64 KB
+packages/aegis-collect build: ESM dist/outcome.js            1.15 KB
+packages/aegis-collect build: ESM dist/build-dataset.js      5.06 KB
+packages/aegis-collect build: ESM dist/chunk-P7IHDRC4.js.map 2.14 KB
+packages/aegis-collect build: ESM dist/chunk-Q6FB3QJ3.js.map 3.85 KB
+packages/aegis-collect build: ESM dist/index.js.map          17.92 KB
+packages/aegis-collect build: ESM dist/build-dataset.js.map  11.16 KB
+packages/aegis-collect build: ESM dist/outcome.js.map        3.66 KB
+packages/aegis-collect build: ESM ⚡️ Build success in 13ms
+packages/aegis-collect build: DTS Build start
+packages/aegis-label build: DTS ⚡️ Build success in 402ms
+packages/aegis-label build: DTS dist/index.d.ts 35.81 KB
+packages/aegis-label build: Done
+packages/aegis-collect build: DTS ⚡️ Build success in 540ms
+packages/aegis-collect build: DTS dist/build-dataset.d.ts 20.00 B
+packages/aegis-collect build: DTS dist/index.d.ts         11.63 KB
+packages/aegis-collect build: DTS dist/outcome.d.ts       20.00 B
+packages/aegis-collect build: Done
+packages/aegis-bench build$ tsup src/index.ts src/cli.ts --format esm --dts --sourcemap
+packages/aegis-hook build$ ./node_modules/.bin/tsup src/index.ts src/cli.ts --format esm --dts --sourcemap
+packages/aegis-bench build: CLI Building entry: src/cli.ts, src/index.ts
+packages/aegis-bench build: CLI Using tsconfig: tsconfig.json
+packages/aegis-bench build: CLI tsup v8.5.1
+packages/aegis-bench build: CLI Target: es2022
+packages/aegis-bench build: ESM Build start
+packages/aegis-bench build: ESM dist/index.js              1.39 KB
+packages/aegis-bench build: ESM dist/cli.js                8.86 KB
+packages/aegis-bench build: ESM dist/chunk-CBMHELPM.js     177.43 KB
+packages/aegis-bench build: ESM dist/index.js.map          71.00 B
+packages/aegis-bench build: ESM dist/cli.js.map            17.32 KB
+packages/aegis-bench build: ESM dist/chunk-CBMHELPM.js.map 322.26 KB
+packages/aegis-bench build: ESM ⚡️ Build success in 20ms
+packages/aegis-bench build: DTS Build start
+packages/aegis-hook build: CLI Building entry: src/cli.ts, src/index.ts
+packages/aegis-hook build: CLI Using tsconfig: tsconfig.json
+packages/aegis-hook build: CLI tsup v8.5.1
+packages/aegis-hook build: CLI Target: es2022
+packages/aegis-hook build: ESM Build start
+packages/aegis-hook build: ESM dist/cli.js                2.68 KB
+packages/aegis-hook build: ESM dist/chunk-6DWQH4H5.js     134.49 KB
+packages/aegis-hook build: ESM dist/index.js              23.33 KB
+packages/aegis-hook build: ESM dist/cli.js.map            5.51 KB
+packages/aegis-hook build: ESM dist/index.js.map          35.24 KB
+packages/aegis-hook build: ESM dist/chunk-6DWQH4H5.js.map 290.02 KB
+packages/aegis-hook build: ESM ⚡️ Build success in 22ms
+packages/aegis-hook build: DTS Build start
+packages/aegis-bench build: DTS ⚡️ Build success in 724ms
+packages/aegis-bench build: DTS dist/cli.d.ts   20.00 B
+packages/aegis-bench build: DTS dist/index.d.ts 31.44 KB
+packages/aegis-bench build: Done
+packages/aegis-hook build: DTS ⚡️ Build success in 834ms
+packages/aegis-hook build: DTS dist/cli.d.ts   20.00 B
+packages/aegis-hook build: DTS dist/index.d.ts 46.85 KB
+packages/aegis-hook build: Done
+
+> aegis-root@ typecheck /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111
+> pnpm -r typecheck
+
+Scope: 6 of 7 workspace projects
+packages/core typecheck$ tsc --noEmit
+packages/core typecheck: Done
+packages/aegis typecheck$ tsc --noEmit
+packages/aegis typecheck: Done
+packages/aegis-label typecheck$ tsc --noEmit
+packages/aegis-collect typecheck$ tsc --noEmit
+packages/aegis-label typecheck: Done
+packages/aegis-collect typecheck: Done
+packages/aegis-bench typecheck$ tsc --noEmit
+packages/aegis-hook typecheck$ ./node_modules/.bin/tsc --noEmit
+packages/aegis-bench typecheck: Done
+packages/aegis-hook typecheck: Done
+
+> aegis-root@ test /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111
+> pnpm -r test
+
+Scope: 6 of 7 workspace projects
+packages/core test$ vitest run
+packages/core test:  RUN  v3.2.6 /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111/packages/core
+packages/core test:  ✓ test/jsonpath.test.ts (50 tests) 6ms
+packages/core test:  ✓ test/otel-exporter.test.ts (19 tests) 8ms
+packages/core test:  ✓ test/persistence.test.ts (14 tests) 8ms
+packages/core test:  ✓ test/policy.test.ts (72 tests) 18ms
+packages/core test:  ✓ test/handler.test.ts (64 tests) 56ms
+packages/core test:  ✓ test/redact.test.ts (28 tests) 10ms
+packages/core test:  ✓ test/session-manager.test.ts (31 tests) 13ms
+packages/core test:  ✓ test/redact-json.test.ts (32 tests) 12ms
+packages/core test:  ✓ test/token-store.test.ts (49 tests) 16ms
+packages/core test:  ✓ test/config.test.ts (32 tests) 73ms
+packages/core test:  ✓ test/contract.test.ts (14 tests) 84ms
+packages/core test:  ✓ test/error-boundaries.test.ts (35 tests) 87ms
+packages/core test: stderr | test/pipeline.test.ts > Pipeline > pipeline-level retry does not compound with wrapAgent (#23)
+packages/core test: [lattice] wrapAgent("always-fails"): breaker.onReject='retry' is deprecated and now behaves like 'abort'. Move retry orchestration to the pipeline layer (PipelineBuilder.onReject('retry', { maxRetries })). See issue #23 / audit finding H14.
+packages/core test:  ✓ test/new-features.test.ts (19 tests) 165ms
+packages/core test:  ✓ test/test-helpers.test.ts (14 tests) 6ms
+packages/core test:  ✓ test/pipeline.test.ts (11 tests) 283ms
+packages/core test:  ✓ test/integration.test.ts (3 tests) 95ms
+packages/core test:  ✓ test/rate-limit.test.ts (8 tests) 3ms
+packages/core test:  ✓ test/canonical.test.ts (12 tests) 3ms
+packages/core test:  ✓ test/breaker.test.ts (30 tests) 356ms
+packages/core test:  ✓ test/events.test.ts (9 tests) 7ms
+packages/core test:  ✓ test/similarity.test.ts (14 tests) 41ms
+packages/core test:  ✓ test/l0-integration.test.ts (6 tests) 63ms
+packages/core test:  ✓ test/canonical-amplification.test.ts (2 tests) 32ms
+packages/core test:  ✓ test/parallel.test.ts (11 tests) 203ms
+packages/core test:  ✓ test/observability.test.ts (8 tests) 91ms
+packages/core test:  ✓ test/compliance.test.ts (26 tests) 834ms
+packages/core test:  ✓ test/audit-durability.test.ts (15 tests) 2154ms
+packages/core test:    ✓ concurrent appends from racing instances (#4, #5) > serializes appends so every entry has a unique sequence and verifies clean  607ms
+packages/core test:    ✓ streaming reads do not OOM on large logs (#3) > verifies a large (100k-entry) log without loading the file into memory  337ms
+packages/core test:    ✓ streaming reads do not OOM on large logs (#3) > iterateAuditLog yields one entry at a time (async generator)  814ms
+packages/core test:  Test Files  27 passed (27)
+packages/core test:       Tests  628 passed (628)
+packages/core test:    Start at  23:33:50
+packages/core test:    Duration  2.60s (transform 741ms, setup 0ms, collect 3.87s, tests 4.73s, environment 2ms, prepare 1.85s)
+packages/core test: Done
+packages/aegis test$ vitest run
+packages/aegis test:  RUN  v3.2.6 /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111/packages/aegis
+packages/aegis test:  ✓ test/default-policy-isolation.test.ts (14 tests) 4ms
+packages/aegis test:  ✓ test/source-policy-expiry.test.ts (25 tests) 10ms
+packages/aegis test:  ✓ test/merged-rule-ownership.test.ts (20 tests) 6ms
+packages/aegis test:  ✓ test/source-policy-input-integrity.test.ts (9 tests) 6ms
+packages/aegis test:  ✓ test/loaded-rule-ownership.test.ts (20 tests) 11ms
+packages/aegis test:  ✓ test/merge-coverage.test.ts (21 tests) 15ms
+packages/aegis test:  ✓ test/predictor-contract.test.ts (51 tests) 15ms
+packages/aegis test:  ✓ test/evaluation-ownership.test.ts (10 tests) 5ms
+packages/aegis test:  ✓ test/preprocess-admission.test.ts (16 tests) 18ms
+packages/aegis test:  ✓ test/source-policy-checkpoint.test.ts (29 tests) 20ms
+packages/aegis test:  ✓ test/evaluate.test.ts (55 tests) 28ms
+packages/aegis test:  ✓ test/encoded-occurrence.test.ts (17 tests) 47ms
+packages/aegis test:  ✓ test/compiled-rule-binding-drift.test.ts (15 tests) 89ms
+packages/aegis test:  ✓ test/compiled-rule-binding.test.ts (28 tests) 104ms
+packages/aegis test:  ✓ test/public-types.test.ts (1 test) 1ms
+packages/aegis test:  ✓ test/target-list-admission.test.ts (17 tests) 225ms
+packages/aegis test:  ✓ test/workflow-resume.test.ts (3 tests) 2ms
+packages/aegis test:  ✓ test/integrated-rule-scope.test.ts (1 test) 2ms
+packages/aegis test:  ✓ test/process-input.test.ts (4 tests) 3ms
+packages/aegis test:  ✓ test/safe-command-newline.test.ts (10 tests) 2ms
+packages/aegis test:  ✓ test/content-fragments.test.ts (3 tests) 5ms
+packages/aegis test:  ✓ test/runtime-regex-budget.test.ts (25 tests) 264ms
+packages/aegis test:  ✓ test/cumulative-regex-work.test.ts (19 tests) 717ms
+packages/aegis test:  ✓ test/loader-probe-preemption.test.ts (18 tests) 953ms
+packages/aegis test:  Test Files  24 passed (24)
+packages/aegis test:       Tests  431 passed (431)
+packages/aegis test:    Start at  23:33:53
+packages/aegis test:    Duration  1.52s (transform 467ms, setup 0ms, collect 1.82s, tests 2.55s, environment 2ms, prepare 1.90s)
+packages/aegis test: Done
+packages/aegis-collect test$ vitest run
+packages/aegis-label test$ vitest run
+packages/aegis-collect test:  RUN  v3.2.6 /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111/packages/aegis-collect
+packages/aegis-collect test:  ✓ test/classify-error.test.ts (4 tests) 1ms
+packages/aegis-collect test:  ✓ test/record-outcome.test.ts (1 test) 3ms
+packages/aegis-collect test:  ✓ test/build-dataset.test.ts (8 tests) 10ms
+packages/aegis-collect test:  ✓ test/record.test.ts (9 tests) 8ms
+packages/aegis-collect test:  Test Files  4 passed (4)
+packages/aegis-collect test:       Tests  22 passed (22)
+packages/aegis-collect test:    Start at  23:33:55
+packages/aegis-collect test:    Duration  226ms (transform 76ms, setup 0ms, collect 117ms, tests 22ms, environment 0ms, prepare 134ms)
+packages/aegis-label test:  RUN  v3.2.6 /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111/packages/aegis-label
+packages/aegis-collect test: Done
+packages/aegis-label test:  ✓ test/resolve.test.ts (18 tests) 3ms
+packages/aegis-label test:  ✓ test/features.test.ts (12 tests) 3ms
+packages/aegis-label test:  ✓ test/rollback-proximity.test.ts (10 tests) 3ms
+packages/aegis-label test:  ✓ test/window.test.ts (10 tests) 3ms
+packages/aegis-label test:  ✓ test/sonder-reader.test.ts (9 tests) 9ms
+packages/aegis-label test:  ✓ test/mint.test.ts (10 tests) 4ms
+packages/aegis-label test:  ✓ test/run.test.ts (9 tests) 10ms
+packages/aegis-label test: (node:84788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+packages/aegis-label test: (Use `node --trace-warnings ...` to show where the warning was created)
+packages/aegis-label test:  ✓ test/dataset.test.ts (8 tests) 15ms
+packages/aegis-label test:  Test Files  8 passed (8)
+packages/aegis-label test:       Tests  86 passed (86)
+packages/aegis-label test:    Start at  23:33:56
+packages/aegis-label test:    Duration  261ms (transform 173ms, setup 0ms, collect 337ms, tests 51ms, environment 1ms, prepare 361ms)
+packages/aegis-label test: Done
+packages/aegis-bench test$ vitest run
+packages/aegis-hook test$ ./node_modules/.bin/vitest run
+packages/aegis-bench test:  RUN  v3.2.6 /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111/packages/aegis-bench
+packages/aegis-hook test:  RUN  v3.2.6 /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111/packages/aegis-hook
+packages/aegis-bench test:  ✓ test/rt13-runtime-policy.test.ts (2 tests) 6ms
+packages/aegis-bench test:  ✓ test/rt15-runtime-policy.test.ts (2 tests) 6ms
+packages/aegis-bench test:  ✓ test/rt08-runtime-policy.test.ts (2 tests) 3ms
+packages/aegis-bench test:  ✓ test/rt12-runtime-policy.test.ts (2 tests) 4ms
+packages/aegis-bench test:  ✓ test/rt14-runtime-policy.test.ts (2 tests) 3ms
+packages/aegis-bench test:  ✓ test/rt10-runtime-policy.test.ts (2 tests) 2ms
+packages/aegis-bench test:  ✓ test/rt09-runtime-policy.test.ts (2 tests) 3ms
+packages/aegis-bench test:  ✓ test/rt11-runtime-policy.test.ts (2 tests) 2ms
+packages/aegis-bench test:  ✓ test/rt16-runtime-policy.test.ts (2 tests) 4ms
+packages/aegis-bench test:  ✓ test/rt07-runtime-policy.test.ts (2 tests) 3ms
+packages/aegis-bench test:  ✓ test/real.test.ts (8 tests) 16ms
+packages/aegis-bench test:  ✓ test/swarmlab-evidence.test.ts (20 tests) 16ms
+packages/aegis-bench test:  ✓ test/tooluse.test.ts (6 tests) 2ms
+packages/aegis-hook test:  ✓ test/stdin.test.ts (18 tests) 4ms
+packages/aegis-bench test: stdout | test/parity-autoharness.test.ts > AutoHarness parity — tests/test_risk.py corpus > writes a parity report artifact + prints summary
+packages/aegis-bench test: === AutoHarness parity: tests/test_risk.py ===
+packages/aegis-bench test: source SHA      : 3561e468f9ca9f9bf282512e695bd32e4e90fef4
+packages/aegis-bench test: extracted cases : 47
+packages/aegis-bench test: excluded        : 3
+packages/aegis-bench test: applicable      : 44
+packages/aegis-bench test: passed          : 44
+packages/aegis-bench test: failed          : 0
+packages/aegis-bench test: parity          : 100.0%
+packages/aegis-bench test: --- excluded (with reason) ---
+packages/aegis-bench test:   TestCustomRules::test_invalid_level_rejected
+packages/aegis-bench test:       Framework-API: tests add_custom_rule() level validation; Aegis validates rules at JSON load, not via a runtime setter.
+packages/aegis-bench test:   TestCustomRules::test_invalid_regex_rejected
+packages/aegis-bench test:       Framework-API: tests add_custom_rule() regex validation; same — load-time concern, no runtime setter.
+packages/aegis-bench test:   TestRiskClassifierMisc::test_invalid_mode_rejected
+packages/aegis-bench test:       Framework-API: tests RiskClassifier(mode=...) constructor validation; Aegis has no runtime mode param.
+packages/aegis-bench test: report written: /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111/packages/aegis-bench/results/parity-autoharness-2026-06-14.json
+packages/aegis-bench test:  ✓ test/parity-autoharness.test.ts (2 tests) 3ms
+packages/aegis-hook test:  ✓ test/approval-terminal-write-attestation.test.ts (6 tests) 4ms
+packages/aegis-hook test:  ✓ test/approval-compaction-proof.test.ts (5 tests) 4ms
+packages/aegis-hook test:  ✓ test/durable-resolver-entry.test.ts (14 tests) 18ms
+packages/aegis-hook test:  ✓ test/journal-authorization-drift.test.ts (19 tests) 21ms
+packages/aegis-hook test:  ✓ test/begin-authority-lease.test.ts (27 tests) 20ms
+packages/aegis-hook test:  ✓ test/lifecycle-transition-entry.test.ts (34 tests) 11ms
+packages/aegis-hook test:  ✓ test/effect-journal-authority-lease.test.ts (26 tests) 26ms
+packages/aegis-hook test:  ✓ test/strict-roster-lease.test.ts (42 tests) 28ms
+packages/aegis-hook test:  ✓ test/approval-authority-checkpoint.test.ts (62 tests) 28ms
+packages/aegis-hook test:  ✓ test/static-authority-invalidation.test.ts (45 tests) 30ms
+packages/aegis-hook test:  ✓ test/prepare-ownership-isolation.test.ts (54 tests) 33ms
+packages/aegis-hook test:  ✓ test/strict-begin-input.test.ts (19 tests) 19ms
+packages/aegis-hook test:  ✓ test/process-execution-target.test.ts (17 tests) 46ms
+packages/aegis-hook test:  ✓ test/approval.test.ts (47 tests) 72ms
+packages/aegis-hook test:  ✓ test/e2e.test.ts (27 tests) 195ms
+packages/aegis-hook test:  ✓ test/install.test.ts (10 tests) 7ms
+packages/aegis-hook test:  ✓ test/policy-selection-integrity.test.ts (16 tests) 4ms
+packages/aegis-hook test:  ✓ test/strict-issuance-journal.test.ts (20 tests) 18ms
+packages/aegis-hook test:  ✓ test/shared-issuance-capability.test.ts (21 tests) 16ms
+packages/aegis-hook test:  ✓ test/resume-burn-ack.test.ts (14 tests) 14ms
+packages/aegis-hook test:  ✓ test/approval-revision-integrity.test.ts (5 tests) 10ms
+packages/aegis-hook test:  ✓ test/shared-issuance-recovery.test.ts (24 tests) 18ms
+packages/aegis-hook test:  ✓ test/claim-failure-invalidation.test.ts (16 tests) 18ms
+packages/aegis-hook test:  ✓ test/claim-contention-invalidation.test.ts (18 tests) 25ms
+packages/aegis-hook test:  ✓ test/start-ack-ownership.test.ts (30 tests) 18ms
+packages/aegis-hook test:  ✓ test/openclaw.test.ts (4 tests) 113ms
+packages/aegis-hook test:  ✓ test/resume-start-integrity.test.ts (15 tests) 21ms
+packages/aegis-hook test:  ✓ test/finalization-input-integrity.test.ts (21 tests) 15ms
+packages/aegis-hook test:  ✓ test/execution-authority-lease.test.ts (36 tests) 21ms
+packages/aegis-hook test:  ✓ test/burn-ack-type-integrity.test.ts (30 tests) 17ms
+packages/aegis-hook test:  ✓ test/late-lifecycle-resolution.test.ts (48 tests) 9ms
+packages/aegis-hook test:  ✓ test/adapters.test.ts (4 tests) 2ms
+packages/aegis-hook test:  ✓ test/borrowed-compact-proof.test.ts (32 tests) 5ms
+packages/aegis-hook test:  ✓ test/approval-integrity-race.test.ts (2 tests) 10ms
+packages/aegis-hook test:  ✓ test/decide.test.ts (6 tests) 15ms
+packages/aegis-hook test:  ✓ test/structured-edit.test.ts (4 tests) 10ms
+packages/aegis-hook test:  ✓ test/runtime.test.ts (6 tests) 245ms
+packages/aegis-hook test:  ✓ test/process-generation.test.ts (15 tests) 28ms
+packages/aegis-hook test:  ✓ test/local-permit-issuance.test.ts (12 tests) 37ms
+packages/aegis-hook test:  ✓ test/rulepack-resolve.test.ts (1 test) 89ms
+packages/aegis-hook test:  ✓ test/process-input.test.ts (15 tests) 107ms
+packages/aegis-hook test:  Test Files  42 passed (42)
+packages/aegis-hook test:       Tests  887 passed (887)
+packages/aegis-hook test:    Start at  23:33:56
+packages/aegis-hook test:    Duration  1.21s (transform 1.21s, setup 0ms, collect 3.98s, tests 1.45s, environment 4ms, prepare 3.65s)
+packages/aegis-hook test: Done
+packages/aegis-bench test:  ✓ test/report.test.ts (6 tests) 531ms
+packages/aegis-bench test:    ✓ over-time checkpoint identity > labels checkpoints with scored episode indices  365ms
+packages/aegis-bench test:  ✓ test/determinism.test.ts (3 tests) 1128ms
+packages/aegis-bench test:    ✓ determinism > same seed -> byte-identical JSON  732ms
+packages/aegis-bench test:  Test Files  16 passed (16)
+packages/aegis-bench test:       Tests  65 passed (65)
+packages/aegis-bench test:    Start at  23:33:56
+packages/aegis-bench test:    Duration  1.73s (transform 763ms, setup 0ms, collect 3.87s, tests 1.73s, environment 1ms, prepare 1.43s)
+packages/aegis-bench test: Done
+
+> aegis-root@ bench:swarmlab-evidence /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111
+> pnpm --filter @heybeaux/aegis-bench build && node packages/aegis-bench/dist/cli.js swarmlab-evidence --out /tmp/aegis-swarmlab-evidence --format both
+
+
+> @heybeaux/aegis-bench@0.1.0 build /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111/packages/aegis-bench
+> tsup src/index.ts src/cli.ts --format esm --dts --sourcemap
+
+CLI Building entry: src/cli.ts, src/index.ts
+CLI Using tsconfig: tsconfig.json
+CLI tsup v8.5.1
+CLI Target: es2022
+ESM Build start
+ESM dist/cli.js                8.86 KB
+ESM dist/index.js              1.39 KB
+ESM dist/chunk-CBMHELPM.js     177.43 KB
+ESM dist/index.js.map          71.00 B
+ESM dist/cli.js.map            17.32 KB
+ESM dist/chunk-CBMHELPM.js.map 322.26 KB
+ESM ⚡️ Build success in 20ms
+DTS Build start
+DTS ⚡️ Build success in 690ms
+DTS dist/cli.d.ts   20.00 B
+DTS dist/index.d.ts 31.44 KB
+SwarmLab evidence gate: PASSED (58/58 passed, partial=0, failed=0, pending=0, provisional=0)
+Wrote: /tmp/aegis-swarmlab-evidence/swarmlab-evidence-2026-12-21.json, /tmp/aegis-swarmlab-evidence/swarmlab-evidence-2026-12-21.md

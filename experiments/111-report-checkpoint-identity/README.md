@@ -14,3 +14,11 @@ Build real Aegis: `npx --yes pnpm@10.9.0 install --frozen-lockfile` then `npx --
 Exact baseline command (twice) and same post-fix command from SwarmLab:
 `AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111 node experiments/111-report-checkpoint-identity/main.mjs`
 Record full inputs/Markdown, source and built-artifact hashes, git SHA, run IDs, and machine scores. Post-novel regressions: report unit tests, pnpm run release:check, npm run verify:evidence. No predictor, policy or production improvement claim. No .acr changes planned.
+
+## Exp111 — Report checkpoint identity (2026-12-20)
+
+Pre-registration 2c0c066; frozen harness 1b8af63. Real Aegis 795950fd60a7dc14e11e1a531fe24bfaac2fd192 reproduced identityAccuracy 0.4375 (14/32) twice. Nonconsecutive IDs were rendered as offsets; empty series invented ep0. Numeric cells and input integrity remained 1, exceptions0. Patch 1e11ce6c63b7637cd75c98a77b820ac5b0fd10fb labels checkpoints from scored episodeIndex and explicitly reports no observations for empty series. Identical harness and 32 scenarios passed twice: all three accuracy metrics1, exceptions0. Independent receipt replay checks frozen roster, scorer IDs and repeatability.
+
+Aegis owns this report-rendering fix. Same-roster config series only; unequal rosters are outside this experiment. All data synthetic. This demonstrates report correctness, not predictor or runtime-policy effectiveness. No thresholds tuned; holdout unused. Red and green traces are preserved under experiments/111-report-checkpoint-identity/runs. Next hypothesis: reproducibility footer preserves explicitly selected benchmark configuration.
+
+Regression checks: report6/6, full Aegis release:check including58/58 evidence gates passed; SwarmLab verify:evidence claims91/traces232/assertions2214 passed. Fresh-worktree dependencies installed after first verifier attempt lacked @swarmlab/core. CI pending.
