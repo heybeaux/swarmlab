@@ -1293,3 +1293,7 @@ Next hypothesis: Can mutation of a host-returned durable policy marker during la
 ## RT-94 — Borrowed compact proof integrity
 
 Exp104: current Aegis accepted12/12 conflicting replacement proofs; candidate accepted0/12 and passed52/52 unchanged scenarios. See [experiment](../experiments/104-borrowed-compact-proof/README.md), [Spec110](../specs/110-borrowed-compact-proof.md), committed red/red/green receipts, and [Aegis PR111](https://github.com/heybeaux/aegis/pull/111). Replay and tamper checks verify raw observations. Existing exp49/89 are regressions only.
+
+## Exp112 — Report table unit fidelity
+
+Honest null, two runs of 700/700 cells each. See [content-addressed receipt index](../experiments/112-report-table-units/evidence.json). Replay with `node experiments/112-report-table-units/main.mjs --verify experiments/112-report-table-units/runs/*.json`. This JSON renderer receipt is verified separately from the legacy JSONL CLAIMS corpus. No improvement claim.

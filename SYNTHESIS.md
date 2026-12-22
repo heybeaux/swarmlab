@@ -2952,3 +2952,9 @@ No actual effect, deployment, production authentication/durability, hostile-gett
 post-return freshness or predictor claim. Reserved holdout unused. No .acr changes;
 Territory refresh unnecessary.
 Next hypothesis: Can borrowed journal effect records mutate across later revision/witness reads and replace a previously validated terminal receipt? Deduplicate before selecting.
+
+## Exp112 — Report table units: honest null
+
+Pre-registration `5c0dc2c5a09109a384bc11c28e5eb9aa8cb5b2fe`. Real Aegis `795950fd60a7dc14e11e1a531fe24bfaac2fd192` passed both frozen runs: 15 observations and 700 cell assertions per run; cellAccuracy=rowAccuracy=inputIntegrity=1, exceptions=0. Observation bodies repeat exactly. All three main tables preserved row association and percentage/millisecond/count formatting. No demonstrated shortfall and no Aegis patch/PR. This bounds report projection behavior only; synthetic renderer fixtures do not establish production policy or predictor quality.
+
+Receipts and reproducible commands: [exp112](experiments/112-report-table-units/README.md). An initial import of nonexistent dist/report.js was corrected to the actual public dist/index.js entry before collecting any observations. No thresholds changed.
