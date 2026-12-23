@@ -29,7 +29,7 @@ if(process.argv[2]==='--verify') {
   if(JSON.stringify(summarize(r.observations))!==JSON.stringify(r.metrics))throw Error('metric mismatch');
   console.log(f,r.metrics);
  }
-} else {
+} else if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
  const repo=resolve(process.env.AEGIS_REPO),dist=resolve(repo,'packages/aegis-bench/dist/index.js');
  const {toMarkdown}=await import(pathToFileURL(dist));const observations=[];
  for(const rate of [0,1e-8,1e-6,0.0001,0.00049,0.00051,0.1,1]){

@@ -1,0 +1,56 @@
+{
+  "experiment": 113,
+  "preRegistrationCommit": "68ea85134820ec17b81b58842cd5d26cf13847c6",
+  "baselineSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+  "candidateSha": "c52225cd17ef77c63bd8eb59d041ccfeda5f1f54",
+  "receipts": [
+    {
+      "file": "rnd-0ed5b5ed-5380-489d-8a9d-a3dfbe2d571c.json",
+      "sha256": "084b74a5055fdbf6e3d9c9941e385be419f9845da1004444bbeee885ad837bfb",
+      "metrics": {
+        "nonzeroAndSignAccuracy": 1,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 24
+      },
+      "aegisSha": "c52225cd17ef77c63bd8eb59d041ccfeda5f1f54"
+    },
+    {
+      "file": "rnd-2827c07f-e8d4-4134-8570-579149b9b293.json",
+      "sha256": "aeb2d1191ec6e5dafd855b256d78ab6f2ffeba6e30a6da2b4e9fc17536d5e72e",
+      "metrics": {
+        "nonzeroAndSignAccuracy": 0.5,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 24
+      },
+      "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192"
+    },
+    {
+      "file": "rnd-4c30332a-cb35-4282-87c3-15cf8151ec56.json",
+      "sha256": "333b080befa0bf21ba3cde9d8b872da40e43fecc5c3e2c004336dfba470cf8f5",
+      "metrics": {
+        "nonzeroAndSignAccuracy": 0.5,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 24
+      },
+      "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192"
+    },
+    {
+      "file": "rnd-bc0070ff-5fb7-40c4-9c13-f06b1440e1be.json",
+      "sha256": "20938e045dd00f635ca650278ca65f552f3cc6142fbb97220b7199b4e5c3dffc",
+      "metrics": {
+        "nonzeroAndSignAccuracy": 1,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 24
+      },
+      "aegisSha": "c52225cd17ef77c63bd8eb59d041ccfeda5f1f54"
+    }
+  ]
+}
