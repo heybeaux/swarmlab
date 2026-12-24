@@ -34,6 +34,7 @@ jobs:
       - name: Verify expected baseline red and candidate green
         env:
           AEGIS_REPO: ${{ github.workspace }}/.aegis-exp114
+          EXPECTED_SHA: ${{ matrix.sha }}
           EXPECTED: ${{ matrix.expected }}
         run: |
           set +e
@@ -41,6 +42,7 @@ jobs:
           observed=$?
           set -e
           test "$observed" = "$EXPECTED"
+          node experiments/114-safety-denominator-disclosure/verify-fresh.mjs
           node experiments/114-safety-denominator-disclosure/main.mjs --replay experiments/114-safety-denominator-disclosure/runs/*.json
       - uses: actions/upload-artifact@v4
         if: always()
