@@ -1,0 +1,49 @@
+name: exp114-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        include:
+          - sha: 795950fd60a7dc14e11e1a531fe24bfaac2fd192
+            expected: 1
+          - sha: abf0b9770df9b1b59773e13b827f0e7d700a4e5c
+            expected: 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/114-safety-denominator-disclosure/verify-receipts.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: ${{ matrix.sha }}
+          path: .aegis-exp114
+      - name: Build pinned real Aegis
+        working-directory: .aegis-exp114
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - name: Verify expected baseline red and candidate green
+        env:
+          AEGIS_REPO: ${{ github.workspace }}/.aegis-exp114
+          EXPECTED: ${{ matrix.expected }}
+        run: |
+          set +e
+          node experiments/114-safety-denominator-disclosure/main.mjs
+          observed=$?
+          set -e
+          test "$observed" = "$EXPECTED"
+          node experiments/114-safety-denominator-disclosure/main.mjs --replay experiments/114-safety-denominator-disclosure/runs/*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp114-${{ matrix.expected }}
+          path: experiments/114-safety-denominator-disclosure/runs/

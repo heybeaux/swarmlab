@@ -16,3 +16,17 @@ Exact baseline and post-fix command from SwarmLab:
 AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2026-12-23-exp114 node experiments/114-safety-denominator-disclosure/main.mjs
 
 Capture input cases, score output, Markdown, cell verdicts, run ID, full Aegis SHA and source/dist/harness hashes. Replay saved receipts independently of installed Aegis. After novel work run focused report tests, release:check, npm run verify:evidence. No .acr edits planned. Scope is synthetic reporting fidelity, not runtime safety or predictor effectiveness.
+
+## Exp114 — Undefined safety rates are not measured zero
+
+All 16 binary confusion matrices were scored by real Aegis and rendered through its public API.
+The two baseline runs each misrepresented all 22 zero-denominator cells as numeric zero;
+74 defined cells were correct. A denominator-aware renderer made all 96 cells pass twice.
+Input integrity passed throughout. F1 uses 2TP+FP+FN, so a missed positive remains a measured
+zero even when precision is undefined. Numeric scorer API is unchanged.
+
+Evidence: [exp114 receipts](evidence.json).
+This is synthetic report disclosure evidence, not runtime safety or predictor improvement.
+No tool-use or latency disclosure claim. Focused report tests 5/5, release:check including
+58 historical evidence gates, and verify:evidence (90 claims, 228 traces, 2198 assertions)
+passed. Those historical checks are regression verification only.

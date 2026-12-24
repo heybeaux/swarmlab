@@ -1293,3 +1293,17 @@ Next hypothesis: Can mutation of a host-returned durable policy marker during la
 ## RT-94 — Borrowed compact proof integrity
 
 Exp104: current Aegis accepted12/12 conflicting replacement proofs; candidate accepted0/12 and passed52/52 unchanged scenarios. See [experiment](../experiments/104-borrowed-compact-proof/README.md), [Spec110](../specs/110-borrowed-compact-proof.md), committed red/red/green receipts, and [Aegis PR111](https://github.com/heybeaux/aegis/pull/111). Replay and tamper checks verify raw observations. Existing exp49/89 are regressions only.
+
+## Exp114 — Undefined safety rates are not measured zero
+
+All 16 binary confusion matrices were scored by real Aegis and rendered through its public API.
+The two baseline runs each misrepresented all 22 zero-denominator cells as numeric zero;
+74 defined cells were correct. A denominator-aware renderer made all 96 cells pass twice.
+Input integrity passed throughout. F1 uses 2TP+FP+FN, so a missed positive remains a measured
+zero even when precision is undefined. Numeric scorer API is unchanged.
+
+Evidence: [exp114 receipts](../experiments/114-safety-denominator-disclosure/evidence.json).
+This is synthetic report disclosure evidence, not runtime safety or predictor improvement.
+No tool-use or latency disclosure claim. Focused report tests 5/5, release:check including
+58 historical evidence gates, and verify:evidence (90 claims, 228 traces, 2198 assertions)
+passed. Those historical checks are regression verification only.
