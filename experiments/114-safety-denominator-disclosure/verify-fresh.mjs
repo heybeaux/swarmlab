@@ -1,0 +1,11 @@
+import {readFileSync,readdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const root=new URL('./',import.meta.url);
+const evidence=JSON.parse(readFileSync(new URL('evidence.json',root)));
+const pinned=new Set(evidence.receipts.map(r=>r.path));
+const fresh=readdirSync(new URL('runs/',root)).filter(f=>f.endsWith('.json')&&!pinned.has('runs/'+f));
+assert.equal(fresh.length,1,'must observe exactly one fresh run');
+const r=JSON.parse(readFileSync(new URL('runs/'+fresh[0],root)));
+assert.equal(r.aegisSha,process.env.EXPECTED_SHA);
+assert.deepEqual(r.scored.metrics,{disclosureAccuracy:Number(process.env.EXPECTED)===1?0:1,numericAccuracy:1,inputIntegrity:1,exceptions:0,cells:96,absent:22,present:74});
+console.log('Fresh run verified:',r.runId,r.aegisSha);

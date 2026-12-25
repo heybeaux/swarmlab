@@ -1,0 +1,68 @@
+{
+  "experiment": 114,
+  "preRegistrationCommit": "bc6dd9f750cc8e1cf01881cfa15ce27baabd12d5",
+  "baselineSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+  "candidateSha": "abf0b9770df9b1b59773e13b827f0e7d700a4e5c",
+  "receipts": [
+    {
+      "path": "runs/sdd-491412e5-f242-40ec-881c-aded43d0d7ed.json",
+      "sha256": "230a1ce7e72ee8f49a3f1d27a0d7dc8d1b79554e67ca7c31d63426c1ef74e6a4",
+      "runId": "sdd-491412e5-f242-40ec-881c-aded43d0d7ed",
+      "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+      "metrics": {
+        "disclosureAccuracy": 0,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 96,
+        "absent": 22,
+        "present": 74
+      }
+    },
+    {
+      "path": "runs/sdd-6d8b2178-e68c-490f-bab4-d5e2beff314f.json",
+      "sha256": "4302efafaa4ec9a022a1adaac9b7e0e9d84b1ba8219cc90ef01417995925d610",
+      "runId": "sdd-6d8b2178-e68c-490f-bab4-d5e2beff314f",
+      "aegisSha": "abf0b9770df9b1b59773e13b827f0e7d700a4e5c",
+      "metrics": {
+        "disclosureAccuracy": 1,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 96,
+        "absent": 22,
+        "present": 74
+      }
+    },
+    {
+      "path": "runs/sdd-ebeff18b-b7fa-415c-bf38-62c92a2f7bb5.json",
+      "sha256": "b5ce531e6e20134a586b26f6c43df8af06408fe780ef2219ea22673bc6ebfbb8",
+      "runId": "sdd-ebeff18b-b7fa-415c-bf38-62c92a2f7bb5",
+      "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+      "metrics": {
+        "disclosureAccuracy": 0,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 96,
+        "absent": 22,
+        "present": 74
+      }
+    },
+    {
+      "path": "runs/sdd-f0bc16e4-94f0-4d0f-9fa3-0ab1cba33893.json",
+      "sha256": "c43fe0fb52992c131f17ef26751ddc78fb3d301ae4819821283aadc76502461c",
+      "runId": "sdd-f0bc16e4-94f0-4d0f-9fa3-0ab1cba33893",
+      "aegisSha": "abf0b9770df9b1b59773e13b827f0e7d700a4e5c",
+      "metrics": {
+        "disclosureAccuracy": 1,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 96,
+        "absent": 22,
+        "present": 74
+      }
+    }
+  ]
+}
