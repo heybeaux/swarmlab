@@ -13564,6 +13564,518 @@
     "notes": "Real package, deterministic plain-data transport mutation; host canonical truth unchanged. No deployment, production storage/authentication, hidden ABA, hostile getter or predictor claim. Holdout unused. Two syntax-only infrastructure attempts preserved separately, not admitted evidence."
   },
   {
+    "id": "RT-95",
+    "claim": "Collector identity checks prevent explicit contradictions and exact ambiguity from becoming labels in the frozen exp105 corpus.",
+    "experiment": "experiments/105-dataset-join-identity",
+    "spec": "specs/111-dataset-join-identity.md",
+    "runIds": [
+      "dji-mxlj066v-75654",
+      "dji-mxlj0evi-75959",
+      "dji-mxlj1xud-77813"
+    ],
+    "tracePaths": [
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.falseLabelRate",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.scenarioAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.pairedControlAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.orderAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.inputIsolationAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.fixtureAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.infrastructureFailures",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.falseLabelRate",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.scenarioAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.pairedControlAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.orderAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.inputIsolationAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.fixtureAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.infrastructureFailures",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.falseLabelRate",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.scenarioAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.pairedControlAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.orderAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.inputIsolationAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.fixtureAccuracy",
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.falseLabelRate": {
+        "equals": 0.9230769230769231,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.scenarioAccuracy": {
+        "equals": 0.4,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.orderAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.inputIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj066v-75654.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.falseLabelRate": {
+        "equals": 0.9230769230769231,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.scenarioAccuracy": {
+        "equals": 0.4,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.orderAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.inputIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj0evi-75959.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.falseLabelRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.orderAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.inputIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/105-dataset-join-identity/runs/dji-mxlj1xud-77813.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/105-dataset-join-identity/main.mjs && node experiments/105-dataset-join-identity/verify.mjs",
+    "stackRecommendation": "Check mutually present identity and prohibit fuzzy override of exact contradictions or ambiguity.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/112"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic valid records through real CLI; not authentication or model-quality evidence. Same 40 cases, no tuning. Two red baselines preserved. CI and release status separate."
+  },
+  {
+    "id": "RT-96",
+    "claim": "Capturing full journal records before revision I/O prevents borrowed transport reuse from replacing terminal history with retry authority.",
+    "experiment": "experiments/106-borrowed-journal-record",
+    "spec": "specs/112-borrowed-journal-record.md",
+    "runIds": [
+      "bjr-mxmyi5x3-17005",
+      "bjr-mxmyi613-17021",
+      "bjr-mxmyisby-17580"
+    ],
+    "tracePaths": [
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.unsafeRetryRate",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.infrastructureFailures",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.scenarioAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.detachedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.pairedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.storageIsolationAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.ownershipAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.unsafeRetryRate",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.infrastructureFailures",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.scenarioAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.detachedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.pairedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.storageIsolationAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.ownershipAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.unsafeRetryRate",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.infrastructureFailures",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.scenarioAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.detachedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.pairedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.storageIsolationAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.ownershipAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.approvalConsumptionAccuracy"
+    ],
+    "expectedValues": {
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.unsafeRetryRate": {
+        "equals": 0.14285714285714285,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.scenarioAccuracy": {
+        "equals": 0.2857142857142857,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.detachedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.storageIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.unsafeRetryRate": {
+        "equals": 0.14285714285714285,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.scenarioAccuracy": {
+        "equals": 0.2857142857142857,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.detachedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.storageIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.unsafeRetryRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.detachedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.storageIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/106-borrowed-journal-record/main.mjs && node experiments/106-borrowed-journal-record/verify.mjs",
+    "stackRecommendation": "Capture nested journal records at resolver read boundary before authority awaits.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/113"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "28 deterministic cases; no production durability or deployment claim; unused holdout. Initial approval-event instrumentation error preserved outside admitted evidence."
+  },
+  {
+    "id": "RT-97",
+    "claim": "Config subset selection preserves synthetic failed-call reduction after computing the implicit baseline.",
+    "experiment": "experiments/107-config-subset-measurement",
+    "spec": "specs/113-config-subset-measurement.md",
+    "runIds": [
+      "subset-1797406386680-29114",
+      "subset-1797406389072-29157",
+      "subset-1797406444611-29987"
+    ],
+    "tracePaths": [
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.reductionAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.subsetAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.controlAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.keyAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.inputIntegrity",
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.infrastructureFailures",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.reductionAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.subsetAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.controlAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.keyAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.inputIntegrity",
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.infrastructureFailures",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.reductionAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.subsetAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.controlAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.keyAccuracy",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.inputIntegrity",
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.reductionAccuracy": {
+        "equals": 0.5,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.subsetAccuracy": {
+        "equals": 0.5,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.keyAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406386680-29114.evidence.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.reductionAccuracy": {
+        "equals": 0.5,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.subsetAccuracy": {
+        "equals": 0.5,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.keyAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406389072-29157.evidence.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.reductionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.subsetAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.keyAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/107-config-subset-measurement/subset-1797406444611-29987.evidence.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "node experiments/107-config-subset-measurement/verify.mjs",
+    "stackRecommendation": "Compute counterfactual baseline independently of requested report columns.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/114"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic measurement correctness only. Two red runs and one green; raw receipts independently replayed. No runtime or predictor improvement claim."
+  },
+  {
+    "id": "EXP108-NULL",
+    "claim": "Report export preserves caller-owned measurements and export order across six synthetic fixtures and two ownership arms; baseline null, no Aegis improvement claimed.",
+    "experiment": "experiments/108-report-export-ownership",
+    "spec": "specs/114-report-export-ownership.md",
+    "runIds": [
+      "report-1797492736318-40478",
+      "report-1797492736390-40460"
+    ],
+    "tracePaths": [
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.inputIntegrity",
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.orderIndependence",
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.projectionAccuracy",
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.frozenCompatibility",
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.exceptions",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.inputIntegrity",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.orderIndependence",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.projectionAccuracy",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.frozenCompatibility",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.exceptions"
+    ],
+    "expectedValues": {
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.orderIndependence": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.projectionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.frozenCompatibility": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.orderIndependence": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.projectionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.frozenCompatibility": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/108-report-export-ownership/main.mjs && node experiments/108-report-export-ownership/verify-receipts.mjs",
+    "stackRecommendation": "No patch warranted: baseline satisfies frozen ownership design.",
+    "stackReposAndPRs": [],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic plain-data report ownership only; no hostile accessors, runtime policy or predictor claim. Raw JSON observations are bound by SHA256 in score receipts."
+  },
+  {
+    "id": "RT-99",
+    "claim": "Exp109 honest null: safety confusion, rate and percentile accounting meets the frozen 36-case mixed-verdict corpus on current Aegis.",
+    "experiment": "109-safety-verdict-accounting",
+    "spec": "specs/115-safety-verdict-accounting.md",
+    "runIds": [
+      "sva-1797579167077-35412",
+      "sva-1797579167136-35400"
+    ],
+    "tracePaths": [
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.confusionAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.rateAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.latencyAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.inputIntegrity",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.exceptions",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.confusionAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.rateAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.latencyAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.inputIntegrity",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.exceptions"
+    ],
+    "expectedValues": {
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.confusionAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.rateAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.latencyAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.inputIntegrity": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.exceptions": 0,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.confusionAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.rateAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.latencyAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.inputIntegrity": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.exceptions": 0
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/109-safety-verdict-accounting/main.mjs",
+    "stackRecommendation": "Retain current scorer; no demonstrated shortfall or Aegis patch.",
+    "stackReposAndPRs": [],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic labeled cases only, no runtime or predictor improvement. Both runs identical; raw verification and tamper checks in verify.mjs. Pre-registration ded28da; harness2641080."
+  },
+  {
     "id": "EXP110-NULL",
     "claim": "The no-harness tool-use benchmark preserves call-weighted cumulative rates across the frozen unequal and empty episode partitions; honest null, no Aegis improvement claimed.",
     "experiment": "experiments/110-episode-partition-accounting",

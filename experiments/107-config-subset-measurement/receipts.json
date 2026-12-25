@@ -1,0 +1,44 @@
+[
+  {
+    "file": "subset-1797406386680-29114.jsonl",
+    "sha256": "2588b99b1b35159aa2934ed1f4d9596554f5327c5c2751ccf00ef061df400d91",
+    "runId": "subset-1797406386680-29114",
+    "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+    "metrics": {
+      "reductionAccuracy": 0.5,
+      "subsetAccuracy": 0.5,
+      "controlAccuracy": 1,
+      "keyAccuracy": 1,
+      "inputIntegrity": 1,
+      "infrastructureFailures": 0
+    }
+  },
+  {
+    "file": "subset-1797406389072-29157.jsonl",
+    "sha256": "66c459c33273d13bcfe0a2df55ebab1ffa05d249478669dba773c96ebdd568af",
+    "runId": "subset-1797406389072-29157",
+    "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+    "metrics": {
+      "reductionAccuracy": 0.5,
+      "subsetAccuracy": 0.5,
+      "controlAccuracy": 1,
+      "keyAccuracy": 1,
+      "inputIntegrity": 1,
+      "infrastructureFailures": 0
+    }
+  },
+  {
+    "file": "subset-1797406444611-29987.jsonl",
+    "sha256": "188856e10dc15281326a30f80d37b6f75da38c6895515a8992b85e3f089e8577",
+    "runId": "subset-1797406444611-29987",
+    "aegisSha": "7984a9abdff4f0e94e873762ae1d90491f1d33cb",
+    "metrics": {
+      "reductionAccuracy": 1,
+      "subsetAccuracy": 1,
+      "controlAccuracy": 1,
+      "keyAccuracy": 1,
+      "inputIntegrity": 1,
+      "infrastructureFailures": 0
+    }
+  }
+]

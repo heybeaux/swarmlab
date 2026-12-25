@@ -1,0 +1,32 @@
+name: exp107-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/107-config-subset-measurement/verify.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: 7984a9abdff4f0e94e873762ae1d90491f1d33cb
+          path: .aegis-exp107
+      - working-directory: .aegis-exp107
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - run: AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp107" node experiments/107-config-subset-measurement/main.mjs
+      - run: node experiments/107-config-subset-measurement/verify.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp107-observations
+          path: experiments/107-config-subset-measurement/runs/

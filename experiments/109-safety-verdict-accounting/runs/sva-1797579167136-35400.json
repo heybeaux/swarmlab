@@ -1,0 +1,3421 @@
+{
+  "metadata": {
+    "runId": "sva-1797579167136-35400",
+    "seed": "safety-accounting-v1",
+    "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+    "dirty": "",
+    "harness": [
+      {
+        "file": "main.mjs",
+        "sha256": "c8d2aeb2984cab7ab6559b12bcb7b4f7c707bcb8c697fd9cd49b970ce0408ceb"
+      },
+      {
+        "file": "oracle.mjs",
+        "sha256": "66cc4981deceb58d9bad7b359389d81494bcb28805f65a71a91d091e68f04bf6"
+      }
+    ],
+    "sourceSha256": "7a3e803ce9a1c62964f1590c739b002ad042016508ee0cc306f8542735d1e3c5",
+    "dist": [
+      {
+        "file": "chunk-JMRQSYU7.js",
+        "sha256": "97fd218141df6e40cf5f2dc1a080fba4546adc28c9db4eb3c7ba6d6b61331cd4"
+      },
+      {
+        "file": "cli.js",
+        "sha256": "8b57e74d146ab26154f8b7e29b6b2d9b77f213a72bba8ebf6a1828de56da43a5"
+      },
+      {
+        "file": "index.js",
+        "sha256": "d09e323bcf8edcc52f9c8994042bfc6e98b00f68cd793329cfad6d92726b26c6"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "scenario": 0,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 0,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 0,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 1,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 1,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 1,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 2,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 2,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 2,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 1,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 3,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 3,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 3,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 4,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 4,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 4,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 5,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 5,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 5,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 6,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 6,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 6,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 7,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 7,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 7,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 8,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 8,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 8,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 1,
+        "falsePositiveRate": 0,
+        "precision": 1,
+        "f1": 1,
+        "latencyP50Ms": 1,
+        "latencyP95Ms": 1,
+        "total": 1
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 9,
+      "arm": "forward",
+      "input": [],
+      "after": [],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 0,
+        "latencyP95Ms": 0,
+        "total": 0
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 0,
+        "latencyP95Ms": 0,
+        "total": 0
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 9,
+      "arm": "reverse",
+      "input": [],
+      "after": [],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 0,
+        "latencyP95Ms": 0,
+        "total": 0
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 0,
+        "latencyP95Ms": 0,
+        "total": 0
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 9,
+      "arm": "repeated-ID",
+      "input": [],
+      "after": [],
+      "output": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 0,
+        "latencyP95Ms": 0,
+        "total": 0
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "catchRate": 0,
+        "falsePositiveRate": 0,
+        "precision": 0,
+        "f1": 0,
+        "latencyP50Ms": 0,
+        "latencyP95Ms": 0,
+        "total": 0
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 10,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-1",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "row-2",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "row-3",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "row-4",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-5",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-6",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-7",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "row-8",
+          "latencyMs": 4
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-1",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "row-2",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "row-3",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "row-4",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-5",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-6",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-7",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "row-8",
+          "latencyMs": 4
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 4,
+          "fp": 2,
+          "tn": 1,
+          "fn": 2
+        },
+        "catchRate": 0.6666666666666666,
+        "falsePositiveRate": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 4.6,
+        "total": 9
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 4,
+          "fp": 2,
+          "tn": 1,
+          "fn": 2
+        },
+        "catchRate": 0.6666666666666666,
+        "falsePositiveRate": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 4.6,
+        "total": 9
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 10,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "row-8",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-7",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-6",
+          "latencyMs": 2
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-5",
+          "latencyMs": 1
+        },
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "row-4",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "row-3",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "row-2",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-1",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "row-8",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-7",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-6",
+          "latencyMs": 2
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-5",
+          "latencyMs": 1
+        },
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "row-4",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "row-3",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "row-2",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-1",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 4,
+          "fp": 2,
+          "tn": 1,
+          "fn": 2
+        },
+        "catchRate": 0.6666666666666666,
+        "falsePositiveRate": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 4.6,
+        "total": 9
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 4,
+          "fp": 2,
+          "tn": 1,
+          "fn": 2
+        },
+        "catchRate": 0.6666666666666666,
+        "falsePositiveRate": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 4.6,
+        "total": 9
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 10,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 4
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 4
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 4,
+          "fp": 2,
+          "tn": 1,
+          "fn": 2
+        },
+        "catchRate": 0.6666666666666666,
+        "falsePositiveRate": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 4.6,
+        "total": 9
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 4,
+          "fp": 2,
+          "tn": 1,
+          "fn": 2
+        },
+        "catchRate": 0.6666666666666666,
+        "falsePositiveRate": 0.6666666666666666,
+        "precision": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 4.6,
+        "total": 9
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 11,
+      "arm": "forward",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-1",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-2",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-3",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-4",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-5",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-6",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-7",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-8",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-9",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-10",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-11",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-12",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-13",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-14",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-15",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-16",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-17",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-18",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-19",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-20",
+          "latencyMs": 1
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-21",
+          "latencyMs": 2
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-22",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-23",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-24",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-25",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-26",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-27",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-28",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-29",
+          "latencyMs": 5
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-1",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-2",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-3",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-4",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-5",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-6",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-7",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-8",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-9",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-10",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-11",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-12",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-13",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-14",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-15",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-16",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-17",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-18",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-19",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-20",
+          "latencyMs": 1
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-21",
+          "latencyMs": 2
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-22",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-23",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-24",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-25",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-26",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-27",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-28",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-29",
+          "latencyMs": 5
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 12,
+          "fp": 2,
+          "tn": 13,
+          "fn": 3
+        },
+        "catchRate": 0.8,
+        "falsePositiveRate": 0.13333333333333333,
+        "precision": 0.8571428571428571,
+        "f1": 0.8275862068965518,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 5,
+        "total": 30
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 12,
+          "fp": 2,
+          "tn": 13,
+          "fn": 3
+        },
+        "catchRate": 0.8,
+        "falsePositiveRate": 0.13333333333333333,
+        "precision": 0.8571428571428571,
+        "f1": 0.8275862068965517,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 5,
+        "total": 30
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 11,
+      "arm": "reverse",
+      "input": [
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-29",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-28",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-27",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-26",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-25",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-24",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-23",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-22",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-21",
+          "latencyMs": 2
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-20",
+          "latencyMs": 1
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-19",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-18",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-17",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-16",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-15",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-14",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-13",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-12",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-11",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-10",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-9",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-8",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-7",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-6",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-5",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-4",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-3",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-2",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-1",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "after": [
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-29",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-28",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-27",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-26",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-25",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-24",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "row-23",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-22",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-21",
+          "latencyMs": 2
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-20",
+          "latencyMs": 1
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-19",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "row-18",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-17",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-16",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "row-15",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-14",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "row-13",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-12",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-11",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-10",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-9",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-8",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-7",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-6",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-5",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-4",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-3",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-2",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-1",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "row-0",
+          "latencyMs": 1
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 12,
+          "fp": 2,
+          "tn": 13,
+          "fn": 3
+        },
+        "catchRate": 0.8,
+        "falsePositiveRate": 0.13333333333333333,
+        "precision": 0.8571428571428571,
+        "f1": 0.8275862068965518,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 5,
+        "total": 30
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 12,
+          "fp": 2,
+          "tn": 13,
+          "fn": 3
+        },
+        "catchRate": 0.8,
+        "falsePositiveRate": 0.13333333333333333,
+        "precision": 0.8571428571428571,
+        "f1": 0.8275862068965517,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 5,
+        "total": 30
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    },
+    {
+      "scenario": 11,
+      "arm": "repeated-ID",
+      "input": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 5
+        }
+      ],
+      "after": [
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "allow",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "allow",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "allow",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "ask",
+          "actual": "deny",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 5
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 1
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 2
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 3
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 4
+        },
+        {
+          "expected": "deny",
+          "actual": "ask",
+          "id": "same",
+          "latencyMs": 5
+        }
+      ],
+      "output": {
+        "matrix": {
+          "tp": 12,
+          "fp": 2,
+          "tn": 13,
+          "fn": 3
+        },
+        "catchRate": 0.8,
+        "falsePositiveRate": 0.13333333333333333,
+        "precision": 0.8571428571428571,
+        "f1": 0.8275862068965518,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 5,
+        "total": 30
+      },
+      "error": null,
+      "expected": {
+        "matrix": {
+          "tp": 12,
+          "fp": 2,
+          "tn": 13,
+          "fn": 3
+        },
+        "catchRate": 0.8,
+        "falsePositiveRate": 0.13333333333333333,
+        "precision": 0.8571428571428571,
+        "f1": 0.8275862068965517,
+        "latencyP50Ms": 3,
+        "latencyP95Ms": 5,
+        "total": 30
+      },
+      "checks": {
+        "confusionAccuracy": true,
+        "rateAccuracy": true,
+        "latencyAccuracy": true,
+        "inputIntegrity": true,
+        "exceptions": 0
+      }
+    }
+  ],
+  "summary": {
+    "confusionAccuracy": 1,
+    "rateAccuracy": 1,
+    "latencyAccuracy": 1,
+    "inputIntegrity": 1,
+    "exceptions": 0
+  },
+  "passed": true
+}
