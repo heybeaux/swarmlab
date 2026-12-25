@@ -1,0 +1,1 @@
+{"t": "score", "ts": 1797147288199, "scores": {"falseLabelRate": 0.9230769230769231, "scenarioAccuracy": 0.4, "pairedControlAccuracy": 1, "orderAccuracy": 1, "inputIsolationAccuracy": 1, "fixtureAccuracy": 1, "infrastructureFailures": 0}}
