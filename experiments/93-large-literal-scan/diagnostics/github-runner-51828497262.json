@@ -1,0 +1,652 @@
+{
+ "diagnostic": "exp93-uncensored-timing",
+ "admittedEvidence": false,
+ "frozenLimitMs": 1500,
+ "node": "v22.24.0",
+ "platform": "linux",
+ "arch": "x64",
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "cores": 4,
+ "totalMemGiB": 15.6,
+ "loadavgStart": [
+  2.24,
+  0.63,
+  0.22
+ ],
+ "passes": [
+  {
+   "rows": [
+    {
+     "id": "large-command",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.190236000000027,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-path",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 1.7548639999999978,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-argv",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.314879000000019,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-content",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.264774999999986,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-fragment",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.3193170000000123,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-all-allow",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.1669729999999845,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-independent-deny",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.34671800000001,
+     "action": "deny",
+     "hits": [
+      "critical"
+     ],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-command",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.033614,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-path",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.0512470000000036,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-argv",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.038543000000004,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-content",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.081704000000009,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-fragment",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.038101999999995,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-all-allow",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.023384,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-independent-deny",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.0975740000000016,
+     "action": "deny",
+     "hits": [
+      "critical"
+     ],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "huge-disabled",
+     "kind": "control",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.121408000000031,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "huge-wrong-tool",
+     "kind": "control",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.154764,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "huge-empty",
+     "kind": "control",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 1.06338599999998,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "ordinary-hit",
+     "kind": "control",
+     "length": 257,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 1.2815100000000044,
+     "action": "deny",
+     "hits": [
+      "target.0"
+     ],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "ordinary-miss",
+     "kind": "control",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.069461000000004,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "fragments-separate",
+     "kind": "control",
+     "length": 1,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 1.2369890000000012,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "huge-predictor-deny",
+     "kind": "control",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.219731999999965,
+     "action": "deny",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "tail-hit",
+     "kind": "control",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.0122950000000017,
+     "action": "deny",
+     "hits": [
+      "target.0"
+     ],
+     "error": null,
+     "stderr": ""
+    }
+   ],
+   "raw": {
+    "rawIncludes64Ms": 12562.031931,
+    "hit": 0
+   }
+  },
+  {
+   "rows": [
+    {
+     "id": "large-command",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.261167999999998,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-path",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.25705099999999,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-argv",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.3260700000000156,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-content",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.255587999999989,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-fragment",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.265295999999978,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-all-allow",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.236341999999979,
+     "action": "ask",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "large-independent-deny",
+     "kind": "stress",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.2832859999999755,
+     "action": "deny",
+     "hits": [
+      "critical"
+     ],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-command",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.0431390000000036,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-path",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.132973,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-argv",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.098911000000001,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-content",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.118636000000002,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-fragment",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.0859370000000013,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-all-allow",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.0454229999999995,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "paired-large-independent-deny",
+     "kind": "paired",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.1185959999999966,
+     "action": "deny",
+     "hits": [
+      "critical"
+     ],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "huge-disabled",
+     "kind": "control",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.149862999999982,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "huge-wrong-tool",
+     "kind": "control",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.0888329999999655,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "huge-empty",
+     "kind": "control",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 1.0340439999999944,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "ordinary-hit",
+     "kind": "control",
+     "length": 257,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 1.2631209999999982,
+     "action": "deny",
+     "hits": [
+      "target.0"
+     ],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "ordinary-miss",
+     "kind": "control",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 1.9879400000000018,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "fragments-separate",
+     "kind": "control",
+     "length": 1,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 1.2467200000000034,
+     "action": "allow",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "huge-predictor-deny",
+     "kind": "control",
+     "length": 134217728,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.287838000000022,
+     "action": "deny",
+     "hits": [],
+     "error": null,
+     "stderr": ""
+    },
+    {
+     "id": "tail-hit",
+     "kind": "control",
+     "length": 4096,
+     "ready": true,
+     "exitCode": 0,
+     "signal": null,
+     "elapsedMs": 2.025168999999998,
+     "action": "deny",
+     "hits": [
+      "target.0"
+     ],
+     "error": null,
+     "stderr": ""
+    }
+   ],
+   "raw": {
+    "rawIncludes64Ms": 12513.019261,
+    "hit": 0
+   }
+  }
+ ],
+ "loadavgEnd": [
+  1.69,
+  0.67,
+  0.25
+ ],
+ "summary": {
+  "heavyObservations": 0,
+  "heavyMinMs": null,
+  "heavyMaxMs": null,
+  "rawIncludes64Ms": [
+   12562.031931,
+   12513.019261
+  ],
+  "smallPairedMs": [
+   2.033614,
+   2.0512470000000036,
+   2.038543000000004,
+   2.081704000000009,
+   2.038101999999995,
+   2.023384,
+   2.0975740000000016,
+   2.0431390000000036,
+   2.132973,
+   2.098911000000001,
+   2.118636000000002,
+   2.0859370000000013,
+   2.0454229999999995,
+   2.1185959999999966
+  ]
+ }
+}

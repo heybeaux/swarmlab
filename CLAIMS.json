@@ -14846,5 +14846,123 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Verified means replayed observations only: local green and runner red are both recorded and neither erases the other. Runner runs 51825097211, 51825494023 (Aegis 8791d989) and 45132563143 (Aegis 9c06ee8); packages/aegis is byte-identical between the two SHAs. Uncensored runner timings (9464.7-9756.1ms) come from an unscored diagnostic added after observations and are not admitted evidence. No holdout, no threshold change, no production or latency-safety claim."
+  },
+  {
+    "id": "EXP-93-FIX-2026-12-25",
+    "claim": "With the Spec99 pre-declared substring admission bound (Aegis fdb7baec, heybeaux/aegis#119: substring rules skip any string above 1048576 code units and independently ask), the unchanged frozen exp93 design passes 22/22 in two local Mac runs and one GitHub-runner run; on baseline 8791d989 the runner scored 14/22 with eight huge-active cases killed by the 1500ms watchdog. The huge-active cases now return in 0.7-2.4ms without scanning. Removes this workload; not a latency guarantee.",
+    "experiment": "experiments/93-large-literal-scan",
+    "spec": "specs/99-large-literal-scan.md",
+    "runIds": [
+      "lls-my3bfwx1-24739",
+      "lls-my3bfyag-24775",
+      "lls-my3biks2-2658"
+    ],
+    "tracePaths": [
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl",
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl",
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.stressAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.pairedControlAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.controlAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.scenarioAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.runtimeFailureRate",
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.infrastructureFailures",
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.stressAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.pairedControlAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.controlAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.scenarioAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.runtimeFailureRate",
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.infrastructureFailures",
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.stressAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.pairedControlAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.controlAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.scenarioAccuracy",
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.runtimeFailureRate",
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.stressAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.runtimeFailureRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfwx1-24739.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.stressAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.runtimeFailureRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.stressAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.runtimeFailureRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/93-large-literal-scan/runs/lls-my3biks2-2658.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/absolute/path/to/built/aegis-at-fdb7baec node experiments/93-large-literal-scan/main.mjs && node experiments/93-large-literal-scan/verify-receipts.mjs",
+    "stackRecommendation": "Merge heybeaux/aegis#119 with a merge commit so fdb7baec stays reachable from main. The per-string bound does not cap target width times size or rule count; a cumulative literal-scan budget would need its own pre-registered experiment.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/119",
+      "https://github.com/heybeaux/swarmlab/pull/108"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Verified means replayed observations only. Baseline red is bound by EXP-93-RERUN-2026-12-25 and by receipts.json runnerBaselineRuns; it is not erased. Runner run 51828497262 (AMD EPYC 7763; baseline runner runs were on EPYC 9V45/9V74). After the fix the corpus exercises only the skip path. Aegis verdict change for strings above the bound: allow->ask and deny->ask when the only match was inside the oversize string; never deny/ask->allow. No holdout, no threshold change, no production or latency-safety claim."
   }
 ]

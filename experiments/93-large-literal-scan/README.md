@@ -76,6 +76,55 @@ work-based or hardware-normalised limit, or (b) treat the runner red as attribut
 apply the conservative substring admission bound Spec99 pre-declared, is an owner
 decision recorded as open. The exp93-evidence check stays red on this branch by design.
 
+## Exp93 — Large literal scan work: 2026-12-25 fix, runner red to green on Aegis candidate fdb7baec
+
+Owner decision (Beaux, 2026-12-25): treat the GitHub-runner red as a real shortfall and add
+the substring admission bound Spec99 pre-declared. Same frozen design throughout
+(pre-registration `f92ab04`, harness `a8bf186`; `scenarios.mjs`, `oracle.mjs`, `child.mjs`
+and `main.mjs` unchanged, harness manifest identical in every run). No case, seed, size,
+expected outcome or the 1500 ms limit was changed, and no holdout was used.
+
+Before, Aegis `8791d989e264d3af1032146f02b51665a46dad54` (one package, two machines):
+local Mac `lls-my3afbw5-98559` and `lls-my3afm25-98649` pass 22/22 with the eight
+huge-active cases at 1411.6-1440.5 ms; GitHub runner `lls-my3ajmvk-2670` (run 51825097211)
+and `lls-my3an3hs-2464` (run 51825494023) score 14/22, the same eight cases killed by the
+1500 ms watchdog (stressAccuracy 0, controlAccuracy 0.875, runtimeFailureRate 0.3636,
+pairedControlAccuracy 1, infrastructureFailures 0).
+
+Aegis change: heybeaux/aegis#119, commit `fdb7baec38ea7c5b23df27ec6b3b8b598583c592`. In
+`evaluate`, a substring rule scans a string only if it is at most 1048576 UTF-16 code
+units. A longer string is skipped whole, never truncated. A rule skipped that way that
+matched no admitted string or decoded variant is unknown and forces an independent `ask`
+with a substring input admission diagnostic; a severity table or low prediction cannot
+waive it; other-string, other-rule and predictor denies stay `deny`. Not a deadline, and
+not keyed to this fixture.
+
+After, Aegis `fdb7baec` (artifact manifest `sha256:08222d10...a408` on both machines):
+local Mac (Apple M5 Max, node v23.5.0, 1-min load 5.2) `lls-my3bfwx1-24739` and
+`lls-my3bfyag-24775` pass 22/22; GitHub runner (node v22.24.0, AMD EPYC 7763, 4 cores)
+`lls-my3biks2-2658` (run 51828497262) passes 22/22, and its observable outcomes equal the
+local ones. The eight huge-active cases return in 0.7-0.8 ms locally and 1.9-2.4 ms on the
+runner: six `ask` with the diagnostic and no hits, `large-independent-deny` still `deny`
+with the single `critical` hit, `huge-predictor-deny` still `deny` with no hits. Paired,
+disabled, wrong-tool, empty and ordinary cases are unchanged with no diagnostic. On that
+same runner job the unscored bare loop of 64 `includes` calls over the 128 MiB string still
+took 12562 ms, so the runner did not get faster; the scan is no longer performed.
+
+What this does and does not show. It shows the pre-declared bound removes the exp93
+workload on both machines under the frozen oracle, which accepts `ask` with an admission
+diagnostic for the huge negative cases. It is not a latency guarantee. After the fix the
+corpus only exercises the skip path: no exp93 case measures scan time at or just under the
+bound, many admitted strings, or rule count. Outside the experiment, 128 content fragments
+of exactly 1048576 units with 64 rules took 1443 ms on the Mac and were all scanned
+(`allow`); the per-string bound does not cap target width times size. Behaviour change in
+Aegis for strings above the bound: allow to ask (stricter), and deny to ask when the only
+match was inside the oversize string (weaker, owner-approved); never deny or ask to allow.
+
+Receipts now bind before and after: `node experiments/93-large-literal-scan/verify-receipts.mjs`
+re-validates local null x2 and runner red x2 on `8791d989`, local green x2 and runner green
+x1 on `fdb7baec`. Only the verifier's command-line block changed; `validate()` and the 28
+tamper cases are unchanged. The workflow pins `fdb7baec`, the head of heybeaux/aegis#119.
+
 Unscored diagnostic: `AEGIS_REPO=/path/to/built/aegis node experiments/93-large-literal-scan/diagnostics/uncensored-timing.mjs`.
 
 Run frozen receipts: `node experiments/93-large-literal-scan/verify-receipts.mjs`.

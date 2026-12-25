@@ -52,6 +52,14 @@
       "traceSha256": "sha256:6a5633ac477d4cf005fab822422c8a81c6113a10100407842f67035e571aaa03"
     }
   ],
+  "runnerCandidateRuns": [
+    {
+      "runId": "lls-my3biks2-2658",
+      "resultSha256": "sha256:369f3a9d2a225b49dfd10d102bfe917e69bc3ca27bf460b3491cb9c4cc0b25ab",
+      "traceSha256": "sha256:2ba42a5a0728ad31aed3bba8624d0e244786b002d7d3670494f04056d69538f3",
+      "githubRun": 51828497262
+    }
+  ],
   "limitations": [
     "2026-12-25 local rerun on the same Mac: the 16 huge-active observations took 1411.6-1440.5ms versus the 1500ms bound. Still a near-threshold local observation, no robust latency/general resource safety claim.",
     "No tuning or holdout use; no Aegis patch. Local null only; the GitHub-runner outcome is recorded separately and a CI red is not erased by these receipts.",

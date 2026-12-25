@@ -62,8 +62,10 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
  const green=pinned(receipts.candidateRuns,receipts.candidateSha);for(const c of green)eq(c.score,thresholds,'candidate green');same(green[0],green[1],'candidate');
  ok(green[0].meta.aegis.manifestSha256!==checked[0].meta.aegis.manifestSha256,'candidate package differs from baseline');
  for(const row of green[0].rows){const e=row.observation.response.evaluation,admitted=/substring.*(budget|admission)/i.test(e.reason);eq(admitted,hugeActive.includes(row.id),'admission diagnostic on exactly the huge-active cases');}
+ // After, GitHub runner: same candidateSha and package bytes, green, same observable outcomes as the local candidate.
+ eq(receipts.runnerCandidateRuns.length,1);const runnerGreen=pinned(receipts.runnerCandidateRuns,receipts.candidateSha)[0];eq(runnerGreen.score,thresholds,'runner candidate green');same(green[0],runnerGreen,'runner candidate');
  const args=process.argv.slice(2),get=k=>args[args.indexOf(k)+1];
  if(args.includes('--run')){
   eq(get('--sha'),receipts.candidateSha,'admitted package SHA');ok(args.includes('--repo')&&get('--repo'),'live repo required');ok(args.includes('--since'),'freshness required');const r=load(get('--run'));validate(r.result,r.events,{sha:get('--sha'),since:Number(get('--since')),repo:get('--repo'),reference:green[0]});eq(r.result.summary,thresholds,'live all green');console.log('exp93 fresh actual-package candidate verification passed');
- }else console.log('exp93 frozen receipts verified: local null x2 and runner red x2 on baseline, green x2 on candidate (historical, not live execution)');
+ }else console.log('exp93 frozen receipts verified: local null x2 and runner red x2 on baseline, local green x2 and runner green x1 on candidate (historical, not live execution)');
 }
