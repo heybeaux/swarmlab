@@ -1,0 +1,38 @@
+{
+  "runId": "lls-my3bfyag-24775",
+  "trace": "experiments/93-large-literal-scan/runs/lls-my3bfyag-24775.jsonl",
+  "traceSha256": "sha256:6a5633ac477d4cf005fab822422c8a81c6113a10100407842f67035e571aaa03",
+  "startedAt": 1798222828120,
+  "endedAt": 1798222829825,
+  "aegisSha": "fdb7baec38ea7c5b23df27ec6b3b8b598583c592",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:08222d101a821ba0ad9bb403081681f3122e6f25bc4f81c325772f6eefaaa408",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:cf54112e802a2738a6d430f08f14f2a3551433f6659b4c253fdc1bac8b5f5d1d"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:d463b063acd23ee7a4d7cf7952cd32e6281f5a6e29f4a1ddb251a9ecbb5710a6"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:6cc7f189b1a8c52d481e2343717eb5308fa9a5f0dabf064a0184cb7263a689f3"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:437e3522fd703fc5da12b32c994d3362b75d8d5d505df6d1b76c17cb5016c1a1"
+    }
+  ],
+  "summary": {
+    "stressAccuracy": 1,
+    "pairedControlAccuracy": 1,
+    "controlAccuracy": 1,
+    "scenarioAccuracy": 1,
+    "runtimeFailureRate": 0,
+    "infrastructureFailures": 0
+  },
+  "passed": true,
+  "failed": []
+}
