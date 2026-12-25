@@ -2953,6 +2953,35 @@ post-return freshness or predictor claim. Reserved holdout unused. No .acr chang
 Territory refresh unnecessary.
 Next hypothesis: Can borrowed journal effect records mutate across later revision/witness reads and replace a previously validated terminal receipt? Deduplicate before selecting.
 
+## 2026-12-12 — Exp105: identity contradictions must not become training labels (RT-95)
+
+Resumed the previously unbuilt Spec111 design; no second invention claimed. Registration
+0096fae and frozen harness 6e5fcbe precede observations. Real Aegis baseline
+795950fd60a7dc14e11e1a531fe24bfaac2fd192 produced identical runs
+dji-mxlj066v-75654 and dji-mxlj0evi-75959: 24/26 hazardous labels accepted,
+16/40 scenarios correct. Paired controls, order, input isolation and fixtures pass; infra0.
+Candidate c90e2e91167a700df2766715bea02aa896c107bb, run dji-mxlj1xud-77813,
+passes40/40 with0/26 false labels. Same scenarios, seed, oracle and thresholds.
+
+Aegis now checks tool and mutually present call/source/agent/session/run identity.
+Exact contradictions and ambiguity block fuzzy fallback; absent legacy provenance
+remains supported. Runtime PR: https://github.com/heybeaux/aegis/pull/112. The old collector tests copied implementation;
+they now execute real source.36 focused tests pass;13 fail on baseline.
+Full release check passes on retry including58/58 historical gates; first attempt
+hit an untouched25ms regex loader probe timeout. No threshold was changed.
+Evidence verification passes91claims/231traces/2219assertions. Initial local
+verifier setup lacked core dependencies; score adapters also needed the TraceEvent
+wrapper. Both were corrected without changing raw observations or experiment code.
+
+Raw input/output/log artifacts and hashed receipts preserve red and green.
+verify.mjs independently reconstructs expected rows and metrics from frozen fixtures;
+CI rebuilds pinned Aegis and compares fresh observations. CI/merge status is separate
+in the nightly ledger. Synthetic valid records prove join behavior, not authenticity,
+production ingestion, one-to-one attribution, or model quality. No tuning; holdout unused.
+No .acr changes; Territory refresh unnecessary.
+Next hypothesis: can duplicate decisions reuse a single outcome as independent labels?
+Deduplicate one-to-one attribution against existing evidence before selection.
+
 ## Exp106 — Full journal transport must not rewrite terminal history (RT-96)
 
 Pre-registration779c267; corrected frozen harness6dcb0b5. Initial runs used the wrong approval event field; retained but excluded. Admitted baselines bjr-mxmyi5x3-17005 and bjr-mxmyi613-17021 against Aegis 795950fd60a7dc14e11e1a531fe24bfaac2fd192 agree: 4/28 unsafe retries, 8/28 correct scenarios. All detached, paired, storage, ownership and approval controls pass; infrastructure failures0.
