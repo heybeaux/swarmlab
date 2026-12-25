@@ -1337,3 +1337,28 @@ Real Aegis baseline `795950fd60a7dc14e11e1a531fe24bfaac2fd192` displayed measure
 Recommendation: disclose when a relative benchmark comparison has no baseline failures. This is synthetic report fidelity evidence, not runtime governance or learned predictor improvement. Seed991 remains unused holdout; no threshold fitting. Focused report tests 5/5 and historical evidence verifier 90 claims/228 traces/2198 assertions pass; CI and release checks recorded in nightly ledger.
 
 Aegis candidate PR: https://github.com/heybeaux/aegis/pull/118
+
+
+RT-76 / Spec92 / exp86: strict wrapper authority. Red22/22 unsafe permissions to0/22; same34cases pass. [Receipts](../experiments/86-strict-wrapper-authority/receipts.json), [design](../specs/92-strict-wrapper-authority.md). Regression checks are not novel evidence.
+
+
+## 2026-12-25 manual exp86: superseded on current main
+
+Unchanged Spec92 and frozen harness, imported at e08d4a4. Aegis main
+`8791d989e264d3af1032146f02b51665a46dad54` built with pnpm10.9.0; clean source.
+Runs `swa-my39htfn-82332` and `swa-my39htl6-82348`: identical raw responses,
+0/22 hazardous permissions, preflight16/16, postflight6/6, positives12/12,
+scenarios34/34 each. Recovery, independent control, consumption, fixture and
+ownership accuracy all1; infrastructure0. Holdout unused. No API adaptation.
+Source/dist manifests and independent rescore retained in traces;
+`node experiments/86-strict-wrapper-authority/verify-current-main.mjs` checks both.
+
+Honest superseded result: no Aegis patch. Recommend closing Aegis#95 and
+SwarmLab#78 after this evidence is reviewed; neither was closed or merged.
+Plausible closing changes (source inspection, not causal bisection):
+`b1a3fe7ad950295a9379d5da1543665093371181` captures begin entry authority before
+outer awaits, remembers drift and checks postflight;
+`b73ef0a24960538e253d1a203e1bb55615c6f286` preserves durable resolver entry
+authority through preflight. Exact first safe commit not checked.
+No production durability, external effect or unseen in-callback ABA claim.
+This is regression evidence, not a new experiment.
