@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-01T00:00:01.000Z","toolUseId":"control-call","tool":"Read","isError":false,"exactJoinEligible":true,"observationGaps":[],"model":"outcome-model","provider":"outcome-provider","resolvedRef":"outcome-ref","source":"openclaw","agentId":"control-agent","sessionKey":"control-session","runId":"control-run"}
+{"timestamp":"2026-12-01T00:00:01.000Z","toolUseId":"call","tool":"Bash","isError":false,"exactJoinEligible":true,"observationGaps":[],"model":"outcome-model","provider":"outcome-provider","resolvedRef":"outcome-ref"}

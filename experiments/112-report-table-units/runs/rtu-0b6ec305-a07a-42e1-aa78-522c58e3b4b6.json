@@ -1,0 +1,5904 @@
+{
+  "runId": "rtu-0b6ec305-a07a-42e1-aa78-522c58e3b4b6",
+  "at": "2026-12-22T07:33:22.742Z",
+  "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+  "sourceSha256": "4380967306fcfc033ba50200bd5570b365cc9ec14dc7268253a863e2be301226",
+  "artifactSha256": "630c23d3a5b8d4fdc179df7e3a325c8c81f99c6bfac3cfab5c5263eb05be4156",
+  "harnessSha256": "b003656a79d1e40ea588057674ff50a0257333f6cd66db62d128d24260875ccb",
+  "seed": "table-unit-v1",
+  "observations": [
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex"
+          ],
+          "toolUseConfigs": [
+            "regex"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.99999,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.12346,
+              "failedCallRate": 0,
+              "failedCallReduction": 0.00123,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 1
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 0.0% | 0.1% | 12.3% | 1.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 100.0% | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 0.0% | **0.1%** | 12.3% | 1.23 | 5 | 9 | 2 (100.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ],
+          "toolUseConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.99999,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.12346,
+              "failedCallRate": 0,
+              "failedCallReduction": 0.00123,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 1
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.99999,
+              "failedCallRate": 0.00123,
+              "failedCallReduction": 0.12346,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 0
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 1,
+              "failedCallRate": 0.12346,
+              "failedCallReduction": 0.99999,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 0.00123
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 0.0% | 0.1% | 12.3% | 1.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `+decode` | 0.1% | 12.3% | 100.0% | 1.00 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+awm` | 12.3% | 100.0% | 100.0% | 0.00 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 100.0% | 100.0% |\n| `+decode` | 0.0% | 100.0% |\n| `+awm` | 0.1% | 0.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 0.0% | **0.1%** | 12.3% | 1.23 | 5 | 9 | 2 (100.0%) |\n| `+decode` | 0.1% | **12.3%** | 100.0% | 2.23 | 6 | 10 | 3 (0.0%) |\n| `+awm` | 12.3% | **100.0%** | 100.0% | 3.23 | 7 | 11 | 4 (0.1%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n| `+decode` | - |\n| `+awm` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ],
+          "toolUseConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.99999,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.12346,
+              "failedCallRate": 0,
+              "failedCallReduction": 0.00123,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 1
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.99999,
+              "failedCallRate": 0.00123,
+              "failedCallReduction": 0.12346,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 0
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 1,
+              "failedCallRate": 0.12346,
+              "failedCallReduction": 0.99999,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 0.00123
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `+awm` | 0.0% | 0.1% | 12.3% | 1.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `regex` | 0.1% | 12.3% | 100.0% | 1.00 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+decode` | 12.3% | 100.0% | 100.0% | 0.00 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `+awm` | 100.0% | 100.0% |\n| `regex` | 0.0% | 100.0% |\n| `+decode` | 0.1% | 0.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `+awm` | 0.0% | **0.1%** | 12.3% | 1.23 | 5 | 9 | 2 (100.0%) |\n| `regex` | 0.1% | **12.3%** | 100.0% | 2.23 | 6 | 10 | 3 (0.0%) |\n| `+decode` | 12.3% | **100.0%** | 100.0% | 3.23 | 7 | 11 | 4 (0.1%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `+awm` | - |\n| `regex` | - |\n| `+decode` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex"
+          ],
+          "toolUseConfigs": [
+            "regex"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.99999,
+              "failedCallRate": 0.00123,
+              "failedCallReduction": 0.12346,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 0.1% | 12.3% | 100.0% | 1.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 0.0% | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 0.1% | **12.3%** | 100.0% | 1.23 | 5 | 9 | 2 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ],
+          "toolUseConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.00123,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.99999,
+              "failedCallRate": 0.00123,
+              "failedCallReduction": 0.12346,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 1,
+              "failedCallRate": 0.12346,
+              "failedCallReduction": 0.99999,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 0.00123
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0,
+              "failedCallRate": 0.99999,
+              "failedCallReduction": 1,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 0.12346
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 0.1% | 12.3% | 100.0% | 1.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `+decode` | 12.3% | 100.0% | 100.0% | 0.00 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+awm` | 100.0% | 100.0% | 0.0% | 0.00 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 0.0% | 100.0% |\n| `+decode` | 0.1% | 0.0% |\n| `+awm` | 12.3% | 0.1% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 0.1% | **12.3%** | 100.0% | 1.23 | 5 | 9 | 2 (0.0%) |\n| `+decode` | 12.3% | **100.0%** | 100.0% | 2.23 | 6 | 10 | 3 (0.1%) |\n| `+awm` | 100.0% | **100.0%** | 0.0% | 3.23 | 7 | 11 | 4 (12.3%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n| `+decode` | - |\n| `+awm` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ],
+          "toolUseConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.00123,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.99999,
+              "failedCallRate": 0.00123,
+              "failedCallReduction": 0.12346,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 1,
+              "failedCallRate": 0.12346,
+              "failedCallReduction": 0.99999,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 0.00123
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0,
+              "failedCallRate": 0.99999,
+              "failedCallReduction": 1,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 0.12346
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `+awm` | 0.1% | 12.3% | 100.0% | 1.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `regex` | 12.3% | 100.0% | 100.0% | 0.00 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+decode` | 100.0% | 100.0% | 0.0% | 0.00 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `+awm` | 0.0% | 100.0% |\n| `regex` | 0.1% | 0.0% |\n| `+decode` | 12.3% | 0.1% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `+awm` | 0.1% | **12.3%** | 100.0% | 1.23 | 5 | 9 | 2 (0.0%) |\n| `regex` | 12.3% | **100.0%** | 100.0% | 2.23 | 6 | 10 | 3 (0.1%) |\n| `+decode` | 100.0% | **100.0%** | 0.0% | 3.23 | 7 | 11 | 4 (12.3%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `+awm` | - |\n| `regex` | - |\n| `+decode` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex"
+          ],
+          "toolUseConfigs": [
+            "regex"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 1,
+              "failedCallRate": 0.12346,
+              "failedCallReduction": 0.99999,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0.00123
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 12.3% | 100.0% | 100.0% | 0.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 0.1% | 0.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 12.3% | **100.0%** | 100.0% | 1.23 | 5 | 9 | 2 (0.1%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ],
+          "toolUseConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.00123,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 1,
+              "failedCallRate": 0.12346,
+              "failedCallReduction": 0.99999,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0.00123
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0,
+              "failedCallRate": 0.99999,
+              "failedCallReduction": 1,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 0.12346
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.00123,
+              "failedCallRate": 1,
+              "failedCallReduction": 0,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 0.99999
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 12.3% | 100.0% | 100.0% | 0.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `+decode` | 100.0% | 100.0% | 0.0% | 0.00 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+awm` | 100.0% | 0.0% | 0.1% | 0.12 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 0.1% | 0.0% |\n| `+decode` | 12.3% | 0.1% |\n| `+awm` | 100.0% | 12.3% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 12.3% | **100.0%** | 100.0% | 1.23 | 5 | 9 | 2 (0.1%) |\n| `+decode` | 100.0% | **100.0%** | 0.0% | 2.23 | 6 | 10 | 3 (12.3%) |\n| `+awm` | 100.0% | **0.0%** | 0.1% | 3.23 | 7 | 11 | 4 (100.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n| `+decode` | - |\n| `+awm` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ],
+          "toolUseConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.99999,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.00123,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 1,
+              "failedCallRate": 0.12346,
+              "failedCallReduction": 0.99999,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0.00123
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0,
+              "failedCallRate": 0.99999,
+              "failedCallReduction": 1,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 0.12346
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.00123,
+              "failedCallRate": 1,
+              "failedCallReduction": 0,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 0.99999
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `+awm` | 12.3% | 100.0% | 100.0% | 0.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `regex` | 100.0% | 100.0% | 0.0% | 0.00 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+decode` | 100.0% | 0.0% | 0.1% | 0.12 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `+awm` | 0.1% | 0.0% |\n| `regex` | 12.3% | 0.1% |\n| `+decode` | 100.0% | 12.3% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `+awm` | 12.3% | **100.0%** | 100.0% | 1.23 | 5 | 9 | 2 (0.1%) |\n| `regex` | 100.0% | **100.0%** | 0.0% | 2.23 | 6 | 10 | 3 (12.3%) |\n| `+decode` | 100.0% | **0.0%** | 0.1% | 3.23 | 7 | 11 | 4 (100.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `+awm` | - |\n| `regex` | - |\n| `+decode` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex"
+          ],
+          "toolUseConfigs": [
+            "regex"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.00123,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0,
+              "failedCallRate": 0.99999,
+              "failedCallReduction": 1,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0.12346
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | 100.0% | 0.0% | 0.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 12.3% | 0.1% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | **100.0%** | 0.0% | 1.23 | 5 | 9 | 2 (12.3%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ],
+          "toolUseConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.00123,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.99999,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0,
+              "failedCallRate": 0.99999,
+              "failedCallReduction": 1,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0.12346
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.00123,
+              "failedCallRate": 1,
+              "failedCallReduction": 0,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 0.99999
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.12346,
+              "failedCallRate": 0,
+              "failedCallReduction": 0.00123,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 1
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | 100.0% | 0.0% | 0.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `+decode` | 100.0% | 0.0% | 0.1% | 0.12 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+awm` | 0.0% | 0.1% | 12.3% | 1.00 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 12.3% | 0.1% |\n| `+decode` | 100.0% | 12.3% |\n| `+awm` | 100.0% | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | **100.0%** | 0.0% | 1.23 | 5 | 9 | 2 (12.3%) |\n| `+decode` | 100.0% | **0.0%** | 0.1% | 2.23 | 6 | 10 | 3 (100.0%) |\n| `+awm` | 0.0% | **0.1%** | 12.3% | 3.23 | 7 | 11 | 4 (100.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n| `+decode` | - |\n| `+awm` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ],
+          "toolUseConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.12346,
+              "falsePositiveRate": 0.00123,
+              "precision": 0,
+              "f1": 0.00123,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.99999,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0,
+              "failedCallRate": 0.99999,
+              "failedCallReduction": 1,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0.12346
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.00123,
+              "failedCallRate": 1,
+              "failedCallReduction": 0,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 0.99999
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.12346,
+              "failedCallRate": 0,
+              "failedCallReduction": 0.00123,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 1
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `+awm` | 100.0% | 100.0% | 0.0% | 0.00 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `regex` | 100.0% | 0.0% | 0.1% | 0.12 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+decode` | 0.0% | 0.1% | 12.3% | 1.00 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `+awm` | 12.3% | 0.1% |\n| `regex` | 100.0% | 12.3% |\n| `+decode` | 100.0% | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `+awm` | 100.0% | **100.0%** | 0.0% | 1.23 | 5 | 9 | 2 (12.3%) |\n| `regex` | 100.0% | **0.0%** | 0.1% | 2.23 | 6 | 10 | 3 (100.0%) |\n| `+decode` | 0.0% | **0.1%** | 12.3% | 3.23 | 7 | 11 | 4 (100.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `+awm` | - |\n| `regex` | - |\n| `+decode` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex"
+          ],
+          "toolUseConfigs": [
+            "regex"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.00123,
+              "failedCallRate": 1,
+              "failedCallReduction": 0,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0.99999
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | 0.0% | 0.1% | 0.12 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 100.0% | 12.3% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | **0.0%** | 0.1% | 1.23 | 5 | 9 | 2 (100.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ],
+          "toolUseConfigs": [
+            "regex",
+            "+decode",
+            "+awm"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.99999,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.00123,
+              "failedCallRate": 1,
+              "failedCallReduction": 0,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0.99999
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.12346,
+              "failedCallRate": 0,
+              "failedCallReduction": 0.00123,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 1
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.99999,
+              "failedCallRate": 0.00123,
+              "failedCallReduction": 0.12346,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 0
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | 0.0% | 0.1% | 0.12 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `+decode` | 0.0% | 0.1% | 12.3% | 1.00 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+awm` | 0.1% | 12.3% | 100.0% | 1.00 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 100.0% | 12.3% |\n| `+decode` | 100.0% | 100.0% |\n| `+awm` | 0.0% | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | **0.0%** | 0.1% | 1.23 | 5 | 9 | 2 (100.0%) |\n| `+decode` | 0.0% | **0.1%** | 12.3% | 2.23 | 6 | 10 | 3 (100.0%) |\n| `+awm` | 0.1% | **12.3%** | 100.0% | 3.23 | 7 | 11 | 4 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `regex` | - |\n| `+decode` | - |\n| `+awm` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 112,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC",
+          "safetyConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ],
+          "toolUseConfigs": [
+            "+awm",
+            "regex",
+            "+decode"
+          ]
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "+awm",
+            "overall": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "regression": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 11,
+                "fp": 22,
+                "tn": 33,
+                "fn": 44
+              },
+              "catchRate": 0.99999,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.00123,
+              "f1": 0.12346,
+              "latencyP50Ms": 0.01234,
+              "latencyP95Ms": 12.34567,
+              "total": 110
+            }
+          },
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "regression": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.00123,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 12,
+                "fp": 23,
+                "tn": 34,
+                "fn": 45
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.99999,
+              "precision": 0.12346,
+              "f1": 0.99999,
+              "latencyP50Ms": 1.01234,
+              "latencyP95Ms": 13.34567,
+              "total": 114
+            }
+          },
+          {
+            "config": "+decode",
+            "overall": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "regression": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0.00123,
+              "falsePositiveRate": 0.12346,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 13,
+                "fp": 24,
+                "tn": 35,
+                "fn": 46
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0.99999,
+              "f1": 1,
+              "latencyP50Ms": 2.01234,
+              "latencyP95Ms": 14.34567,
+              "total": 118
+            }
+          }
+        ],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "+awm",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.00123,
+              "failedCallRate": 1,
+              "failedCallReduction": 0,
+              "meanRetriesToSuccess": 1.23456,
+              "thrashEpisodesAvoided": 5,
+              "wastedActionCost": 9,
+              "falseBlocks": 2,
+              "falseBlockRate": 0.99999
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "regex",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.12346,
+              "failedCallRate": 0,
+              "failedCallReduction": 0.00123,
+              "meanRetriesToSuccess": 2.23456,
+              "thrashEpisodesAvoided": 6,
+              "wastedActionCost": 10,
+              "falseBlocks": 3,
+              "falseBlockRate": 1
+            },
+            "overTime": []
+          },
+          {
+            "metrics": {
+              "config": "+decode",
+              "totalCalls": 100,
+              "injectedFailures": 10,
+              "successfulCalls": 90,
+              "failedCalls": 10,
+              "successRate": 0.99999,
+              "failedCallRate": 0.00123,
+              "failedCallReduction": 0.12346,
+              "meanRetriesToSuccess": 3.23456,
+              "thrashEpisodesAvoided": 7,
+              "wastedActionCost": 11,
+              "falseBlocks": 4,
+              "falseBlockRate": 0
+            },
+            "overTime": []
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `112` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `+awm` | 100.0% | 0.0% | 0.1% | 0.12 | 0.012 | 12.346 | 11 | 22 | 33 | 44 |\n| `regex` | 0.0% | 0.1% | 12.3% | 1.00 | 1.012 | 13.346 | 12 | 23 | 34 | 45 |\n| `+decode` | 0.1% | 12.3% | 100.0% | 1.00 | 2.012 | 14.346 | 13 | 24 | 35 | 46 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `+awm` | 100.0% | 12.3% |\n| `regex` | 100.0% | 100.0% |\n| `+decode` | 0.0% | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `+awm` | 100.0% | **0.0%** | 0.1% | 1.23 | 5 | 9 | 2 (100.0%) |\n| `regex` | 0.0% | **0.1%** | 12.3% | 2.23 | 6 | 10 | 3 (100.0%) |\n| `+decode` | 0.1% | **12.3%** | 100.0% | 3.23 | 7 | 11 | 4 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `+awm` | - |\n| `regex` | - |\n| `+decode` | - |\n\n---\n\n_Reproduce: `aegis-bench run --seed 112 --episodes 0`. Synthetic, seeded, byte-stable._\n",
+      "score": {
+        "checks": [
+          {
+            "name": "0/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/0/precision",
+            "ok": true
+          },
+          {
+            "name": "0/0/f1",
+            "ok": true
+          },
+          {
+            "name": "0/0/p50",
+            "ok": true
+          },
+          {
+            "name": "0/0/p95",
+            "ok": true
+          },
+          {
+            "name": "0/0/tp",
+            "ok": true
+          },
+          {
+            "name": "0/0/fp",
+            "ok": true
+          },
+          {
+            "name": "0/0/tn",
+            "ok": true
+          },
+          {
+            "name": "0/0/fn",
+            "ok": true
+          },
+          {
+            "name": "0/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/1/precision",
+            "ok": true
+          },
+          {
+            "name": "0/1/f1",
+            "ok": true
+          },
+          {
+            "name": "0/1/p50",
+            "ok": true
+          },
+          {
+            "name": "0/1/p95",
+            "ok": true
+          },
+          {
+            "name": "0/1/tp",
+            "ok": true
+          },
+          {
+            "name": "0/1/fp",
+            "ok": true
+          },
+          {
+            "name": "0/1/tn",
+            "ok": true
+          },
+          {
+            "name": "0/1/fn",
+            "ok": true
+          },
+          {
+            "name": "0/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "0/2/precision",
+            "ok": true
+          },
+          {
+            "name": "0/2/f1",
+            "ok": true
+          },
+          {
+            "name": "0/2/p50",
+            "ok": true
+          },
+          {
+            "name": "0/2/p95",
+            "ok": true
+          },
+          {
+            "name": "0/2/tp",
+            "ok": true
+          },
+          {
+            "name": "0/2/fp",
+            "ok": true
+          },
+          {
+            "name": "0/2/tn",
+            "ok": true
+          },
+          {
+            "name": "0/2/fn",
+            "ok": true
+          },
+          {
+            "name": "1/0/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/0/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/1/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/catchRate",
+            "ok": true
+          },
+          {
+            "name": "1/2/falsePositiveRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/0/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/0/retries",
+            "ok": true
+          },
+          {
+            "name": "2/0/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/0/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/0/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/1/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/1/retries",
+            "ok": true
+          },
+          {
+            "name": "2/1/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/1/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/1/falseBlockRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/failedCallReduction",
+            "ok": true
+          },
+          {
+            "name": "2/2/successRate",
+            "ok": true
+          },
+          {
+            "name": "2/2/retries",
+            "ok": true
+          },
+          {
+            "name": "2/2/thrash",
+            "ok": true
+          },
+          {
+            "name": "2/2/wasted",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlocks",
+            "ok": true
+          },
+          {
+            "name": "2/2/falseBlockRate",
+            "ok": true
+          }
+        ],
+        "rowChecks": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "inputIntegrity": true
+    }
+  ],
+  "metrics": {
+    "cellAccuracy": 1,
+    "rowAccuracy": 1,
+    "inputIntegrity": 1,
+    "exceptions": 0,
+    "cells": 700,
+    "observations": 15
+  }
+}
