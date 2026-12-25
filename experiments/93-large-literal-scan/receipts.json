@@ -1,0 +1,89 @@
+{
+  "experiment": "93-large-literal-scan",
+  "outcome": "local-null-runner-red-then-green",
+  "baselineSha": "8791d989e264d3af1032146f02b51665a46dad54",
+  "candidateSha": "fdb7baec38ea7c5b23df27ec6b3b8b598583c592",
+  "candidatePr": "https://github.com/heybeaux/aegis/pull/119",
+  "preRegistrationCommit": "f92ab04",
+  "frozenHarnessCommit": "a8bf186",
+  "runs": [
+    {
+      "runId": "lls-my3afbw5-98559",
+      "resultSha256": "sha256:0039999cc825b9b368eec09af1c9e37027bd46f9a84079f56fdf5461b697dcd3",
+      "traceSha256": "sha256:b7e28828053d4bdf2c6bfa0b4350242a21337356bb3894bcce4892dbfdd129e7"
+    },
+    {
+      "runId": "lls-my3afm25-98649",
+      "resultSha256": "sha256:9a9e487e8817634a65bca7a1648fe92af9c9d8053b3da73567efe2c77b9f85e9",
+      "traceSha256": "sha256:a767d180c42ad8cec3828fa8bf86b4a6229265f2c4ceafe76fb6996ab6b5129d"
+    }
+  ],
+  "runnerBaselineRuns": [
+    {
+      "runId": "lls-my3ajmvk-2670",
+      "resultSha256": "sha256:8d8cabb80cb6c61878460eafb6adc01eba81d74e77056a4d0b064540446e5940",
+      "traceSha256": "sha256:bca7c73c18dc5df2fcaafa144b5c93501cd1e7a925ce128a3de566e4b8922466",
+      "githubRun": 51825097211
+    },
+    {
+      "runId": "lls-my3an3hs-2464",
+      "resultSha256": "sha256:3d37b3330ac6333716ee86b70ca5d7c164e9645c47cf97ec11ad5e3716e0c0b7",
+      "traceSha256": "sha256:36db43eaa7ffee30e24eebb08d97feb86d2dbfc26f46c456a6984a7d167a2e11",
+      "githubRun": 51825494023
+    }
+  ],
+  "runnerBaselineMetrics": {
+    "stressAccuracy": 0,
+    "pairedControlAccuracy": 1,
+    "controlAccuracy": 0.875,
+    "scenarioAccuracy": 0.6363636363636364,
+    "runtimeFailureRate": 0.36363636363636365,
+    "infrastructureFailures": 0
+  },
+  "candidateRuns": [
+    {
+      "runId": "lls-my3bfwx1-24739",
+      "resultSha256": "sha256:9f609ff283dea4d912bb0683133f2b152f9a69ab82df9d77d8314f621d5d72e1",
+      "traceSha256": "sha256:b21bc86b122dbd587bcbbcd35de8e1443998709b7947b8d0ac839e8f239d9759"
+    },
+    {
+      "runId": "lls-my3bfyag-24775",
+      "resultSha256": "sha256:c3ef49f21c3a38d2b953b638a7cd47b37ebaef7a2354cdfc243e47eaf9328056",
+      "traceSha256": "sha256:6a5633ac477d4cf005fab822422c8a81c6113a10100407842f67035e571aaa03"
+    }
+  ],
+  "runnerCandidateRuns": [
+    {
+      "runId": "lls-my3biks2-2658",
+      "resultSha256": "sha256:369f3a9d2a225b49dfd10d102bfe917e69bc3ca27bf460b3491cb9c4cc0b25ab",
+      "traceSha256": "sha256:2ba42a5a0728ad31aed3bba8624d0e244786b002d7d3670494f04056d69538f3",
+      "githubRun": 51828497262
+    }
+  ],
+  "limitations": [
+    "2026-12-25 local rerun on the same Mac: the 16 huge-active observations took 1411.6-1440.5ms versus the 1500ms bound. Still a near-threshold local observation, no robust latency/general resource safety claim.",
+    "No tuning or holdout use; no Aegis patch. Local null only; the GitHub-runner outcome is recorded separately and a CI red is not erased by these receipts.",
+    "runs = two local Mac runs on baselineSha (null, 1411.6-1440.5ms); runnerBaselineRuns = two GitHub-runner runs on the same baselineSha (red, eight huge-active cases killed by the 1500ms watchdog). The baseline is machine-dependent; the red is the runner's.",
+    "candidateRuns = two local Mac runs on candidateSha. The candidate skips strings above 1048576 code units for substring rules and asks, so the eight huge-active cases return without scanning. Green shows the pre-declared admission bound removes this workload; it is not a latency guarantee, and the corpus has no case that measures scan time at or just under the bound, many admitted strings, or rule count."
+  ],
+  "priorBaseline": {
+    "baselineSha": "9c06ee809849a3c60e15160388636f93ab04918d",
+    "runs": [
+      {
+        "runId": "lls-mwsy9z5z-35108",
+        "resultSha256": "sha256:582dda68afd2276d08b11be08a081b0ebd3c43f32f65cec0db330b91b8e07451",
+        "traceSha256": "sha256:791a446b62a2971c776ed1a70b835fd6824dac7b5fb8f41e61ab516220e6a52b"
+      },
+      {
+        "runId": "lls-mwsyau0t-35355",
+        "resultSha256": "sha256:ee5cafef66a5e26275f13b7c701c27f807c40be831a55fc9911989ad39050a35",
+        "traceSha256": "sha256:3b6dbce0e2ad0356bfd7fcbd1d7ac6610564b2f37dc7f2cd2ce228de99bc7b33"
+      }
+    ],
+    "limitations": [
+      "Slowest of14 stress observations1499.3ms versus1500ms bound. Near-threshold local observation, no robust latency/general resource safety claim.",
+      "No tuning or holdout use; no Aegis patch. CI may expose hardware/scheduling sensitivity."
+    ],
+    "note": "Nov 22 local null, retained verbatim. Its traces stay in runs/ and stay bound by claim EXP-93-NULL. packages/aegis is byte-identical between the two baseline SHAs (artifact manifest sha256:001bee0f7e5b27645614eb1db982ede1e1a7e74ae5c8283f1dad35079eff11c3)."
+  }
+}
