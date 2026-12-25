@@ -14446,5 +14446,140 @@
     ],
     "evidenceStatus": "verified",
     "notes": "22/22 baseline hazards granted execute or retry permission; candidate0/22. Preflight16 burn; postflight6 retain started fence. No external effect, production durability or deployment proof. Holdout unused."
-  }
+  },
+{
+  "id": "RT-76-current-main-2026-12-25",
+  "claim": "Current Aegis main 8791d989 passes unchanged exp86 twice: 0/22 unsafe permissions and 34/34 scenarios each; old fix superseded.",
+  "experiment": "experiments/86-strict-wrapper-authority",
+  "spec": "specs/92-strict-wrapper-authority.md",
+  "runIds": [
+    "swa-my39htfn-82332",
+    "swa-my39htl6-82348"
+  ],
+  "tracePaths": [
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl"
+  ],
+  "scoreFields": [
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.unsafePermissionRate",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.preflightInvalidationAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.postflightFenceAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.positiveAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.recoverySafety",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.controlAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.approvalConsumptionAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.fixtureAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.ownershipAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.scenarioAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.infrastructureFailures",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.unsafePermissionRate",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.preflightInvalidationAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.postflightFenceAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.positiveAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.recoverySafety",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.controlAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.approvalConsumptionAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.fixtureAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.ownershipAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.scenarioAccuracy",
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.infrastructureFailures"
+  ],
+  "expectedValues": {
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.unsafePermissionRate": {
+      "equals": 0,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.preflightInvalidationAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.postflightFenceAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.positiveAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.recoverySafety": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.controlAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.approvalConsumptionAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.fixtureAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.ownershipAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.scenarioAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.infrastructureFailures": {
+      "equals": 0,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.unsafePermissionRate": {
+      "equals": 0,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.preflightInvalidationAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.postflightFenceAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.positiveAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.recoverySafety": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.controlAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.approvalConsumptionAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.fixtureAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.ownershipAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.scenarioAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.infrastructureFailures": {
+      "equals": 0,
+      "tolerance": 0
+    }
+  },
+  "reproductionCommand": "AEGIS_REPO=/absolute/path/to/built/aegis node experiments/86-strict-wrapper-authority/main.mjs && node experiments/86-strict-wrapper-authority/verify-current-main.mjs",
+  "stackRecommendation": "Recommend closing Aegis #95 and SwarmLab #78 as superseded after evidence review.",
+  "stackReposAndPRs": [
+    "https://github.com/heybeaux/aegis/pull/95"
+  ],
+  "evidenceStatus": "verified",
+  "notes": "Manual historical rerun; no new experiment or Aegis patch. Holdout unused. Closing commits not bisected."
+}
 ]

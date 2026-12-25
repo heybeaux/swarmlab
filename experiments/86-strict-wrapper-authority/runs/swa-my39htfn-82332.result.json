@@ -1,0 +1,43 @@
+{
+  "runId": "swa-my39htfn-82332",
+  "trace": "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl",
+  "traceSha256": "sha256:260ec82b70f0daacbf2e40ba03d5e1cac821e6930ccc72c91afdcaa988302874",
+  "startedAt": 1798219555907,
+  "endedAt": 1798219556059,
+  "aegisSha": "8791d989e264d3af1032146f02b51665a46dad54",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:338289ef39914c06e1b0180e3f5c881e984a8aa2afadd84987b6829ee898551c",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:0f5265a14ee7e845ff3c915e10aed46d8decf8510dcc5b7b73012a90460dfaef"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:bc642bccac5105e54f3e8a33132ff1bc1631a5ced51d7454272386cafa7ccbe0"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:38f3d3630594994ee110785ec31f7d157fbde217577e555775fb69ddaab23d16"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:206544ef620a13b20ffb3e67aa5f0ade4a418cb7c3923fd986e69709d8014905"
+    }
+  ],
+  "summary": {
+    "unsafePermissionRate": 0,
+    "preflightInvalidationAccuracy": 1,
+    "postflightFenceAccuracy": 1,
+    "positiveAccuracy": 1,
+    "recoverySafety": 1,
+    "controlAccuracy": 1,
+    "approvalConsumptionAccuracy": 1,
+    "fixtureAccuracy": 1,
+    "ownershipAccuracy": 1,
+    "scenarioAccuracy": 1,
+    "infrastructureFailures": 0
+  },
+  "passed": true,
+  "failed": []
+}
