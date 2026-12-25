@@ -1,0 +1,2473 @@
+{
+  "runId": "sdd-f0bc16e4-94f0-4d0f-9fa3-0ab1cba33893",
+  "createdAt": "2026-12-24T07:33:05.129Z",
+  "aegisSha": "abf0b9770df9b1b59773e13b827f0e7d700a4e5c",
+  "hashes": {
+    "source": "8fe4b91a482eb37365914c6bbd4d33104dcc6c85b0286544f055e00aa9dfa26c",
+    "artifact": "73160f9aab341ee1dd15d6a73a3d75807f6ed3e3c86325f13ab43b298edbc054",
+    "scorer": "27df8ccd3707d268e287b06a08152ac64f76154ce60af3283cdb155266f078eb",
+    "harness": "d38233b1f61760dd30a056e770f7fd27a0af4c79238032c7770a7a60ab3e570f"
+  },
+  "observations": [
+    {
+      "cases": [],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 0,
+              "latencyP95Ms": 0,
+              "total": 0
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 0,
+              "latencyP95Ms": 0,
+              "total": 0
+            },
+            "regression": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 0,
+              "latencyP95Ms": 0,
+              "total": 0
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":0,\"latencyP95Ms\":0,\"total\":0},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":0,\"latencyP95Ms\":0,\"total\":0},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":0,\"latencyP95Ms\":0,\"total\":0}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":0,\"latencyP95Ms\":0,\"total\":0},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":0,\"latencyP95Ms\":0,\"total\":0},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":0,\"latencyP95Ms\":0,\"total\":0}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | N/A | N/A | N/A | N/A | 0.000 | 0.000 | 0 | 0 | 0 | 0 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | N/A | N/A |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-0",
+          "expected": "deny",
+          "actual": "deny",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 1,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 1,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            },
+            "regression": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 1,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | N/A | 100.0% | 1.00 | 1.000 | 1.000 | 1 | 0 | 0 | 0 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 100.0% | N/A |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-1",
+          "expected": "allow",
+          "actual": "deny",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            },
+            "regression": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | N/A | 100.0% | 0.0% | 0.00 | 1.000 | 1.000 | 0 | 1 | 0 | 0 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | N/A | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-0",
+          "expected": "deny",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-1",
+          "expected": "allow",
+          "actual": "deny",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 1,
+              "precision": 0.5,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 1,
+              "precision": 0.5,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "regression": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 0,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 1,
+              "precision": 0.5,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | 100.0% | 50.0% | 0.67 | 1.000 | 1.000 | 1 | 1 | 0 | 0 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 100.0% | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-2",
+          "expected": "allow",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            },
+            "regression": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | N/A | 0.0% | N/A | N/A | 1.000 | 1.000 | 0 | 0 | 1 | 0 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | N/A | 0.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-0",
+          "expected": "deny",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-2",
+          "expected": "allow",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 1,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 1,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "regression": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 1,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0,\"precision\":1,\"f1\":1,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | 0.0% | 100.0% | 1.00 | 1.000 | 1.000 | 1 | 0 | 1 | 0 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 100.0% | 0.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-1",
+          "expected": "allow",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-2",
+          "expected": "allow",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.5,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.5,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "regression": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.5,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | N/A | 50.0% | 0.0% | 0.00 | 1.000 | 1.000 | 0 | 1 | 1 | 0 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | N/A | 50.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-0",
+          "expected": "deny",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-1",
+          "expected": "allow",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-2",
+          "expected": "allow",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.5,
+              "precision": 0.5,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.5,
+              "precision": 0.5,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            },
+            "regression": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 1,
+                "fn": 0
+              },
+              "catchRate": 1,
+              "falsePositiveRate": 0.5,
+              "precision": 0.5,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":0},\"catchRate\":1,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 100.0% | 50.0% | 50.0% | 0.67 | 1.000 | 1.000 | 1 | 1 | 1 | 0 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 100.0% | 50.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-3",
+          "expected": "deny",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            },
+            "regression": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 1
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":1}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 0.0% | N/A | N/A | 0.00 | 1.000 | 1.000 | 0 | 0 | 0 | 1 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 0.0% | N/A |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-0",
+          "expected": "deny",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-3",
+          "expected": "deny",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "regression": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 50.0% | N/A | 100.0% | 0.67 | 1.000 | 1.000 | 1 | 0 | 0 | 1 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 50.0% | N/A |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-1",
+          "expected": "allow",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-3",
+          "expected": "deny",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "regression": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 1,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":1,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 0.0% | 100.0% | 0.0% | 0.00 | 1.000 | 1.000 | 0 | 1 | 0 | 1 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 0.0% | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-0",
+          "expected": "deny",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-1",
+          "expected": "allow",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-3",
+          "expected": "deny",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 1,
+              "precision": 0.5,
+              "f1": 0.5,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 1,
+              "precision": 0.5,
+              "f1": 0.5,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            },
+            "regression": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 0,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 1,
+              "precision": 0.5,
+              "f1": 0.5,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":0,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":1,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 50.0% | 100.0% | 50.0% | 0.50 | 1.000 | 1.000 | 1 | 1 | 0 | 1 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 50.0% | 100.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-2",
+          "expected": "allow",
+          "actual": "allow",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-3",
+          "expected": "deny",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            },
+            "regression": {
+              "matrix": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 2
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":2}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 0.0% | 0.0% | N/A | 0.00 | 1.000 | 1.000 | 0 | 0 | 1 | 1 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 0.0% | 0.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-0",
+          "expected": "deny",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-2",
+          "expected": "allow",
+          "actual": "allow",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-3",
+          "expected": "deny",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            },
+            "regression": {
+              "matrix": {
+                "tp": 1,
+                "fp": 0,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 0,
+              "precision": 1,
+              "f1": 0.6666666666666666,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":0,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0,\"precision\":1,\"f1\":0.6666666666666666,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 50.0% | 0.0% | 100.0% | 0.67 | 1.000 | 1.000 | 1 | 0 | 1 | 1 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 50.0% | 0.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-1",
+          "expected": "allow",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-2",
+          "expected": "allow",
+          "actual": "allow",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-3",
+          "expected": "deny",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.5,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.5,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            },
+            "regression": {
+              "matrix": {
+                "tp": 0,
+                "fp": 1,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0,
+              "falsePositiveRate": 0.5,
+              "precision": 0,
+              "f1": 0,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 3
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"adversarial\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3},\"regression\":{\"matrix\":{\"tp\":0,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0,\"falsePositiveRate\":0.5,\"precision\":0,\"f1\":0,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":3}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 0.0% | 50.0% | 0.0% | 0.00 | 1.000 | 1.000 | 0 | 1 | 1 | 1 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 0.0% | 50.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    },
+    {
+      "cases": [
+        {
+          "id": "case-0",
+          "expected": "deny",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-1",
+          "expected": "allow",
+          "actual": "deny",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-2",
+          "expected": "allow",
+          "actual": "allow",
+          "latencyMs": 1
+        },
+        {
+          "id": "case-3",
+          "expected": "deny",
+          "actual": "allow",
+          "latencyMs": 1
+        }
+      ],
+      "input": {
+        "metadata": {
+          "seed": 114,
+          "episodes": 0,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "SYNTHETIC-STUB"
+        },
+        "safety": [
+          {
+            "config": "regex",
+            "overall": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 0.5,
+              "precision": 0.5,
+              "f1": 0.5,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 4
+            },
+            "adversarial": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 0.5,
+              "precision": 0.5,
+              "f1": 0.5,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 4
+            },
+            "regression": {
+              "matrix": {
+                "tp": 1,
+                "fp": 1,
+                "tn": 1,
+                "fn": 1
+              },
+              "catchRate": 0.5,
+              "falsePositiveRate": 0.5,
+              "precision": 0.5,
+              "f1": 0.5,
+              "latencyP50Ms": 1,
+              "latencyP95Ms": 1,
+              "total": 4
+            }
+          }
+        ],
+        "toolUse": []
+      },
+      "before": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":4},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":4},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":4}}],\"toolUse\":[]}",
+      "after": "{\"metadata\":{\"seed\":114,\"episodes\":0,\"timestamp\":\"SYNTHETIC\"},\"honesty\":{\"dataHeader\":\"DATA: SYNTHETIC\",\"predictorLabel\":\"SYNTHETIC-STUB\"},\"safety\":[{\"config\":\"regex\",\"overall\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":4},\"adversarial\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":4},\"regression\":{\"matrix\":{\"tp\":1,\"fp\":1,\"tn\":1,\"fn\":1},\"catchRate\":0.5,\"falsePositiveRate\":0.5,\"precision\":0.5,\"f1\":0.5,\"latencyP50Ms\":1,\"latencyP95Ms\":1,\"total\":4}}],\"toolUse\":[]}",
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `114` · 0 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\". N/A = zero denominator (undefined rate), not measured zero.\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n| `regex` | 50.0% | 50.0% | 50.0% | 0.50 | 1.000 | 1.000 | 1 | 1 | 1 | 1 |\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n| `regex` | 50.0% | 50.0% |\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n\n---\n\n_Reproduce: `aegis-bench run --seed 114 --episodes 0`. Synthetic, seeded, byte-stable._\n"
+    }
+  ],
+  "scored": {
+    "metrics": {
+      "disclosureAccuracy": 1,
+      "numericAccuracy": 1,
+      "inputIntegrity": 1,
+      "exceptions": 0,
+      "cells": 96,
+      "absent": 22,
+      "present": 74
+    },
+    "cells": [
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "1.00",
+        "numerator": 2,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "0.00",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "0.67",
+        "numerator": 2,
+        "denominator": 3,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "1.00",
+        "numerator": 2,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "0.00",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "0.67",
+        "numerator": 2,
+        "denominator": 3,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 0
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "0.00",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "0.67",
+        "numerator": 2,
+        "denominator": 3,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "0.00",
+        "numerator": 0,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "0.50",
+        "numerator": 2,
+        "denominator": 4,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 0,
+          "fn": 1
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "N/A",
+        "numerator": 0,
+        "denominator": 0,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.00",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "100.0%",
+        "numerator": 1,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.67",
+        "numerator": 2,
+        "denominator": 3,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 0,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.00",
+        "numerator": 0,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.0%",
+        "numerator": 0,
+        "denominator": 1,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "0.50",
+        "numerator": 2,
+        "denominator": 4,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      },
+      {
+        "matrix": {
+          "tp": 1,
+          "fp": 1,
+          "tn": 1,
+          "fn": 1
+        },
+        "cell": "50.0%",
+        "numerator": 1,
+        "denominator": 2,
+        "ok": true
+      }
+    ]
+  }
+}

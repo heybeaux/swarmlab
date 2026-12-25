@@ -1,0 +1,26 @@
+{
+  "experiment": 112,
+  "outcome": "honest-null",
+  "preRegistrationCommit": "5c0dc2c5a09109a384bc11c28e5eb9aa8cb5b2fe",
+  "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+  "metrics": {
+    "cellAccuracy": 1,
+    "rowAccuracy": 1,
+    "inputIntegrity": 1,
+    "exceptions": 0,
+    "cells": 700,
+    "observations": 15
+  },
+  "identicalObservations": true,
+  "traces": [
+    {
+      "path": "experiments/112-report-table-units/runs/rtu-0b6ec305-a07a-42e1-aa78-522c58e3b4b6.json",
+      "sha256": "27d55b409356b832cb55001f9524b9e2bd6cddb73645fc39703d161f70a9dd45"
+    },
+    {
+      "path": "experiments/112-report-table-units/runs/rtu-b0e74cba-f30e-4cce-8e45-690d6e90bb2b.json",
+      "sha256": "945c5b9b75c63662cca4fb8f7d3f88a9d3b440d37d159d80a5ec39efc67a07f5"
+    }
+  ],
+  "limitations": "Synthetic renderer fixtures only; not internally consistent scored benchmarks, runtime safety, predictor effectiveness, or complete report correctness. No Aegis patch warranted."
+}

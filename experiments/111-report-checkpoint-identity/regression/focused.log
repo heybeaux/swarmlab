@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /Users/beauxwalton/projects/worktrees/aegis-2026-12-20-exp111/packages/aegis-bench
+
+ ✓ test/report.test.ts (6 tests) 247ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  23:33:02
+   Duration  621ms (transform 62ms, setup 0ms, collect 201ms, tests 247ms, environment 0ms, prepare 37ms)
+

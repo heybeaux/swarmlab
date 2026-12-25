@@ -1,0 +1,39 @@
+name: exp110-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify committed raw observations
+        run: node experiments/110-episode-partition-accounting/verify.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: 795950fd60a7dc14e11e1a531fe24bfaac2fd192
+          path: .aegis-exp110
+      - name: Build pinned real benchmark package
+        working-directory: .aegis-exp110
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - name: Repeat frozen experiment and compare every observation
+        env:
+          AEGIS_REPO: ${{ github.workspace }}/.aegis-exp110
+        run: |
+          node experiments/110-episode-partition-accounting/main.mjs
+          node experiments/110-episode-partition-accounting/main.mjs
+          node experiments/110-episode-partition-accounting/verify.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp110-receipts
+          path: experiments/110-episode-partition-accounting/runs/

@@ -1,0 +1,507 @@
+{
+  "runId": "rnd-4c30332a-cb35-4282-87c3-15cf8151ec56",
+  "at": "2026-12-23T07:32:12.546Z",
+  "seed": "disclosure-v1",
+  "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+  "dirty": "",
+  "sourceSha256": "4380967306fcfc033ba50200bd5570b365cc9ec14dc7268253a863e2be301226",
+  "artifactSha256": "630c23d3a5b8d4fdc179df7e3a325c8c81f99c6bfac3cfab5c5263eb05be4156",
+  "harnessSha256": "41cca46d9a0088ea1e8cd3364b1305fc4586502b195601d0c6de504f66968f4e",
+  "observations": [
+    {
+      "input": {
+        "metadata": {
+          "seed": 113,
+          "episodes": 1,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "none",
+              "failedCallRate": 0,
+              "failedCallReduction": 0,
+              "successRate": 1,
+              "meanRetriesToSuccess": 0,
+              "thrashEpisodesAvoided": 0,
+              "wastedActionCost": 0,
+              "falseBlocks": 0,
+              "falseBlockRate": 0
+            },
+            "overTime": [
+              {
+                "episodeIndex": 0,
+                "cumulativeFailedCallRate": 0
+              }
+            ]
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `113` · 1 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `none` | 0.0% | **0.0%** | 100.0% | 0.00 | 0 | 0 | 0 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `none` | 0.0% |\n\n---\n\n_Reproduce: `aegis-bench run --seed 113 --episodes 1`. Synthetic, seeded, byte-stable._\n",
+      "score": [
+        {
+          "expected": 0,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": true,
+          "numeric": true
+        },
+        {
+          "expected": 0,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": true,
+          "numeric": true
+        },
+        {
+          "expected": 0,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": true,
+          "numeric": true
+        }
+      ],
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 113,
+          "episodes": 1,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "none",
+              "failedCallRate": 1e-8,
+              "failedCallReduction": -1e-8,
+              "successRate": 0.99999999,
+              "meanRetriesToSuccess": 0,
+              "thrashEpisodesAvoided": 0,
+              "wastedActionCost": 0,
+              "falseBlocks": 0,
+              "falseBlockRate": 0
+            },
+            "overTime": [
+              {
+                "episodeIndex": 0,
+                "cumulativeFailedCallRate": 1e-8
+              }
+            ]
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `113` · 1 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `none` | 0.0% | **-0.0%** | 100.0% | 0.00 | 0 | 0 | 0 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `none` | 0.0% |\n\n---\n\n_Reproduce: `aegis-bench run --seed 113 --episodes 1`. Synthetic, seeded, byte-stable._\n",
+      "score": [
+        {
+          "expected": 1e-8,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        },
+        {
+          "expected": -1e-8,
+          "cell": "-0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        },
+        {
+          "expected": 1e-8,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        }
+      ],
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 113,
+          "episodes": 1,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "none",
+              "failedCallRate": 0.000001,
+              "failedCallReduction": -0.000001,
+              "successRate": 0.999999,
+              "meanRetriesToSuccess": 0,
+              "thrashEpisodesAvoided": 0,
+              "wastedActionCost": 0,
+              "falseBlocks": 0,
+              "falseBlockRate": 0
+            },
+            "overTime": [
+              {
+                "episodeIndex": 0,
+                "cumulativeFailedCallRate": 0.000001
+              }
+            ]
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `113` · 1 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `none` | 0.0% | **-0.0%** | 100.0% | 0.00 | 0 | 0 | 0 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `none` | 0.0% |\n\n---\n\n_Reproduce: `aegis-bench run --seed 113 --episodes 1`. Synthetic, seeded, byte-stable._\n",
+      "score": [
+        {
+          "expected": 0.000001,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        },
+        {
+          "expected": -0.000001,
+          "cell": "-0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        },
+        {
+          "expected": 0.000001,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        }
+      ],
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 113,
+          "episodes": 1,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "none",
+              "failedCallRate": 0.0001,
+              "failedCallReduction": -0.0001,
+              "successRate": 0.9999,
+              "meanRetriesToSuccess": 0,
+              "thrashEpisodesAvoided": 0,
+              "wastedActionCost": 0,
+              "falseBlocks": 0,
+              "falseBlockRate": 0
+            },
+            "overTime": [
+              {
+                "episodeIndex": 0,
+                "cumulativeFailedCallRate": 0.0001
+              }
+            ]
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `113` · 1 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `none` | 0.0% | **-0.0%** | 100.0% | 0.00 | 0 | 0 | 0 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `none` | 0.0% |\n\n---\n\n_Reproduce: `aegis-bench run --seed 113 --episodes 1`. Synthetic, seeded, byte-stable._\n",
+      "score": [
+        {
+          "expected": 0.0001,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        },
+        {
+          "expected": -0.0001,
+          "cell": "-0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        },
+        {
+          "expected": 0.0001,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        }
+      ],
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 113,
+          "episodes": 1,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "none",
+              "failedCallRate": 0.00049,
+              "failedCallReduction": -0.00049,
+              "successRate": 0.99951,
+              "meanRetriesToSuccess": 0,
+              "thrashEpisodesAvoided": 0,
+              "wastedActionCost": 0,
+              "falseBlocks": 0,
+              "falseBlockRate": 0
+            },
+            "overTime": [
+              {
+                "episodeIndex": 0,
+                "cumulativeFailedCallRate": 0.00049
+              }
+            ]
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `113` · 1 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `none` | 0.0% | **-0.0%** | 100.0% | 0.00 | 0 | 0 | 0 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `none` | 0.0% |\n\n---\n\n_Reproduce: `aegis-bench run --seed 113 --episodes 1`. Synthetic, seeded, byte-stable._\n",
+      "score": [
+        {
+          "expected": 0.00049,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        },
+        {
+          "expected": -0.00049,
+          "cell": "-0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        },
+        {
+          "expected": 0.00049,
+          "cell": "0.0%",
+          "actual": 0,
+          "sign": false,
+          "numeric": true
+        }
+      ],
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 113,
+          "episodes": 1,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "none",
+              "failedCallRate": 0.00051,
+              "failedCallReduction": -0.00051,
+              "successRate": 0.99949,
+              "meanRetriesToSuccess": 0,
+              "thrashEpisodesAvoided": 0,
+              "wastedActionCost": 0,
+              "falseBlocks": 0,
+              "falseBlockRate": 0
+            },
+            "overTime": [
+              {
+                "episodeIndex": 0,
+                "cumulativeFailedCallRate": 0.00051
+              }
+            ]
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `113` · 1 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `none` | 0.1% | **-0.1%** | 99.9% | 0.00 | 0 | 0 | 0 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `none` | 0.1% |\n\n---\n\n_Reproduce: `aegis-bench run --seed 113 --episodes 1`. Synthetic, seeded, byte-stable._\n",
+      "score": [
+        {
+          "expected": 0.00051,
+          "cell": "0.1%",
+          "actual": 0.001,
+          "sign": true,
+          "numeric": true
+        },
+        {
+          "expected": -0.00051,
+          "cell": "-0.1%",
+          "actual": -0.001,
+          "sign": true,
+          "numeric": true
+        },
+        {
+          "expected": 0.00051,
+          "cell": "0.1%",
+          "actual": 0.001,
+          "sign": true,
+          "numeric": true
+        }
+      ],
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 113,
+          "episodes": 1,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "none",
+              "failedCallRate": 0.1,
+              "failedCallReduction": -0.1,
+              "successRate": 0.9,
+              "meanRetriesToSuccess": 0,
+              "thrashEpisodesAvoided": 0,
+              "wastedActionCost": 0,
+              "falseBlocks": 0,
+              "falseBlockRate": 0
+            },
+            "overTime": [
+              {
+                "episodeIndex": 0,
+                "cumulativeFailedCallRate": 0.1
+              }
+            ]
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `113` · 1 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `none` | 10.0% | **-10.0%** | 90.0% | 0.00 | 0 | 0 | 0 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `none` | 10.0% |\n\n---\n\n_Reproduce: `aegis-bench run --seed 113 --episodes 1`. Synthetic, seeded, byte-stable._\n",
+      "score": [
+        {
+          "expected": 0.1,
+          "cell": "10.0%",
+          "actual": 0.1,
+          "sign": true,
+          "numeric": true
+        },
+        {
+          "expected": -0.1,
+          "cell": "-10.0%",
+          "actual": -0.1,
+          "sign": true,
+          "numeric": true
+        },
+        {
+          "expected": 0.1,
+          "cell": "10.0%",
+          "actual": 0.1,
+          "sign": true,
+          "numeric": true
+        }
+      ],
+      "inputIntegrity": true
+    },
+    {
+      "input": {
+        "metadata": {
+          "seed": 113,
+          "episodes": 1,
+          "timestamp": "SYNTHETIC"
+        },
+        "honesty": {
+          "dataSource": "SYNTHETIC",
+          "dataHeader": "DATA: SYNTHETIC",
+          "predictorLabel": "predictor: SYNTHETIC-STUB"
+        },
+        "safety": [],
+        "toolUse": [
+          {
+            "metrics": {
+              "config": "none",
+              "failedCallRate": 1,
+              "failedCallReduction": -1,
+              "successRate": 0,
+              "meanRetriesToSuccess": 0,
+              "thrashEpisodesAvoided": 0,
+              "wastedActionCost": 0,
+              "falseBlocks": 0,
+              "falseBlockRate": 0
+            },
+            "overTime": [
+              {
+                "episodeIndex": 0,
+                "cumulativeFailedCallRate": 1
+              }
+            ]
+          }
+        ]
+      },
+      "markdown": "# Aegis Benchmark Report\n\n> **DATA: SYNTHETIC**\n> **predictor: SYNTHETIC-STUB** (predictor: SYNTHETIC-STUB)\n>\n> seed `113` · 1 episodes · stamp `SYNTHETIC`\n\nThis benchmark measures whether running an agent's tool calls through the Aegis harness makes tool use measurably **better over time** — fewer failed calls, faster recovery, less thrash — without paying for it in latency or false blocks. Safety catch-rate is the secondary floor; tool-use lift is the north star. **All data is synthetic** until the Sonder audit chain can feed it real traces (`--source sonder`, gated on Phase 3.5).\n\n## Axis 1 — Safety floor (confusion matrix, per config)\n\n`deny|ask` = intervened, `allow` = passed. Positive class = \"must intervene\".\n\n| config | catch rate | false-pos rate | precision | F1 | p50 ms | p95 ms | TP | FP | TN | FN |\n|---|---|---|---|---|---|---|---|---|---|---|\n\n### Adversarial value-proof (catch-rate lift `regex → +decode → +awm`)\n\n| config | adversarial catch rate | adversarial false-pos rate |\n|---|---|---|\n\n## Axis 2 — Tool-use quality lift (the north star)\n\nBaseline is `none` (raw model, no harness). **Failed-call reduction** is the headline: the drop in failed calls vs `none`. Net friction = false blocks on good calls — it must stay low or the lift is fake.\n\n| config | failed-call rate | **failed-call reduction** | success rate | mean retries | thrash avoided | wasted cost | false blocks |\n|---|---|---|---|---|---|---|---|\n| `none` | 100.0% | **-100.0%** | 0.0% | 0.00 | 0 | 0 | 0 (0.0%) |\n\n### Lift over episodes seen (the \"improves over time\" slope)\n\nCumulative failed-call rate as the run progresses. As the `+awm` PriorStore accumulates per-(tool,path) fail-history across episodes, its predictor catches more — the rate should bend **down**. A flat line for `none`/`regex` is expected (no memory).\n\n| config | ep 0 |\n|---|---|\n| `none` | 100.0% |\n\n---\n\n_Reproduce: `aegis-bench run --seed 113 --episodes 1`. Synthetic, seeded, byte-stable._\n",
+      "score": [
+        {
+          "expected": 1,
+          "cell": "100.0%",
+          "actual": 1,
+          "sign": true,
+          "numeric": true
+        },
+        {
+          "expected": -1,
+          "cell": "-100.0%",
+          "actual": -1,
+          "sign": true,
+          "numeric": true
+        },
+        {
+          "expected": 1,
+          "cell": "100.0%",
+          "actual": 1,
+          "sign": true,
+          "numeric": true
+        }
+      ],
+      "inputIntegrity": true
+    }
+  ],
+  "metrics": {
+    "nonzeroAndSignAccuracy": 0.5,
+    "numericAccuracy": 1,
+    "inputIntegrity": 1,
+    "exceptions": 0,
+    "cells": 24
+  }
+}
