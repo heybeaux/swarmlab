@@ -1892,3 +1892,15 @@ Regression checks: report6/6, full Aegis release:check including58/58 evidence g
 Pre-registration `5c0dc2c5a09109a384bc11c28e5eb9aa8cb5b2fe`. Real Aegis `795950fd60a7dc14e11e1a531fe24bfaac2fd192` passed both frozen runs: 15 observations and 700 cell assertions per run; cellAccuracy=rowAccuracy=inputIntegrity=1, exceptions=0. Observation bodies repeat exactly. All three main tables preserved row association and percentage/millisecond/count formatting. No demonstrated shortfall and no Aegis patch/PR. This bounds report projection behavior only; synthetic renderer fixtures do not establish production policy or predictor quality.
 
 Receipts and reproducible commands: [exp112](experiments/112-report-table-units/README.md). An initial import of nonexistent dist/report.js was corrected to the actual public dist/index.js entry before collecting any observations. No thresholds changed.
+
+## Exp113 — Nonzero report disclosure
+
+Pre-registered 68ea85134820ec17b81b58842cd5d26cf13847c6. Two identical baseline observations on Aegis 795950fd60a7dc14e11e1a531fe24bfaac2fd192: nonzero/sign accuracy 12/24 (0.5), numeric accuracy and input integrity 1, exceptions 0.
+Two identical candidate observations on c52225cd17ef77c63bd8eb59d041ccfeda5f1f54: 24/24 (1), other metrics unchanged.
+Tiny positive failures and negative reductions became indistinguishable from zero under one-decimal percentages. Shared percentage formatting now uses scientific notation only when a nonzero value would round to zero.
+
+Full inputs, Markdown, independently rescored cells, hashes and package SHAs: experiments/113-report-nonzero-disclosure/evidence.json and runs/. Frozen design: specs/119-report-nonzero-disclosure.md.
+Synthetic renderer evidence only; no runtime safety or predictor improvement claim. No holdout tuning; reserved seed unused.
+Regression-only: six report tests, Aegis release:check (58/58 evidence gates), SwarmLab verify:evidence (90 claims,228 traces,2198 assertions), exp112 unit/row mapping (700 cells) passed.
+Linked PRs/CI tracked in nightly ledger; local green does not imply CI green. No .acr changes.
+Next hypothesis: reports must distinguish a missing denominator from measured zero when no calls were observed; deduplicate before selection.

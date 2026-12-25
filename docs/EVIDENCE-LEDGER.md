@@ -1303,3 +1303,15 @@ Next hypothesis: borrowed full journal records during begin preflight/CAS reconc
 ## Exp112 — Report table unit fidelity
 
 Honest null, two runs of 700/700 cells each. See [content-addressed receipt index](../experiments/112-report-table-units/evidence.json). Replay with `node experiments/112-report-table-units/main.mjs --verify experiments/112-report-table-units/runs/*.json`. This JSON renderer receipt is verified separately from the legacy JSONL CLAIMS corpus. No improvement claim.
+
+## Exp113 — Nonzero report disclosure
+
+Pre-registered 68ea85134820ec17b81b58842cd5d26cf13847c6. Two identical baseline observations on Aegis 795950fd60a7dc14e11e1a531fe24bfaac2fd192: nonzero/sign accuracy 12/24 (0.5), numeric accuracy and input integrity 1, exceptions 0.
+Two identical candidate observations on c52225cd17ef77c63bd8eb59d041ccfeda5f1f54: 24/24 (1), other metrics unchanged.
+Tiny positive failures and negative reductions became indistinguishable from zero under one-decimal percentages. Shared percentage formatting now uses scientific notation only when a nonzero value would round to zero.
+
+Full inputs, Markdown, independently rescored cells, hashes and package SHAs: experiments/113-report-nonzero-disclosure/evidence.json and runs/. Frozen design: specs/119-report-nonzero-disclosure.md.
+Synthetic renderer evidence only; no runtime safety or predictor improvement claim. No holdout tuning; reserved seed unused.
+Regression-only: six report tests, Aegis release:check (58/58 evidence gates), SwarmLab verify:evidence (90 claims,228 traces,2198 assertions), exp112 unit/row mapping (700 cells) passed.
+Linked PRs/CI tracked in nightly ledger; local green does not imply CI green. No .acr changes.
+Next hypothesis: reports must distinguish a missing denominator from measured zero when no calls were observed; deduplicate before selection.
