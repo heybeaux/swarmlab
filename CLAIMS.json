@@ -14145,5 +14145,114 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Pre-registration363347f; harness d579314. Two identical 40-row runs. Independent raw receipt verifier checks scenario coverage and every observation; no runtime-policy claim."
+  },
+  {
+    "id": "EXP111-REPORT",
+    "claim": "Report checkpoint identity improves from14/32 to32/32 with real Aegis; empty observations no longer invent a checkpoint.",
+    "experiment": "111-report-checkpoint-identity",
+    "spec": "specs/117-report-checkpoint-identity.md",
+    "runIds": [
+      "rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61",
+      "rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4",
+      "rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b",
+      "rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434"
+    ],
+    "tracePaths": [
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61.jsonl",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4.jsonl",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b.jsonl",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61.jsonl#last.identityAccuracy",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61.jsonl#last.cellAccuracy",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61.jsonl#last.inputIntegrity",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61.jsonl#last.exceptions",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4.jsonl#last.identityAccuracy",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4.jsonl#last.cellAccuracy",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4.jsonl#last.inputIntegrity",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4.jsonl#last.exceptions",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b.jsonl#last.identityAccuracy",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b.jsonl#last.cellAccuracy",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b.jsonl#last.inputIntegrity",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b.jsonl#last.exceptions",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434.jsonl#last.identityAccuracy",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434.jsonl#last.cellAccuracy",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434.jsonl#last.inputIntegrity",
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434.jsonl#last.exceptions"
+    ],
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/111-report-checkpoint-identity/main.mjs && node experiments/111-report-checkpoint-identity/verify-receipts.mjs",
+    "stackRecommendation": "Use source episode IDs for report checkpoints and explicitly render empty series.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/115"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic report rendering, no runtime-policy claim. Frozen design and both baseline failures retained.",
+    "expectedValues": {
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61.jsonl#last.identityAccuracy": {
+        "equals": 0.4375,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61.jsonl#last.cellAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358417-dfa441da-74cf-4673-943f-e66a436f5a61.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4.jsonl#last.identityAccuracy": {
+        "equals": 0.4375,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4.jsonl#last.cellAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838358514-67d4d606-e66d-452c-9b10-f201d27a32f4.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b.jsonl#last.identityAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b.jsonl#last.cellAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400756-cb33183c-4ee8-4b2a-b444-95876d99574b.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434.jsonl#last.identityAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434.jsonl#last.cellAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/111-report-checkpoint-identity/runs/rci-1797838400818-ca775ed6-0e35-4079-b3ab-b3f83996e434.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    }
   }
 ]

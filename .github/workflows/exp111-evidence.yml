@@ -1,0 +1,38 @@
+name: exp111-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/111-report-checkpoint-identity/verify-receipts.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: 1e11ce6c63b7637cd75c98a77b820ac5b0fd10fb
+          path: .aegis-exp111
+      - name: Build pinned real package
+        working-directory: .aegis-exp111
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - name: Repeat exact experiment
+        env:
+          AEGIS_REPO: ${{ github.workspace }}/.aegis-exp111
+        run: |
+          node experiments/111-report-checkpoint-identity/main.mjs
+          node experiments/111-report-checkpoint-identity/main.mjs
+          node experiments/111-report-checkpoint-identity/verify-receipts.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp111-receipts
+          path: experiments/111-report-checkpoint-identity/runs/
