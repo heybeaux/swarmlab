@@ -1294,6 +1294,16 @@ Next hypothesis: Can mutation of a host-returned durable policy marker during la
 
 Exp104: current Aegis accepted12/12 conflicting replacement proofs; candidate accepted0/12 and passed52/52 unchanged scenarios. See [experiment](../experiments/104-borrowed-compact-proof/README.md), [Spec110](../specs/110-borrowed-compact-proof.md), committed red/red/green receipts, and [Aegis PR111](https://github.com/heybeaux/aegis/pull/111). Replay and tamper checks verify raw observations. Existing exp49/89 are regressions only.
 
+## Exp108 — Report export ownership: honest null (2026-12-16)
+
+Pre-registration 6c60027, harness 584c1e5. Real Aegis baseline 795950fd60a7dc14e11e1a531fe24bfaac2fd192 passed both runs (12 rows each): inputIntegrity, orderIndependence, projectionAccuracy, frozenCompatibility all 1; exceptions 0. Runs report-1797492736318-40478, report-1797492736390-40460. Nested latency normalization did not mutate caller-owned data, including recursively frozen and shared metric objects. JSON and Markdown remained order independent. No Aegis patch, post-fix run, or improvement claim is warranted. Deterministic synthetic report fixtures only; no live workload or predictor inference. Evidence: CLAIMS.json EXP108-NULL and experiments/108-report-export-ownership/runs; verify-receipts.mjs recomputes observations.
+
+Next hypothesis: borrowed full journal records during begin preflight/CAS reconciliation, deduplicated against exp106 before selection.
+
+## Exp112 — Report table unit fidelity
+
+Honest null, two runs of 700/700 cells each. See [content-addressed receipt index](../experiments/112-report-table-units/evidence.json). Replay with `node experiments/112-report-table-units/main.mjs --verify experiments/112-report-table-units/runs/*.json`. This JSON renderer receipt is verified separately from the legacy JSONL CLAIMS corpus. No improvement claim.
+
 ## Exp113 — Nonzero report disclosure
 
 Pre-registered 68ea85134820ec17b81b58842cd5d26cf13847c6. Two identical baseline observations on Aegis 795950fd60a7dc14e11e1a531fe24bfaac2fd192: nonzero/sign accuracy 12/24 (0.5), numeric accuracy and input integrity 1, exceptions 0.

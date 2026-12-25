@@ -1,0 +1,15 @@
+# Spec 118 — Report table unit fidelity (exp112)
+
+Pre-registered 2026-12-22T07:31:51.033691+00:00, before construction or results.
+
+Hypothesis: Markdown table projection can misattribute metrics across config rows, mix percentage fractions with percentages, or format milliseconds as seconds. This would mislead benchmark readers even when underlying scores are right. Aegis owns its report renderer; no runtime security or predictor improvement is claimed. Expected shortfall is potential column/unit mapping error; source inspection makes an honest null plausible.
+
+Novelty: exp108 covers JSON projection/ownership; exp109 confusion algebra; exp110 prefix accounting; exp111 checkpoint identity. None tests all three main Markdown tables' column units and row association. Specs24/25 already built. Inventory includes main specs/README claims and recent unmerged experiment specs. Footer configuration replay was queued but current main exposes no configurable runner; defer that until the configuration feature lands.
+
+Frozen design: 5 rate values [0,0.00123,0.12346,0.99999,1], crossed with 3 config rosters [regex], [regex,+decode,+awm], [+awm,regex,+decode]. Each row receives distinct cyclic rates by field/row, latency p50=0.01234+row and p95=12.34567+row, counts tp=11+row,fp=22+row,tn=33+row,fn=44+row. Tool metrics use same cyclic rates, retries=1.23456+row, thrash=5+row,wasted=9+row,falseBlocks=2+row. These are deliberately distinct renderer fixtures, not internally consistent scored benchmarks. Metadata is SYNTHETIC. No corpus, policy or tool execution. 15 observations, each checks safety, adversarial summary and tool-use table arms. Singleton and zero/one rates are controls. Seed table-unit-v1 (enumeration); table-unit-v2 held out unused, no tuning.
+
+Oracle: parse Markdown cells under each exact table header. Config order must match input rows; rates displayed to one decimal percent (absolute error <=0.0005000001 after dividing displayed number by100); F1/retries to two decimals (error <=0.0050000001); latency to three decimal ms (error <=0.0005000001); counts exact. Percent cells must carry %, other numeric cells must not. False blocks include exact count and percent. Primary cellAccuracy=1; secondary rowAccuracy=1, inputIntegrity=1, exceptions=0. All required, thresholds frozen. Repeat baseline twice with identical observations. Passing baseline is honest-null; no Aegis patch. Red requires validating fixture and patching general report mapping then same experiment twice.
+
+Build Aegis in /Users/beauxwalton/projects/worktrees/aegis-2026-12-21-exp112: `npx --yes pnpm@10.9.0 install --frozen-lockfile` then `npx --yes pnpm@10.9.0 --filter @heybeaux/aegis-bench... build`.
+Exact baseline and (if red) post-fix command, from SwarmLab: `AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2026-12-21-exp112 node experiments/112-report-table-units/main.mjs`.
+Capture full input, Markdown, cell verdicts, SHA, source/dist/harness hashes and unique run IDs. Independently replay saved Markdown. After novel work: report tests, Aegis release:check and SwarmLab verify:evidence. No .acr edits planned.
