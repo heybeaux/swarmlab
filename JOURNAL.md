@@ -1866,3 +1866,10 @@ Pre-registration 6c60027, harness 584c1e5. Real Aegis baseline 795950fd60a7dc14e
 Next hypothesis: borrowed full journal records during begin preflight/CAS reconciliation, deduplicated against exp106 before selection.
 
 Regression verification: focused report tests 4/4 passed; verify:evidence claims=91, traces=230, assertions=2208. Full Aegis release:check failed twice on 25ms loader probes (first parity suite / AWS key rule; second determinism test / private-key rule). Logs preserved in regression/. No merge authorized by current evidence. Initial receipt integration used metrics instead of core scores field; corrected receipt adapter without changing raw observations, harness or thresholds.
+
+
+## 2026-12-17 — Exp109 safety verdict accounting: honest null
+
+Preregistration `ded28da`, harness `2641080`. Real Aegis `795950fd60a7dc14e11e1a531fe24bfaac2fd192` passed both 36-row runs: sva-1797579167077-35412, sva-1797579167136-35400. Confusion, rate, latency and ownership accuracy all1; exceptions0. All verdict pairs, empty and imbalanced populations, row reversal and repeated IDs are covered. Raw rows are identical; receipt replay and216 metric-tamper assertions pass.
+
+No Aegis change is warranted. This tests synthetic measurement accounting, not runtime policy, predictor quality or production reliability. No thresholds tuned or holdout used. Regression/CI/merge status is recorded separately in the nightly ledger. No .acr changes. Next hypothesis: borrowed full journal records during begin preflight/CAS; deduplicate against exp106 resolver coverage before selection.

@@ -3014,3 +3014,10 @@ Validation: 8 focused tests pass (1 fails on baseline); full Aegis release check
 Pre-registration 6c60027, harness 584c1e5. Real Aegis baseline 795950fd60a7dc14e11e1a531fe24bfaac2fd192 passed both runs (12 rows each): inputIntegrity, orderIndependence, projectionAccuracy, frozenCompatibility all 1; exceptions 0. Runs report-1797492736318-40478, report-1797492736390-40460. Nested latency normalization did not mutate caller-owned data, including recursively frozen and shared metric objects. JSON and Markdown remained order independent. No Aegis patch, post-fix run, or improvement claim is warranted. Deterministic synthetic report fixtures only; no live workload or predictor inference. Evidence: CLAIMS.json EXP108-NULL and experiments/108-report-export-ownership/runs; verify-receipts.mjs recomputes observations.
 
 Next hypothesis: borrowed full journal records during begin preflight/CAS reconciliation, deduplicated against exp106 before selection.
+
+
+## 2026-12-17 — Exp109 safety verdict accounting: honest null
+
+Preregistration `ded28da`, harness `2641080`. Real Aegis `795950fd60a7dc14e11e1a531fe24bfaac2fd192` passed both 36-row runs: sva-1797579167077-35412, sva-1797579167136-35400. Confusion, rate, latency and ownership accuracy all1; exceptions0. All verdict pairs, empty and imbalanced populations, row reversal and repeated IDs are covered. Raw rows are identical; receipt replay and216 metric-tamper assertions pass.
+
+No Aegis change is warranted. This tests synthetic measurement accounting, not runtime policy, predictor quality or production reliability. No thresholds tuned or holdout used. Regression/CI/merge status is recorded separately in the nightly ledger. No .acr changes. Next hypothesis: borrowed full journal records during begin preflight/CAS; deduplicate against exp106 resolver coverage before selection.

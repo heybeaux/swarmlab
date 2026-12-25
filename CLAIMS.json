@@ -14031,5 +14031,48 @@
     "stackReposAndPRs": [],
     "evidenceStatus": "verified",
     "notes": "Synthetic plain-data report ownership only; no hostile accessors, runtime policy or predictor claim. Raw JSON observations are bound by SHA256 in score receipts."
+  },
+  {
+    "id": "RT-99",
+    "claim": "Exp109 honest null: safety confusion, rate and percentile accounting meets the frozen 36-case mixed-verdict corpus on current Aegis.",
+    "experiment": "109-safety-verdict-accounting",
+    "spec": "specs/115-safety-verdict-accounting.md",
+    "runIds": [
+      "sva-1797579167077-35412",
+      "sva-1797579167136-35400"
+    ],
+    "tracePaths": [
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.confusionAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.rateAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.latencyAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.inputIntegrity",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.exceptions",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.confusionAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.rateAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.latencyAccuracy",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.inputIntegrity",
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.exceptions"
+    ],
+    "expectedValues": {
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.confusionAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.rateAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.latencyAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.inputIntegrity": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167077-35412.jsonl#last.exceptions": 0,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.confusionAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.rateAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.latencyAccuracy": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.inputIntegrity": 1,
+      "experiments/109-safety-verdict-accounting/runs/sva-1797579167136-35400.jsonl#last.exceptions": 0
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/109-safety-verdict-accounting/main.mjs",
+    "stackRecommendation": "Retain current scorer; no demonstrated shortfall or Aegis patch.",
+    "stackReposAndPRs": [],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic labeled cases only, no runtime or predictor improvement. Both runs identical; raw verification and tamper checks in verify.mjs. Pre-registration ded28da; harness2641080."
   }
 ]
