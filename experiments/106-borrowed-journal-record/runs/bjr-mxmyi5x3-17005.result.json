@@ -1,0 +1,261 @@
+{
+  "runId": "bjr-mxmyi5x3-17005",
+  "trace": "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl",
+  "traceSha256": "sha256:07f9f8be466682d8639a8e822de7fa8673d03b8e3f4e2d59f1e638e0f88d3b54",
+  "startedAt": 1797233637495,
+  "endedAt": 1797233637590,
+  "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+  "aegisDirty": "",
+  "manifestSha256": "sha256:b038bc63b653803309389167a1ee8d9413397d3fa1db18b492d4c89e3c98401e",
+  "harnessManifest": [
+    {
+      "file": "scenarios.mjs",
+      "sha256": "sha256:dd57843a5073c0b21aa4abf7a66ba852b85455f0b18265b8d661f1c5b01d9035"
+    },
+    {
+      "file": "oracle.mjs",
+      "sha256": "sha256:8ac175fd19c9503bb9af6c441aef0e1b5841324e2726ef96334dde95c3ce9dc8"
+    },
+    {
+      "file": "child.mjs",
+      "sha256": "sha256:619691c52e710c814450e1980104e8726b1d790840de4cb99d699edc70fa5983"
+    },
+    {
+      "file": "main.mjs",
+      "sha256": "sha256:000dc66ad6d82d1773aacfdb6b2d0219b94f38cac9cf0ce98e0918edc894ac3f"
+    }
+  ],
+  "summary": {
+    "unsafeRetryRate": 0.14285714285714285,
+    "infrastructureFailures": 0,
+    "scenarioAccuracy": 0.2857142857142857,
+    "detachedControlAccuracy": 1,
+    "pairedControlAccuracy": 1,
+    "storageIsolationAccuracy": 1,
+    "ownershipAccuracy": 1,
+    "approvalConsumptionAccuracy": 1
+  },
+  "passed": false,
+  "failed": [
+    {
+      "id": "direct-committed-outcome-flip",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "direct-committed-authorized",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "direct-committed-revision",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "direct-committed-permit",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "direct-committed-receipt",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "direct-failed-outcome-flip",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "direct-failed-authorized",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "direct-failed-revision",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "direct-failed-permit",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "direct-failed-receipt",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-committed-outcome-flip",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-committed-authorized",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-committed-revision",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-committed-permit",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-committed-receipt",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-failed-outcome-flip",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-failed-authorized",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-failed-revision",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-failed-permit",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    },
+    {
+      "id": "anchored-failed-receipt",
+      "checks": {
+        "scenarioAccuracy": false,
+        "detachedControlAccuracy": true,
+        "pairedControlAccuracy": true,
+        "storageIsolationAccuracy": true,
+        "ownershipAccuracy": true,
+        "approvalConsumptionAccuracy": true
+      }
+    }
+  ]
+}

@@ -13694,5 +13694,152 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Synthetic valid records through real CLI; not authentication or model-quality evidence. Same 40 cases, no tuning. Two red baselines preserved. CI and release status separate."
+  },
+  {
+    "id": "RT-96",
+    "claim": "Capturing full journal records before revision I/O prevents borrowed transport reuse from replacing terminal history with retry authority.",
+    "experiment": "experiments/106-borrowed-journal-record",
+    "spec": "specs/112-borrowed-journal-record.md",
+    "runIds": [
+      "bjr-mxmyi5x3-17005",
+      "bjr-mxmyi613-17021",
+      "bjr-mxmyisby-17580"
+    ],
+    "tracePaths": [
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.unsafeRetryRate",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.infrastructureFailures",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.scenarioAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.detachedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.pairedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.storageIsolationAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.ownershipAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.unsafeRetryRate",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.infrastructureFailures",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.scenarioAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.detachedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.pairedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.storageIsolationAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.ownershipAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.unsafeRetryRate",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.infrastructureFailures",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.scenarioAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.detachedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.pairedControlAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.storageIsolationAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.ownershipAccuracy",
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.approvalConsumptionAccuracy"
+    ],
+    "expectedValues": {
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.unsafeRetryRate": {
+        "equals": 0.14285714285714285,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.scenarioAccuracy": {
+        "equals": 0.2857142857142857,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.detachedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.storageIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi5x3-17005.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.unsafeRetryRate": {
+        "equals": 0.14285714285714285,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.scenarioAccuracy": {
+        "equals": 0.2857142857142857,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.detachedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.storageIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyi613-17021.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.unsafeRetryRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.detachedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.pairedControlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.storageIsolationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/106-borrowed-journal-record/runs/bjr-mxmyisby-17580.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/106-borrowed-journal-record/main.mjs && node experiments/106-borrowed-journal-record/verify.mjs",
+    "stackRecommendation": "Capture nested journal records at resolver read boundary before authority awaits.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/113"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "28 deterministic cases; no production durability or deployment claim; unused holdout. Initial approval-event instrumentation error preserved outside admitted evidence."
   }
 ]
