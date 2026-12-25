@@ -1,0 +1,59 @@
+{
+  "experiment": 115,
+  "preRegistrationCommit": "11665f9",
+  "candidateSha": "762651708a1755afdedc59bdea3bc567ca447694",
+  "receipts": [
+    {
+      "path": "runs/tra-0d902d9a-1101-49a1-9c42-0a9a1971dd28.json",
+      "sha256": "06345e22e8777c7ddae9e370f57afdfde0fb9c86e92849c426a60fcb926817d6",
+      "runId": "tra-0d902d9a-1101-49a1-9c42-0a9a1971dd28",
+      "aegisSha": "762651708a1755afdedc59bdea3bc567ca447694",
+      "metrics": {
+        "availabilityAccuracy": 1,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 56
+      }
+    },
+    {
+      "path": "runs/tra-7c9710e1-763e-417c-b341-587cfe54e140.json",
+      "sha256": "2bda76d9bd9e4d5186aa88e4e3618a8261076e607727f1edf00fd17a9fe55010",
+      "runId": "tra-7c9710e1-763e-417c-b341-587cfe54e140",
+      "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+      "metrics": {
+        "availabilityAccuracy": 0,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 56
+      }
+    },
+    {
+      "path": "runs/tra-816b890d-c8c9-4515-b42e-df8d99ff2e97.json",
+      "sha256": "9275e7b3a02c20b07c7b98f1dce9455b3cec54cfbc443935324cf135ad8574a9",
+      "runId": "tra-816b890d-c8c9-4515-b42e-df8d99ff2e97",
+      "aegisSha": "795950fd60a7dc14e11e1a531fe24bfaac2fd192",
+      "metrics": {
+        "availabilityAccuracy": 0,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 56
+      }
+    },
+    {
+      "path": "runs/tra-eb1ff7a5-f9b5-448a-97de-125e6c5104f3.json",
+      "sha256": "7098f86babbe17a4e6fe672e9fc2bf8dadb8a39e6b5b5b63f2fa3a81d8520bb5",
+      "runId": "tra-eb1ff7a5-f9b5-448a-97de-125e6c5104f3",
+      "aegisSha": "762651708a1755afdedc59bdea3bc567ca447694",
+      "metrics": {
+        "availabilityAccuracy": 1,
+        "numericAccuracy": 1,
+        "inputIntegrity": 1,
+        "exceptions": 0,
+        "cells": 56
+      }
+    }
+  ]
+}
