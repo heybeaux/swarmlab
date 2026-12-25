@@ -1,0 +1,31 @@
+name: exp115-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/115-tool-reduction-availability/verify-receipts.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: 762651708a1755afdedc59bdea3bc567ca447694
+          path: .aegis-exp115
+      - working-directory: .aegis-exp115
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - run: AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp115" node experiments/115-tool-reduction-availability/main.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp115-fresh-evidence
+          path: experiments/115-tool-reduction-availability/runs/

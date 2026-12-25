@@ -1329,3 +1329,11 @@ This is synthetic report disclosure evidence, not runtime safety or predictor im
 No tool-use or latency disclosure claim. Focused report tests 5/5, release:check including
 58 historical evidence gates, and verify:evidence (90 claims, 228 traces, 2198 assertions)
 passed. Those historical checks are regression verification only.
+
+## Exp115 — Tool-use reduction availability
+
+Real Aegis baseline `795950fd60a7dc14e11e1a531fe24bfaac2fd192` displayed measured zero for all 32 unavailable comparison cells (availabilityAccuracy=0). Candidate `762651708a1755afdedc59bdea3bc567ca447694` displays N/A (32/32); 24 numeric comparison cells remain correct. Two repeats per revision have identical observations; all four receipts are pinned in [evidence.json](experiments/115-tool-reduction-availability/evidence.json). The frozen experiment has 14 scenario/order rows, 56 cells. Numeric scorer conventions are unchanged.
+
+Recommendation: disclose when a relative benchmark comparison has no baseline failures. This is synthetic report fidelity evidence, not runtime governance or learned predictor improvement. Seed991 remains unused holdout; no threshold fitting. Focused report tests 5/5 and historical evidence verifier 90 claims/228 traces/2198 assertions pass; CI and release checks recorded in nightly ledger.
+
+Aegis candidate PR: https://github.com/heybeaux/aegis/pull/118
