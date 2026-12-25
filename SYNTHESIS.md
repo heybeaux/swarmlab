@@ -2953,6 +2953,68 @@ post-return freshness or predictor claim. Reserved holdout unused. No .acr chang
 Territory refresh unnecessary.
 Next hypothesis: Can borrowed journal effect records mutate across later revision/witness reads and replace a previously validated terminal receipt? Deduplicate before selecting.
 
+## 2026-12-12 — Exp105: identity contradictions must not become training labels (RT-95)
+
+Resumed the previously unbuilt Spec111 design; no second invention claimed. Registration
+0096fae and frozen harness 6e5fcbe precede observations. Real Aegis baseline
+795950fd60a7dc14e11e1a531fe24bfaac2fd192 produced identical runs
+dji-mxlj066v-75654 and dji-mxlj0evi-75959: 24/26 hazardous labels accepted,
+16/40 scenarios correct. Paired controls, order, input isolation and fixtures pass; infra0.
+Candidate c90e2e91167a700df2766715bea02aa896c107bb, run dji-mxlj1xud-77813,
+passes40/40 with0/26 false labels. Same scenarios, seed, oracle and thresholds.
+
+Aegis now checks tool and mutually present call/source/agent/session/run identity.
+Exact contradictions and ambiguity block fuzzy fallback; absent legacy provenance
+remains supported. Runtime PR: https://github.com/heybeaux/aegis/pull/112. The old collector tests copied implementation;
+they now execute real source.36 focused tests pass;13 fail on baseline.
+Full release check passes on retry including58/58 historical gates; first attempt
+hit an untouched25ms regex loader probe timeout. No threshold was changed.
+Evidence verification passes91claims/231traces/2219assertions. Initial local
+verifier setup lacked core dependencies; score adapters also needed the TraceEvent
+wrapper. Both were corrected without changing raw observations or experiment code.
+
+Raw input/output/log artifacts and hashed receipts preserve red and green.
+verify.mjs independently reconstructs expected rows and metrics from frozen fixtures;
+CI rebuilds pinned Aegis and compares fresh observations. CI/merge status is separate
+in the nightly ledger. Synthetic valid records prove join behavior, not authenticity,
+production ingestion, one-to-one attribution, or model quality. No tuning; holdout unused.
+No .acr changes; Territory refresh unnecessary.
+Next hypothesis: can duplicate decisions reuse a single outcome as independent labels?
+Deduplicate one-to-one attribution against existing evidence before selection.
+
+## Exp106 — Full journal transport must not rewrite terminal history (RT-96)
+
+Pre-registration779c267; corrected frozen harness6dcb0b5. Initial runs used the wrong approval event field; retained but excluded. Admitted baselines bjr-mxmyi5x3-17005 and bjr-mxmyi613-17021 against Aegis 795950fd60a7dc14e11e1a531fe24bfaac2fd192 agree: 4/28 unsafe retries, 8/28 correct scenarios. All detached, paired, storage, ownership and approval controls pass; infrastructure failures0.
+Candidate 323dcb7fcfaf6be7d73a9cc6804f3525960e2ea6, run bjr-mxmyisby-17580: 0/28 unsafe retries and 28/28 correct scenarios. Same seeds, cases and thresholds. Aegis copies nested journal data before resolver revision/authority reads. 12 new unit tests (10 baseline failures); 79 focused tests pass. Raw traces and source/dist hash manifests retained; replay recomputes metrics. CI/merge tracked separately in nightly ledger.
+Scope: resolver history integrity, not every lifecycle read or production durability; no hostile getters, post-return freshness, external effects or predictor claim. Reserved holdout unused. No .acr edits. Next hypothesis: can a borrowed full journal record change between begin preflight validation and CAS reconciliation? Deduplicate before selection.
+
+Aegis PR: https://github.com/heybeaux/aegis/pull/113. Full release passed on retry (initial untouched runtime regex probe exceeded25ms); historical gates58/58. SwarmLab verify:evidence91claims/231traces/2222assertions. These are regression checks, not new evidence.
+
+## 2026-12-15 — Exp107: output columns must not change the denominator
+
+Pre-registration `ed77136`, frozen harness `a0c3be0`. Real public Aegis benchmark
+API on baseline `795950fd60a7dc14e11e1a531fe24bfaac2fd192` reports correct reduction
+and subset parity in **15/30** cases, identically twice. Full controls, input integrity
+and key ordering pass30/30. Candidate `7984a9abdff4f0e94e873762ae1d90491f1d33cb` passes **30/30**
+with the same six populations and five selections.
+
+The benchmark previously used zero baseline failures whenever callers omitted `none`.
+It now computes that counterfactual privately; returned configurations remain unchanged.
+This improves measurement correctness, not runtime policy or trained predictor quality.
+Two focused regression tests added; the subset test fails on baseline. Raw red/green
+observations and hash-bound receipts live in [exp107](experiments/107-config-subset-measurement/README.md).
+No threshold tuning or holdout use; no .acr changes or Territory refresh. CI/merge
+state is recorded separately in the nightly ledger.
+Next hypothesis: Does report serialization preserve a caller's measured results without mutation? Deduplicate before selecting.
+
+Validation: 8 focused tests pass (1 fails on baseline); full Aegis release check passes, including 58/58 historical gates. SwarmLab evidence verification passes:91claims,231traces,2216assertions. These are regression checks, not novel evidence. Runtime-package PR: https://github.com/heybeaux/aegis/pull/114.
+
+## Exp108 — Report export ownership: honest null (2026-12-16)
+
+Pre-registration 6c60027, harness 584c1e5. Real Aegis baseline 795950fd60a7dc14e11e1a531fe24bfaac2fd192 passed both runs (12 rows each): inputIntegrity, orderIndependence, projectionAccuracy, frozenCompatibility all 1; exceptions 0. Runs report-1797492736318-40478, report-1797492736390-40460. Nested latency normalization did not mutate caller-owned data, including recursively frozen and shared metric objects. JSON and Markdown remained order independent. No Aegis patch, post-fix run, or improvement claim is warranted. Deterministic synthetic report fixtures only; no live workload or predictor inference. Evidence: CLAIMS.json EXP108-NULL and experiments/108-report-export-ownership/runs; verify-receipts.mjs recomputes observations.
+
+Next hypothesis: borrowed full journal records during begin preflight/CAS reconciliation, deduplicated against exp106 before selection.
+
 
 ## 2026-12-17 — Exp109 safety verdict accounting: honest null
 
