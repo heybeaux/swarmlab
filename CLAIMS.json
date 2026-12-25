@@ -13958,5 +13958,78 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Synthetic measurement correctness only. Two red runs and one green; raw receipts independently replayed. No runtime or predictor improvement claim."
+  },
+  {
+    "id": "EXP108-NULL",
+    "claim": "Report export preserves caller-owned measurements and export order across six synthetic fixtures and two ownership arms; baseline null, no Aegis improvement claimed.",
+    "experiment": "experiments/108-report-export-ownership",
+    "spec": "specs/114-report-export-ownership.md",
+    "runIds": [
+      "report-1797492736318-40478",
+      "report-1797492736390-40460"
+    ],
+    "tracePaths": [
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.inputIntegrity",
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.orderIndependence",
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.projectionAccuracy",
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.frozenCompatibility",
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.exceptions",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.inputIntegrity",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.orderIndependence",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.projectionAccuracy",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.frozenCompatibility",
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.exceptions"
+    ],
+    "expectedValues": {
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.orderIndependence": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.projectionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.frozenCompatibility": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736318-40478.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.orderIndependence": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.projectionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.frozenCompatibility": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/108-report-export-ownership/runs/report-1797492736390-40460.jsonl#last.exceptions": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "AEGIS_REPO=/path/to/aegis node experiments/108-report-export-ownership/main.mjs && node experiments/108-report-export-ownership/verify-receipts.mjs",
+    "stackRecommendation": "No patch warranted: baseline satisfies frozen ownership design.",
+    "stackReposAndPRs": [],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic plain-data report ownership only; no hostile accessors, runtime policy or predictor claim. Raw JSON observations are bound by SHA256 in score receipts."
   }
 ]

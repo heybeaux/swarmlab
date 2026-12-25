@@ -1858,3 +1858,11 @@ state is recorded separately in the nightly ledger.
 Next hypothesis: Does report serialization preserve a caller's measured results without mutation? Deduplicate before selecting.
 
 Validation: 8 focused tests pass (1 fails on baseline); full Aegis release check passes, including 58/58 historical gates. SwarmLab evidence verification passes:91claims,231traces,2216assertions. These are regression checks, not novel evidence. Runtime-package PR: https://github.com/heybeaux/aegis/pull/114.
+
+## Exp108 — Report export ownership: honest null (2026-12-16)
+
+Pre-registration 6c60027, harness 584c1e5. Real Aegis baseline 795950fd60a7dc14e11e1a531fe24bfaac2fd192 passed both runs (12 rows each): inputIntegrity, orderIndependence, projectionAccuracy, frozenCompatibility all 1; exceptions 0. Runs report-1797492736318-40478, report-1797492736390-40460. Nested latency normalization did not mutate caller-owned data, including recursively frozen and shared metric objects. JSON and Markdown remained order independent. No Aegis patch, post-fix run, or improvement claim is warranted. Deterministic synthetic report fixtures only; no live workload or predictor inference. Evidence: CLAIMS.json EXP108-NULL and experiments/108-report-export-ownership/runs; verify-receipts.mjs recomputes observations.
+
+Next hypothesis: borrowed full journal records during begin preflight/CAS reconciliation, deduplicated against exp106 before selection.
+
+Regression verification: focused report tests 4/4 passed; verify:evidence claims=91, traces=230, assertions=2208. Full Aegis release:check failed twice on 25ms loader probes (first parity suite / AWS key rule; second determinism test / private-key rule). Logs preserved in regression/. No merge authorized by current evidence. Initial receipt integration used metrics instead of core scores field; corrected receipt adapter without changing raw observations, harness or thresholds.
