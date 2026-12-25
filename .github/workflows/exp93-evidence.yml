@@ -24,12 +24,12 @@ jobs:
           node_modules/.bin/tsc -b core
           node_modules/.bin/tsc -b --force core
           for f in experiments/93-large-literal-scan/*.mjs; do node --check "$f"; done
-      - name: Verify admitted evidence and recomputed honest-null receipts
+      - name: Verify admitted evidence and recomputed before/after receipts
         run: npm run verify:evidence && node experiments/93-large-literal-scan/verify-receipts.mjs
       - uses: actions/checkout@v4
         with:
           repository: heybeaux/aegis
-          ref: 8791d989e264d3af1032146f02b51665a46dad54
+          ref: fdb7baec38ea7c5b23df27ec6b3b8b598583c592
           path: .aegis-exp93
       - name: Build actual pinned package
         working-directory: .aegis-exp93
@@ -41,7 +41,7 @@ jobs:
           AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp93" node experiments/93-large-literal-scan/main.mjs > "$RUNNER_TEMP/exp93.log" || status=$?
           cat "$RUNNER_TEMP/exp93.log"
           if [ "$status" -ne 0 ]; then exit "$status"; fi
-          node experiments/93-large-literal-scan/verify-receipts.mjs --run "$RUNNER_TEMP/exp93.log" --since "$START" --sha "8791d989e264d3af1032146f02b51665a46dad54" --repo "$GITHUB_WORKSPACE/.aegis-exp93"
+          node experiments/93-large-literal-scan/verify-receipts.mjs --run "$RUNNER_TEMP/exp93.log" --since "$START" --sha "fdb7baec38ea7c5b23df27ec6b3b8b598583c592" --repo "$GITHUB_WORKSPACE/.aegis-exp93"
           node experiments/93-large-literal-scan/test-verifier.mjs
       - name: Diagnostic only, unscored (uncensored timing of the same cases on this runner)
         if: always()
