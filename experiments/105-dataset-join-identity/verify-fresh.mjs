@@ -1,0 +1,13 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const output=JSON.parse(readFileSync(process.argv[2]));
+const fresh=JSON.parse(readFileSync(output.trace));
+const receipts=JSON.parse(readFileSync(new URL('./receipts.json',import.meta.url)));
+const candidate=receipts.find(r=>r.role==='candidate');
+const pinned=JSON.parse(readFileSync(new URL(`./runs/${candidate.id}/trace.json`,import.meta.url)));
+assert.equal(fresh.aegisSha,candidate.aegisSha);
+assert.equal(fresh.sourceSha,pinned.sourceSha);
+assert.equal(fresh.harnessSha,pinned.harnessSha);
+assert.deepEqual(fresh.records,pinned.records);
+assert.deepEqual(fresh.summary,pinned.summary);
+console.log('Fresh real collector observations match admitted green evidence');
