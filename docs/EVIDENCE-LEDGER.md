@@ -1337,3 +1337,6 @@ Real Aegis baseline `795950fd60a7dc14e11e1a531fe24bfaac2fd192` displayed measure
 Recommendation: disclose when a relative benchmark comparison has no baseline failures. This is synthetic report fidelity evidence, not runtime governance or learned predictor improvement. Seed991 remains unused holdout; no threshold fitting. Focused report tests 5/5 and historical evidence verifier 90 claims/228 traces/2198 assertions pass; CI and release checks recorded in nightly ledger.
 
 Aegis candidate PR: https://github.com/heybeaux/aegis/pull/118
+
+
+RT-76 / Spec92 / exp86: strict wrapper authority. Red22/22 unsafe permissions to0/22; same34cases pass. [Receipts](../experiments/86-strict-wrapper-authority/receipts.json), [design](../specs/92-strict-wrapper-authority.md). Regression checks are not novel evidence.
