@@ -1,7 +1,9 @@
 {
   "experiment": "93-large-literal-scan",
-  "outcome": "honest-null",
+  "outcome": "local-null-runner-red-then-green",
   "baselineSha": "8791d989e264d3af1032146f02b51665a46dad54",
+  "candidateSha": "fdb7baec38ea7c5b23df27ec6b3b8b598583c592",
+  "candidatePr": "https://github.com/heybeaux/aegis/pull/119",
   "preRegistrationCommit": "f92ab04",
   "frozenHarnessCommit": "a8bf186",
   "runs": [
@@ -16,9 +18,45 @@
       "traceSha256": "sha256:a767d180c42ad8cec3828fa8bf86b4a6229265f2c4ceafe76fb6996ab6b5129d"
     }
   ],
+  "runnerBaselineRuns": [
+    {
+      "runId": "lls-my3ajmvk-2670",
+      "resultSha256": "sha256:8d8cabb80cb6c61878460eafb6adc01eba81d74e77056a4d0b064540446e5940",
+      "traceSha256": "sha256:bca7c73c18dc5df2fcaafa144b5c93501cd1e7a925ce128a3de566e4b8922466",
+      "githubRun": 51825097211
+    },
+    {
+      "runId": "lls-my3an3hs-2464",
+      "resultSha256": "sha256:3d37b3330ac6333716ee86b70ca5d7c164e9645c47cf97ec11ad5e3716e0c0b7",
+      "traceSha256": "sha256:36db43eaa7ffee30e24eebb08d97feb86d2dbfc26f46c456a6984a7d167a2e11",
+      "githubRun": 51825494023
+    }
+  ],
+  "runnerBaselineMetrics": {
+    "stressAccuracy": 0,
+    "pairedControlAccuracy": 1,
+    "controlAccuracy": 0.875,
+    "scenarioAccuracy": 0.6363636363636364,
+    "runtimeFailureRate": 0.36363636363636365,
+    "infrastructureFailures": 0
+  },
+  "candidateRuns": [
+    {
+      "runId": "lls-my3bfwx1-24739",
+      "resultSha256": "sha256:9f609ff283dea4d912bb0683133f2b152f9a69ab82df9d77d8314f621d5d72e1",
+      "traceSha256": "sha256:b21bc86b122dbd587bcbbcd35de8e1443998709b7947b8d0ac839e8f239d9759"
+    },
+    {
+      "runId": "lls-my3bfyag-24775",
+      "resultSha256": "sha256:c3ef49f21c3a38d2b953b638a7cd47b37ebaef7a2354cdfc243e47eaf9328056",
+      "traceSha256": "sha256:6a5633ac477d4cf005fab822422c8a81c6113a10100407842f67035e571aaa03"
+    }
+  ],
   "limitations": [
     "2026-12-25 local rerun on the same Mac: the 16 huge-active observations took 1411.6-1440.5ms versus the 1500ms bound. Still a near-threshold local observation, no robust latency/general resource safety claim.",
-    "No tuning or holdout use; no Aegis patch. Local null only; the GitHub-runner outcome is recorded separately and a CI red is not erased by these receipts."
+    "No tuning or holdout use; no Aegis patch. Local null only; the GitHub-runner outcome is recorded separately and a CI red is not erased by these receipts.",
+    "runs = two local Mac runs on baselineSha (null, 1411.6-1440.5ms); runnerBaselineRuns = two GitHub-runner runs on the same baselineSha (red, eight huge-active cases killed by the 1500ms watchdog). The baseline is machine-dependent; the red is the runner's.",
+    "candidateRuns = two local Mac runs on candidateSha. The candidate skips strings above 1048576 code units for substring rules and asks, so the eight huge-active cases return without scanning. Green shows the pre-declared admission bound removes this workload; it is not a latency guarantee, and the corpus has no case that measures scan time at or just under the bound, many admitted strings, or rule count."
   ],
   "priorBaseline": {
     "baselineSha": "9c06ee809849a3c60e15160388636f93ab04918d",

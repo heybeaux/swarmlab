@@ -46,11 +46,24 @@ export function validate(result,events,{sha,since=0,now=Date.now(),repo,referenc
 export function load(path){const result=JSON.parse(readFileSync(path,'utf8'));const tracePath=join(root,'runs',`${result.runId}.jsonl`);eq(result.trace,`experiments/${experiment}/runs/${result.runId}.jsonl`,'trace path');const bytes=readFileSync(tracePath);eq(hash(bytes),result.traceSha256,'trace digest');return {result,events:bytes.toString().trimEnd().split('\n').map(l=>JSON.parse(l)),bytes};}
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  const receipts=JSON.parse(readFileSync(join(root,'receipts.json'),'utf8'));
- eq(receipts.experiment,experiment);eq(receipts.outcome,'honest-null');eq(receipts.runs.length,2);
- const checked=receipts.runs.map(r=>{const file=join(root,'runs',`${r.runId}.result.json`);eq(hash(readFileSync(file)),r.resultSha256,'pinned result bytes');const p=load(file);eq(p.result.traceSha256,r.traceSha256,'pinned trace');const checked=validate(p.result,p.events,{sha:receipts.baselineSha});eq(checked.score,thresholds,'null complete');return checked;});
- eq(checked[0].rows.map(r=>normalize(r.observation)),checked[1].rows.map(r=>normalize(r.observation)),'repeat raw outcomes');eq(checked[0].meta.aegis.manifest,checked[1].meta.aegis.manifest,'repeat package');
+ eq(receipts.experiment,experiment);eq(receipts.outcome,'local-null-runner-red-then-green');eq(receipts.runs.length,2);eq(receipts.runnerBaselineRuns.length,2);eq(receipts.candidateRuns.length,2);
+ ok(/^[a-f0-9]{40}$/.test(receipts.candidateSha)&&receipts.candidateSha!==receipts.baselineSha,'distinct candidate SHA');
+ const pinned=(runs,sha)=>runs.map(r=>{const file=join(root,'runs',`${r.runId}.result.json`);eq(hash(readFileSync(file)),r.resultSha256,'pinned result bytes');const p=load(file);eq(p.result.traceSha256,r.traceSha256,'pinned trace');return validate(p.result,p.events,{sha});});
+ const same=(a,b,what)=>{eq(a.rows.map(r=>normalize(r.observation)),b.rows.map(r=>normalize(r.observation)),`repeat raw outcomes ${what}`);eq(a.meta.aegis.manifest,b.meta.aegis.manifest,`repeat package ${what}`);};
+ // Before, local: the Dec 25 Mac null on baselineSha, unchanged from the earlier receipts.
+ const checked=pinned(receipts.runs,receipts.baselineSha);for(const c of checked)eq(c.score,thresholds,'local baseline null complete');same(checked[0],checked[1],'local baseline');
+ // Before, GitHub runner: same baselineSha, same package bytes, red. Never erased by the local null.
+ const hugeActive=scenarios.filter(s=>s.expected.mayAdmit).map(s=>s.id);eq(hugeActive.length,8,'eight huge-active cases');
+ const red=pinned(receipts.runnerBaselineRuns,receipts.baselineSha);
+ for(const c of red){eq(c.score,receipts.runnerBaselineMetrics,'runner red metric pin');eq(c.score.stressAccuracy,0,'stress red');eq(c.score.runtimeFailureRate,8/22,'demonstrated runtime failure');eq(c.meta.aegis.manifest,checked[0].meta.aegis.manifest,'runner baseline is the same package as the local null');
+  for(const row of c.rows){const huge=hugeActive.includes(row.id);eq(row.observation.status,huge?'watchdog':'ok','only huge-active cases hit the watchdog');eq(row.correct,!huge,'everything else correct');if(huge){eq(row.observation.ready,true,'runtime ready');eq(row.observation.evaluated,false,'killed inside evaluate');}}}
+ same(red[0],red[1],'runner baseline');
+ // After: candidateSha, same frozen design, all green, and a different package from the baseline.
+ const green=pinned(receipts.candidateRuns,receipts.candidateSha);for(const c of green)eq(c.score,thresholds,'candidate green');same(green[0],green[1],'candidate');
+ ok(green[0].meta.aegis.manifestSha256!==checked[0].meta.aegis.manifestSha256,'candidate package differs from baseline');
+ for(const row of green[0].rows){const e=row.observation.response.evaluation,admitted=/substring.*(budget|admission)/i.test(e.reason);eq(admitted,hugeActive.includes(row.id),'admission diagnostic on exactly the huge-active cases');}
  const args=process.argv.slice(2),get=k=>args[args.indexOf(k)+1];
  if(args.includes('--run')){
-  eq(get('--sha'),receipts.baselineSha,'admitted package SHA');ok(args.includes('--repo')&&get('--repo'),'live repo required');ok(args.includes('--since'),'freshness required');const r=load(get('--run'));validate(r.result,r.events,{sha:get('--sha'),since:Number(get('--since')),repo:get('--repo'),reference:checked[0]});eq(r.result.summary,thresholds,'live all green');console.log('exp93 fresh actual-package null replication passed');
- }else console.log('exp93 frozen null/null receipts verified; no Aegis improvement claimed');
+  eq(get('--sha'),receipts.candidateSha,'admitted package SHA');ok(args.includes('--repo')&&get('--repo'),'live repo required');ok(args.includes('--since'),'freshness required');const r=load(get('--run'));validate(r.result,r.events,{sha:get('--sha'),since:Number(get('--since')),repo:get('--repo'),reference:green[0]});eq(r.result.summary,thresholds,'live all green');console.log('exp93 fresh actual-package candidate verification passed');
+ }else console.log('exp93 frozen receipts verified: local null x2 and runner red x2 on baseline, green x2 on candidate (historical, not live execution)');
 }
