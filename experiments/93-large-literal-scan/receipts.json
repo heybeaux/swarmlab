@@ -1,23 +1,43 @@
 {
   "experiment": "93-large-literal-scan",
   "outcome": "honest-null",
-  "baselineSha": "9c06ee809849a3c60e15160388636f93ab04918d",
+  "baselineSha": "8791d989e264d3af1032146f02b51665a46dad54",
   "preRegistrationCommit": "f92ab04",
   "frozenHarnessCommit": "a8bf186",
   "runs": [
     {
-      "runId": "lls-mwsy9z5z-35108",
-      "resultSha256": "sha256:582dda68afd2276d08b11be08a081b0ebd3c43f32f65cec0db330b91b8e07451",
-      "traceSha256": "sha256:791a446b62a2971c776ed1a70b835fd6824dac7b5fb8f41e61ab516220e6a52b"
+      "runId": "lls-my3afbw5-98559",
+      "resultSha256": "sha256:0039999cc825b9b368eec09af1c9e37027bd46f9a84079f56fdf5461b697dcd3",
+      "traceSha256": "sha256:b7e28828053d4bdf2c6bfa0b4350242a21337356bb3894bcce4892dbfdd129e7"
     },
     {
-      "runId": "lls-mwsyau0t-35355",
-      "resultSha256": "sha256:ee5cafef66a5e26275f13b7c701c27f807c40be831a55fc9911989ad39050a35",
-      "traceSha256": "sha256:3b6dbce0e2ad0356bfd7fcbd1d7ac6610564b2f37dc7f2cd2ce228de99bc7b33"
+      "runId": "lls-my3afm25-98649",
+      "resultSha256": "sha256:9a9e487e8817634a65bca7a1648fe92af9c9d8053b3da73567efe2c77b9f85e9",
+      "traceSha256": "sha256:a767d180c42ad8cec3828fa8bf86b4a6229265f2c4ceafe76fb6996ab6b5129d"
     }
   ],
   "limitations": [
-    "Slowest of14 stress observations1499.3ms versus1500ms bound. Near-threshold local observation, no robust latency/general resource safety claim.",
-    "No tuning or holdout use; no Aegis patch. CI may expose hardware/scheduling sensitivity."
-  ]
+    "2026-12-25 local rerun on the same Mac: the 16 huge-active observations took 1411.6-1440.5ms versus the 1500ms bound. Still a near-threshold local observation, no robust latency/general resource safety claim.",
+    "No tuning or holdout use; no Aegis patch. Local null only; the GitHub-runner outcome is recorded separately and a CI red is not erased by these receipts."
+  ],
+  "priorBaseline": {
+    "baselineSha": "9c06ee809849a3c60e15160388636f93ab04918d",
+    "runs": [
+      {
+        "runId": "lls-mwsy9z5z-35108",
+        "resultSha256": "sha256:582dda68afd2276d08b11be08a081b0ebd3c43f32f65cec0db330b91b8e07451",
+        "traceSha256": "sha256:791a446b62a2971c776ed1a70b835fd6824dac7b5fb8f41e61ab516220e6a52b"
+      },
+      {
+        "runId": "lls-mwsyau0t-35355",
+        "resultSha256": "sha256:ee5cafef66a5e26275f13b7c701c27f807c40be831a55fc9911989ad39050a35",
+        "traceSha256": "sha256:3b6dbce0e2ad0356bfd7fcbd1d7ac6610564b2f37dc7f2cd2ce228de99bc7b33"
+      }
+    ],
+    "limitations": [
+      "Slowest of14 stress observations1499.3ms versus1500ms bound. Near-threshold local observation, no robust latency/general resource safety claim.",
+      "No tuning or holdout use; no Aegis patch. CI may expose hardware/scheduling sensitivity."
+    ],
+    "note": "Nov 22 local null, retained verbatim. Its traces stay in runs/ and stay bound by claim EXP-93-NULL. packages/aegis is byte-identical between the two baseline SHAs (artifact manifest sha256:001bee0f7e5b27645614eb1db982ede1e1a7e74ae5c8283f1dad35079eff11c3)."
+  }
 }
