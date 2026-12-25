@@ -1,0 +1,36 @@
+name: exp105-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  real-collector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay frozen raw evidence
+        run: node experiments/105-dataset-join-identity/verify.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: c90e2e91167a700df2766715bea02aa896c107bb
+          path: .aegis-exp105
+      - name: Build actual collector
+        working-directory: .aegis-exp105
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-collect... build
+      - name: Run frozen experiment and inspect desired state
+        run: |
+          AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp105" node experiments/105-dataset-join-identity/main.mjs > "$RUNNER_TEMP/exp105.json"
+          node experiments/105-dataset-join-identity/verify-fresh.mjs "$RUNNER_TEMP/exp105.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp105-fresh-evidence
+          path: experiments/105-dataset-join-identity/runs/
