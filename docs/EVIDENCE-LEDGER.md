@@ -1299,3 +1299,7 @@ Exp104: current Aegis accepted12/12 conflicting replacement proofs; candidate ac
 Pre-registration 6c60027, harness 584c1e5. Real Aegis baseline 795950fd60a7dc14e11e1a531fe24bfaac2fd192 passed both runs (12 rows each): inputIntegrity, orderIndependence, projectionAccuracy, frozenCompatibility all 1; exceptions 0. Runs report-1797492736318-40478, report-1797492736390-40460. Nested latency normalization did not mutate caller-owned data, including recursively frozen and shared metric objects. JSON and Markdown remained order independent. No Aegis patch, post-fix run, or improvement claim is warranted. Deterministic synthetic report fixtures only; no live workload or predictor inference. Evidence: CLAIMS.json EXP108-NULL and experiments/108-report-export-ownership/runs; verify-receipts.mjs recomputes observations.
 
 Next hypothesis: borrowed full journal records during begin preflight/CAS reconciliation, deduplicated against exp106 before selection.
+
+## Exp112 — Report table unit fidelity
+
+Honest null, two runs of 700/700 cells each. See [content-addressed receipt index](../experiments/112-report-table-units/evidence.json). Replay with `node experiments/112-report-table-units/main.mjs --verify experiments/112-report-table-units/runs/*.json`. This JSON renderer receipt is verified separately from the legacy JSONL CLAIMS corpus. No improvement claim.

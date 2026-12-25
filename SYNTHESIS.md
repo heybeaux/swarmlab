@@ -3034,3 +3034,9 @@ Pre-registration 2c0c066; frozen harness 1b8af63. Real Aegis 795950fd60a7dc14e11
 Aegis owns this report-rendering fix. Same-roster config series only; unequal rosters are outside this experiment. All data synthetic. This demonstrates report correctness, not predictor or runtime-policy effectiveness. No thresholds tuned; holdout unused. Red and green traces are preserved under experiments/111-report-checkpoint-identity/runs. Next hypothesis: reproducibility footer preserves explicitly selected benchmark configuration.
 
 Regression checks: report6/6, full Aegis release:check including58/58 evidence gates passed; SwarmLab verify:evidence claims91/traces232/assertions2214 passed. Fresh-worktree dependencies installed after first verifier attempt lacked @swarmlab/core. CI pending.
+
+## Exp112 — Report table units: honest null
+
+Pre-registration `5c0dc2c5a09109a384bc11c28e5eb9aa8cb5b2fe`. Real Aegis `795950fd60a7dc14e11e1a531fe24bfaac2fd192` passed both frozen runs: 15 observations and 700 cell assertions per run; cellAccuracy=rowAccuracy=inputIntegrity=1, exceptions=0. Observation bodies repeat exactly. All three main tables preserved row association and percentage/millisecond/count formatting. No demonstrated shortfall and no Aegis patch/PR. This bounds report projection behavior only; synthetic renderer fixtures do not establish production policy or predictor quality.
+
+Receipts and reproducible commands: [exp112](experiments/112-report-table-units/README.md). An initial import of nonexistent dist/report.js was corrected to the actual public dist/index.js entry before collecting any observations. No thresholds changed.
