@@ -2122,3 +2122,10 @@ Receipts now bind before and after: `node experiments/93-large-literal-scan/veri
 re-validates local null x2 and runner red x2 on `8791d989`, local green x2 and runner green
 x1 on `fdb7baec`. Only the verifier's command-line block changed; `validate()` and the 28
 tamper cases are unchanged. The workflow pins `fdb7baec`, the head of heybeaux/aegis#119.
+
+
+## 2026-12-25 — Experiment116 honest null
+
+Exp116: independent failure/clean histories and future suffixes did not contaminate benchmark scores. Both real-Aegis baseline runs passed9/9 scenarios at0cc11f59806f20c616dc4a7acc91373cfdcfbc84 with identical observations. No Aegis patch or improvement claim. Synthetic benchmark state isolation only; no production predictor or tool-quality conclusion.
+
+Receipts: experiments/116-benchmark-causal-isolation/evidence.json; replay with node experiments/116-benchmark-causal-isolation/verify-receipts.mjs.

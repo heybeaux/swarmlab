@@ -1,0 +1,31 @@
+name: exp116-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/116-benchmark-causal-isolation/verify-receipts.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: 0cc11f59806f20c616dc4a7acc91373cfdcfbc84
+          path: .aegis-exp116
+      - working-directory: .aegis-exp116
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - run: AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp116" node experiments/116-benchmark-causal-isolation/main.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp116-fresh-evidence
+          path: experiments/116-benchmark-causal-isolation/runs/

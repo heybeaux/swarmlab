@@ -1,0 +1,34 @@
+{
+  "baselineSha": "0cc11f59806f20c616dc4a7acc91373cfdcfbc84",
+  "outcome": "honest-null",
+  "preRegistration": "2c40085",
+  "harnessCommit": "30b1a34",
+  "receipts": [
+    {
+      "path": "runs/bci-1658fef5-7549-436c-a952-147d00d01037.json",
+      "sha256": "06db93570ee94f8044b031f90d7b55bcae5516eff34136f3fdd875c71715f5a1",
+      "runId": "bci-1658fef5-7549-436c-a952-147d00d01037",
+      "aegisSha": "0cc11f59806f20c616dc4a7acc91373cfdcfbc84",
+      "metrics": {
+        "isolationAccuracy": 1,
+        "causalAccuracy": 1,
+        "inputIntegrity": 1,
+        "deterministicAccuracy": 1,
+        "exceptions": 0
+      }
+    },
+    {
+      "path": "runs/bci-e1b430c9-0fd9-4643-aa52-8bc37932bb5c.json",
+      "sha256": "6746e36bac6667cdb4a64eb5f6f2a9908d48381ae010baeef8fc964aba8d9c5f",
+      "runId": "bci-e1b430c9-0fd9-4643-aa52-8bc37932bb5c",
+      "aegisSha": "0cc11f59806f20c616dc4a7acc91373cfdcfbc84",
+      "metrics": {
+        "isolationAccuracy": 1,
+        "causalAccuracy": 1,
+        "inputIntegrity": 1,
+        "deterministicAccuracy": 1,
+        "exceptions": 0
+      }
+    }
+  ]
+}

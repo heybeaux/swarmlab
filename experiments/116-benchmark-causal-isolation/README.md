@@ -14,3 +14,12 @@ Build: in /Users/beauxwalton/projects/worktrees/aegis-2026-12-25-exp116, `npx --
 Baseline twice and post-fix command: `AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2026-12-25-exp116 node experiments/116-benchmark-causal-isolation/main.mjs`.
 
 Record exact package SHA, dirty status, source and artifact hashes, harness hash, run IDs, traces. Regression after novel work: focused tooluse tests, pnpm run release:check, npm run verify:evidence. No .acr change expected. If null, next hypothesis: JSON latency sentinel disclosure (requires explicit schema compatibility decision versus exp108 before selection).
+
+
+## 2026-12-25 — Experiment116 honest null
+
+Exp116: independent failure/clean histories and future suffixes did not contaminate benchmark scores. Both real-Aegis baseline runs passed9/9 scenarios at0cc11f59806f20c616dc4a7acc91373cfdcfbc84 with identical observations. No Aegis patch or improvement claim. Synthetic benchmark state isolation only; no production predictor or tool-quality conclusion.
+
+Receipts: experiments/116-benchmark-causal-isolation/evidence.json; replay with node experiments/116-benchmark-causal-isolation/verify-receipts.mjs.
+
+Validation: receipt replay passed; SwarmLab verify:evidence passed103 claims /263 traces /2425 assertions. Aegis release:check passed2174 tests and58/58 historical evidence gates. Focused benchmark suite passed71 tests. These are regressions, not new evidence. Full built JavaScript hashes are in artifact-manifest.json. No .acr changes, so Territory was not refreshed.
