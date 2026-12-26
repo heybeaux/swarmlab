@@ -1,0 +1,17 @@
+{
+  "packages/aegis/dist/index.js": "da8934127ad880cbf85d4169e3fbcef98908ff622ef81fde39e78dcdc404871a",
+  "packages/aegis-bench/dist/chunk-D2HMRBXK.js": "0848692cae2976e3178e53b8c47becf93a735e058a02e1e9031fe2f63acbdb18",
+  "packages/aegis-bench/dist/cli.js": "d376f1066bc89bca426174fad926f0b51dc48897d7f0b43bf385648076e6a9fc",
+  "packages/aegis-bench/dist/index.js": "2f102673715cb8e6eaa6145877958927a5f45c66ee12d80ea44c49248adb5332",
+  "packages/aegis-collect/dist/build-dataset.js": "2e6a2da3cd14b7517ce034875e4040b2a960c1992602dee0bf1e6c85022a3352",
+  "packages/aegis-collect/dist/chunk-P7IHDRC4.js": "289baf515a59b3dfce46a8d0c10b8b87fe29c967ffd30e131a5a8f28e54a39dd",
+  "packages/aegis-collect/dist/chunk-Q6FB3QJ3.js": "6a10a73dac75c093fe7873176ebde8be12f3a48aa858fa3207a0145fb2869e7a",
+  "packages/aegis-collect/dist/index.js": "b38dcc1cb6a63a970740be1190565165243d93f1a709331f9fd41e77145230b6",
+  "packages/aegis-collect/dist/outcome.js": "721eab7611069f65fcdfa1c52d8aec15bf56a463ef587ca5c400a930111e2553",
+  "packages/aegis-hook/dist/chunk-B6KGMUGX.js": "2cacc10f3c165f1d5a1da5a436954a8b49c7110a082b27742c989edb366e4f20",
+  "packages/aegis-hook/dist/cli.js": "1c74cb14dd450745068e595c2e7d3dd9fa86e9293e49d000fd2a20c6582e6bb8",
+  "packages/aegis-hook/dist/index.js": "e68dacb2583c3b502c4b145914d92b09e0ccd676cf8f4eea3ce737d47b15424e",
+  "packages/aegis-label/dist/index.js": "a5b5770b9bfbac5606349135e5c2825322ea60b140e5aeaaab49cef4b1d9ce3b",
+  "packages/core/dist/index.js": "7fd6b2ff9641abe099db5776e7e7eb18592d9d756d786636c9949d71ef277694",
+  "packages/core/dist/test-helpers.js": "98d0292c43d911fb5567e17cda9693f42a88e24bd67c9eb6eeaa624b8e613fdf"
+}

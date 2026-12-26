@@ -14964,5 +14964,51 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Verified means replayed observations only. Baseline red is bound by EXP-93-RERUN-2026-12-25 and by receipts.json runnerBaselineRuns; it is not erased. Runner run 51828497262 (AMD EPYC 7763; baseline runner runs were on EPYC 9V45/9V74). After the fix the corpus exercises only the skip path. Aegis verdict change for strings above the bound: allow->ask and deny->ask when the only match was inside the oversize string; never deny/ask->allow. No holdout, no threshold change, no production or latency-safety claim."
-  }
+  },
+{
+  "id": "EXP116-NULL",
+  "claim": "Exp116: independent failure/clean histories and future suffixes did not contaminate benchmark scores. Both real-Aegis baseline runs passed9/9 scenarios at0cc11f59806f20c616dc4a7acc91373cfdcfbc84 with identical observations. No Aegis patch or improvement claim. Synthetic benchmark state isolation only; no production predictor or tool-quality conclusion.",
+  "experiment": "experiments/116-benchmark-causal-isolation",
+  "spec": "specs/122-benchmark-causal-isolation.md",
+  "runIds": [
+    "exp116-null"
+  ],
+  "tracePaths": [
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl"
+  ],
+  "scoreFields": [
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.isolationAccuracy",
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.causalAccuracy",
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.inputIntegrity",
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.deterministicAccuracy",
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.exceptions"
+  ],
+  "expectedValues": {
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.isolationAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.causalAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.inputIntegrity": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.deterministicAccuracy": {
+      "equals": 1,
+      "tolerance": 0
+    },
+    "experiments/116-benchmark-causal-isolation/runs/summary.jsonl#last.exceptions": {
+      "equals": 0,
+      "tolerance": 0
+    }
+  },
+  "reproductionCommand": "AEGIS_REPO=/path/to/built/aegis node experiments/116-benchmark-causal-isolation/main.mjs && node experiments/116-benchmark-causal-isolation/verify-receipts.mjs",
+  "stackRecommendation": "Retain per-invocation prior stores; no change warranted. Add this isolation corpus as replayable evidence.",
+  "stackReposAndPRs": [],
+  "evidenceStatus": "verified",
+  "notes": "Honest null. Summary backed by two content-addressed full observations, replay verifier and pinned real-package CI. No holdout tuning."
+}
 ]
