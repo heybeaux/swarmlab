@@ -1,0 +1,65 @@
+{
+  "baselineSha": "0cc11f59806f20c616dc4a7acc91373cfdcfbc84",
+  "candidateSha": "5bc0a01c37ff3c90b4572a949c0a78cec788c200",
+  "preRegistrationCommit": "e3977da",
+  "harnessCommit": "f899584",
+  "harnessSha256": "bfdb533edadbd93b83ec9cb89d9e1e875950357bcf5101b52ac7e97d6030e712",
+  "receipts": [
+    {
+      "path": "runs/latency-3d48ea95-c3b9-4ed9-ac1f-fc73bc99c76d.json",
+      "sha256": "e70b1a7727b05c70150e80bbb8c62236e6c4b0b3e72f8a54ce7d5aec8b3635cd",
+      "runId": "latency-3d48ea95-c3b9-4ed9-ac1f-fc73bc99c76d",
+      "aegisSha": "5bc0a01c37ff3c90b4572a949c0a78cec788c200",
+      "metrics": {
+        "disclosureAccuracy": 1,
+        "projectionAccuracy": 1,
+        "inputIntegrity": 1,
+        "determinism": 1,
+        "markdownIntegrity": 1,
+        "exceptions": 0
+      }
+    },
+    {
+      "path": "runs/latency-4cedfccb-ea9a-4c17-be25-34c3e75e25ad.json",
+      "sha256": "d6509c0659dc20929efe334847a7de6c47a1279b3bb234e8cc4303909c2d3613",
+      "runId": "latency-4cedfccb-ea9a-4c17-be25-34c3e75e25ad",
+      "aegisSha": "5bc0a01c37ff3c90b4572a949c0a78cec788c200",
+      "metrics": {
+        "disclosureAccuracy": 1,
+        "projectionAccuracy": 1,
+        "inputIntegrity": 1,
+        "determinism": 1,
+        "markdownIntegrity": 1,
+        "exceptions": 0
+      }
+    },
+    {
+      "path": "runs/latency-a6caecbb-5f36-451d-8d8e-f35d2f8dfa0d.json",
+      "sha256": "6edbd65b9cdd3ef50c1b00df3496a5148fec4d48cb9ba5c455fcc9d72be250dc",
+      "runId": "latency-a6caecbb-5f36-451d-8d8e-f35d2f8dfa0d",
+      "aegisSha": "0cc11f59806f20c616dc4a7acc91373cfdcfbc84",
+      "metrics": {
+        "disclosureAccuracy": 0,
+        "projectionAccuracy": 1,
+        "inputIntegrity": 1,
+        "determinism": 1,
+        "markdownIntegrity": 1,
+        "exceptions": 0
+      }
+    },
+    {
+      "path": "runs/latency-b4a1f2e8-fdd4-4f79-a6e9-5844a442616a.json",
+      "sha256": "1382d3e6b639887c9317a705bbbbc836b1f7cc658360a9db8b1c7b8bd5043762",
+      "runId": "latency-b4a1f2e8-fdd4-4f79-a6e9-5844a442616a",
+      "aegisSha": "0cc11f59806f20c616dc4a7acc91373cfdcfbc84",
+      "metrics": {
+        "disclosureAccuracy": 0,
+        "projectionAccuracy": 1,
+        "inputIntegrity": 1,
+        "determinism": 1,
+        "markdownIntegrity": 1,
+        "exceptions": 0
+      }
+    }
+  ]
+}

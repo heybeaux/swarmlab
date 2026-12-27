@@ -2122,3 +2122,9 @@ Receipts now bind before and after: `node experiments/93-large-literal-scan/veri
 re-validates local null x2 and runner red x2 on `8791d989`, local green x2 and runner green
 x1 on `fdb7baec`. Only the verifier's command-line block changed; `validate()` and the 28
 tamper cases are unchanged. The workflow pins `fdb7baec`, the head of heybeaux/aegis#119.
+
+## Exp117 — JSON latency disclosure (2026-12-26)
+
+Pre-registration e3977da, frozen harness f899584. Real Aegis 0cc11f5 failed disclosure in 9/9 scenarios on two identical runs; candidate 5bc0a01 passed 9/9 twice. Numeric projection, input ownership, repeat determinism, and measured Markdown controls passed throughout. Aegis now emits additive latencyDisclosure metadata without changing the zero sentinel or scorer types. This is report honesty, not improved runtime governance or predictor quality. Strict JSON schemas must accept the additive envelope. Exp108 compatibility explicitly allows only this envelope while preserving all original field checks.
+
+Raw before/after outputs, exact package/artifact hashes and metrics: experiments/117-json-latency-disclosure/evidence.json. Replay: node experiments/117-json-latency-disclosure/verify-receipts.mjs. Enumeration sentinel-v1; no holdout tuning or statistical generalization. The frozen oracle specifies the proposed schema; absence of an equivalent disclosure in baseline output is the actual demonstrated gap.

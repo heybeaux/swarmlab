@@ -10,6 +10,15 @@ const hash=x=>createHash('sha256').update(x).digest('hex');
 const git=(...args)=>execFileSync('git',['-C',repo,...args],{encoding:'utf8'}).trim();
 const freeze=o=>{if(o && typeof o==='object' && !Object.isFrozen(o)){Object.freeze(o);Object.values(o).forEach(freeze);}return o;};
 const project=o=>Array.isArray(o)?o.map(project):o&&typeof o==='object'?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,['latencyP50Ms','latencyP95Ms','latencyMs'].includes(k)&&typeof v==='number'?0:project(v)])):o;
+// Exp117 preregistered additive envelope compatibility; all old keys still exact.
+const compatibleProjection=(actual,expected)=>{
+ const copy=structuredClone(actual);
+ if(Object.hasOwn(copy,'latencyDisclosure')){
+  if(!isDeepStrictEqual(copy.latencyDisclosure,{mode:'omitted-for-determinism',sentinel:0,unit:'ms',fields:['latencyP50Ms','latencyP95Ms','latencyMs']}))return false;
+  delete copy.latencyDisclosure;
+ }
+ return isDeepStrictEqual(copy,expected);
+};
 const metrics=()=>({matrix:{tp:2,fp:1,tn:3,fn:1},catchRate:2/3,falsePositiveRate:1/4,precision:2/3,f1:2/3,latencyP50Ms:12.345,latencyP95Ms:98.765,total:7});
 function fixture(scenario){
  const configs=scenario===0?[]:scenario===1?['regex']:['regex','+decode','+awm'];
@@ -24,7 +33,7 @@ for(let scenario=0;scenario<6;scenario++){
   const input=fixture(scenario),before=structuredClone(input); if(arm==='frozen')freeze(input);
   try{
    const jsonFirst=toJSON(input),markdown=toMarkdown(input),jsonLast=toJSON(input);
-   rows.push({scenario,arm,before,after:input,jsonFirst,jsonLast,markdown,markdownControl,jsonControl,checks:{inputIntegrity:isDeepStrictEqual(input,before)&&isDeepStrictEqual(control,controlBefore),orderIndependence:markdown===markdownControl&&jsonFirst===jsonLast&&jsonFirst===jsonControl,projectionAccuracy:isDeepStrictEqual(JSON.parse(jsonFirst),project(before)),frozenCompatibility:true},error:null});
+   rows.push({scenario,arm,before,after:input,jsonFirst,jsonLast,markdown,markdownControl,jsonControl,checks:{inputIntegrity:isDeepStrictEqual(input,before)&&isDeepStrictEqual(control,controlBefore),orderIndependence:markdown===markdownControl&&jsonFirst===jsonLast&&jsonFirst===jsonControl,projectionAccuracy:compatibleProjection(JSON.parse(jsonFirst),project(before)),frozenCompatibility:true},error:null});
   }catch(e){rows.push({scenario,arm,before,after:input,error:String(e),checks:{inputIntegrity:false,orderIndependence:false,projectionAccuracy:false,frozenCompatibility:false}});}
  }
 }
