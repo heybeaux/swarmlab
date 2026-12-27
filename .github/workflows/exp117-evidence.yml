@@ -1,0 +1,31 @@
+name: exp117-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/117-json-latency-disclosure/verify-receipts.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: 5bc0a01c37ff3c90b4572a949c0a78cec788c200
+          path: .aegis-exp117
+      - working-directory: .aegis-exp117
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - run: AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp117" node experiments/117-json-latency-disclosure/main.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp117-fresh-evidence
+          path: experiments/117-json-latency-disclosure/runs/

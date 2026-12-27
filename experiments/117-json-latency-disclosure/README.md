@@ -13,3 +13,9 @@ Frozen enumeration sentinel-v1: configs [regex], [regex,+decode,+awm], and empty
 Build in /Users/beauxwalton/projects/worktrees/aegis-2026-12-26-exp117: npx --yes pnpm@10.9.0 install --frozen-lockfile && npx --yes pnpm@10.9.0 --filter @heybeaux/aegis-bench... build
 Exact baseline/post-fix from SwarmLab: AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2026-12-26-exp117 node experiments/117-json-latency-disclosure/main.mjs
 Record clean Aegis SHA, source/dist/harness hashes, raw emitted strings and inputs, metrics/run IDs. Red only warrants minimal additive serializer metadata/docs/test. Null means no patch. Regressions after novel work: report tests, exp108 ownership, npm run verify:evidence, pnpm run release:check. No .acr change planned.
+
+## Exp117 — JSON latency disclosure (2026-12-26)
+
+Pre-registration e3977da, frozen harness f899584. Real Aegis 0cc11f5 failed disclosure in 9/9 scenarios on two identical runs; candidate 5bc0a01 passed 9/9 twice. Numeric projection, input ownership, repeat determinism, and measured Markdown controls passed throughout. Aegis now emits additive latencyDisclosure metadata without changing the zero sentinel or scorer types. This is report honesty, not improved runtime governance or predictor quality. Strict JSON schemas must accept the additive envelope. Exp108 compatibility explicitly allows only this envelope while preserving all original field checks.
+
+Raw before/after outputs, exact package/artifact hashes and metrics: experiments/117-json-latency-disclosure/evidence.json. Replay: node experiments/117-json-latency-disclosure/verify-receipts.mjs. Enumeration sentinel-v1; no holdout tuning or statistical generalization. The frozen oracle specifies the proposed schema; absence of an equivalent disclosure in baseline output is the actual demonstrated gap.
