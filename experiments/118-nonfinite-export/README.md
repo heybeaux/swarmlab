@@ -15,3 +15,24 @@ Exact baseline and post-fix command (twice each) from SwarmLab worktree:
 AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2026-12-27-exp118 node experiments/118-nonfinite-export/main.mjs
 
 Preserve run IDs, tagged raw inputs, output/errors, source/artifact/harness hashes and real package SHA. Red warrants minimal general export validation and unit tests; null means no patch. After novel work: report tests, exp108 projection/ownership regression, npm run verify:evidence and pnpm run release:check. No .acr change expected. PRs only merge with green checks and clean mergeability.
+
+## Exp118 — Invalid arithmetic must not become plausible JSON
+
+Spec124 pre-registration e73fd09, frozen harness da1113e. Real Aegis baseline
+0cc11f59806f20c616dc4a7acc91373cfdcfbc84 rejected0/18 non-finite values in
+both runs; all13 finite controls passed. Candidate927dfeff58183083408e9b521152a0bf8899e5f6
+rejects18/18 with TypeError before latency projection, and retains13/13 controls
+in both unchanged-design runs. Inputs remain intact; no unexpected exceptions.
+Receipts pin all four raw observations, source/artifact/harness hashes and package SHAs.
+Run IDs and independently recomputed metrics: experiments/118-nonfinite-export/receipts.json.
+
+This is export honesty, not predictor or runtime effectiveness. NaN/Infinity are
+tagged losslessly in evidence. Seed991 remains unused; no tuning. No valid schema
+change. New validation intentionally rejects invalid latency rather than hiding
+it behind a sentinel. No hostile accessor/toJSON or cyclic input guarantees.
+Focused report tests12/12 and exp108 live ownership/projection regression pass.
+Full release and GitHub CI status belong in nightly ledger/PRs; no merge inferred.
+No .acr changes, no Territory refresh. Next candidate: JSON safe-integer count
+precision (deduplicate before selection; numeric finiteness alone is insufficient).
+
+Local regression completion: release:check passes2176 tests and58/58 gates; verify:evidence passes103 claims,266 traces,2436 assertions. Aegis PR: https://github.com/heybeaux/aegis/pull/121. CI pending; no merge claim.
