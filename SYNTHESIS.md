@@ -3269,3 +3269,22 @@ Receipts now bind before and after: `node experiments/93-large-literal-scan/veri
 re-validates local null x2 and runner red x2 on `8791d989`, local green x2 and runner green
 x1 on `fdb7baec`. Only the verifier's command-line block changed; `validate()` and the 28
 tamper cases are unchanged. The workflow pins `fdb7baec`, the head of heybeaux/aegis#119.
+
+## Exp118 — Invalid arithmetic must not become plausible JSON
+
+Spec124 pre-registration e73fd09, frozen harness da1113e. Real Aegis baseline
+0cc11f59806f20c616dc4a7acc91373cfdcfbc84 rejected0/18 non-finite values in
+both runs; all13 finite controls passed. Candidate927dfeff58183083408e9b521152a0bf8899e5f6
+rejects18/18 with TypeError before latency projection, and retains13/13 controls
+in both unchanged-design runs. Inputs remain intact; no unexpected exceptions.
+Receipts pin all four raw observations, source/artifact/harness hashes and package SHAs.
+Run IDs and independently recomputed metrics: experiments/118-nonfinite-export/receipts.json.
+
+This is export honesty, not predictor or runtime effectiveness. NaN/Infinity are
+tagged losslessly in evidence. Seed991 remains unused; no tuning. No valid schema
+change. New validation intentionally rejects invalid latency rather than hiding
+it behind a sentinel. No hostile accessor/toJSON or cyclic input guarantees.
+Focused report tests12/12 and exp108 live ownership/projection regression pass.
+Full release and GitHub CI status belong in nightly ledger/PRs; no merge inferred.
+No .acr changes, no Territory refresh. Next candidate: JSON safe-integer count
+precision (deduplicate before selection; numeric finiteness alone is insufficient).

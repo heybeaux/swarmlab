@@ -1,0 +1,32 @@
+name: exp118-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/118-nonfinite-export/verify-receipts.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: 927dfeff58183083408e9b521152a0bf8899e5f6
+          path: .aegis-exp118
+      - working-directory: .aegis-exp118
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - run: AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp118" node experiments/118-nonfinite-export/main.mjs
+      - run: node experiments/118-nonfinite-export/verify-receipts.mjs --fresh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp118-fresh-evidence
+          path: experiments/118-nonfinite-export/runs/

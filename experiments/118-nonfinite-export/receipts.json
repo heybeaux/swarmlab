@@ -1,0 +1,26 @@
+[
+  {
+    "file": "finite-1798443598869-40298.json",
+    "sha256": "6cb5cbf2b7b7cea2360eb8f2f477a1e6315d6d81e007580b12a578136da93080",
+    "aegisSha": "0cc11f59806f20c616dc4a7acc91373cfdcfbc84",
+    "expected": 0
+  },
+  {
+    "file": "finite-1798443601648-40338.json",
+    "sha256": "4ca8db6c9f0067e0da325b35e0ef6abe2fe027d743e83afc41b9d8ac9ae5603a",
+    "aegisSha": "0cc11f59806f20c616dc4a7acc91373cfdcfbc84",
+    "expected": 0
+  },
+  {
+    "file": "finite-1798443672479-41012.json",
+    "sha256": "f950dc789bea53174fc01b16d8a814b371c172a2dd56446d01d97cfc598061bc",
+    "aegisSha": "927dfeff58183083408e9b521152a0bf8899e5f6",
+    "expected": 1
+  },
+  {
+    "file": "finite-1798443675237-41053.json",
+    "sha256": "d8bd9b14288a81898fc6e006512f5daec03e929dccca1ef93f6f7dd981a85024",
+    "aegisSha": "927dfeff58183083408e9b521152a0bf8899e5f6",
+    "expected": 1
+  }
+]
