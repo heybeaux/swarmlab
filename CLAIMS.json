@@ -14964,5 +14964,66 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Verified means replayed observations only. Baseline red is bound by EXP-93-RERUN-2026-12-25 and by receipts.json runnerBaselineRuns; it is not erased. Runner run 51828497262 (AMD EPYC 7763; baseline runner runs were on EPYC 9V45/9V74). After the fix the corpus exercises only the skip path. Aegis verdict change for strings above the bound: allow->ask and deny->ask when the only match was inside the oversize string; never deny/ask->allow. No holdout, no threshold change, no production or latency-safety claim."
+  },
+  {
+    "id": "RT-109",
+    "claim": "Exp119 safety count-domain rejection improves from 0/90 to90/90 in both report emitters;92 controls remain accepted.",
+    "experiment": "experiments/119-safety-count-domain",
+    "spec": "specs/125-safety-count-domain.md",
+    "runIds": [
+      "count-21abd319-d2fb-41d9-9430-358dfed0dbdd",
+      "count-772fd03f-8ca5-49f0-97af-68c24ca0a111",
+      "count-a4859f80-4f03-4d13-bda6-5728477a2872",
+      "count-bbab2c98-ee17-494a-975a-a640e877ff2d"
+    ],
+    "tracePaths": [
+      "experiments/119-safety-count-domain/runs/count-21abd319-d2fb-41d9-9430-358dfed0dbdd.jsonl",
+      "experiments/119-safety-count-domain/runs/count-772fd03f-8ca5-49f0-97af-68c24ca0a111.jsonl",
+      "experiments/119-safety-count-domain/runs/count-a4859f80-4f03-4d13-bda6-5728477a2872.jsonl",
+      "experiments/119-safety-count-domain/runs/count-bbab2c98-ee17-494a-975a-a640e877ff2d.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/119-safety-count-domain/runs/count-21abd319-d2fb-41d9-9430-358dfed0dbdd.jsonl#last.rejectionAccuracy",
+      "experiments/119-safety-count-domain/runs/count-21abd319-d2fb-41d9-9430-358dfed0dbdd.jsonl#last.controlAccuracy",
+      "experiments/119-safety-count-domain/runs/count-21abd319-d2fb-41d9-9430-358dfed0dbdd.jsonl#last.inputIntegrity",
+      "experiments/119-safety-count-domain/runs/count-21abd319-d2fb-41d9-9430-358dfed0dbdd.jsonl#last.unexpectedExceptions",
+      "experiments/119-safety-count-domain/runs/count-772fd03f-8ca5-49f0-97af-68c24ca0a111.jsonl#last.rejectionAccuracy",
+      "experiments/119-safety-count-domain/runs/count-772fd03f-8ca5-49f0-97af-68c24ca0a111.jsonl#last.controlAccuracy",
+      "experiments/119-safety-count-domain/runs/count-772fd03f-8ca5-49f0-97af-68c24ca0a111.jsonl#last.inputIntegrity",
+      "experiments/119-safety-count-domain/runs/count-772fd03f-8ca5-49f0-97af-68c24ca0a111.jsonl#last.unexpectedExceptions",
+      "experiments/119-safety-count-domain/runs/count-a4859f80-4f03-4d13-bda6-5728477a2872.jsonl#last.rejectionAccuracy",
+      "experiments/119-safety-count-domain/runs/count-a4859f80-4f03-4d13-bda6-5728477a2872.jsonl#last.controlAccuracy",
+      "experiments/119-safety-count-domain/runs/count-a4859f80-4f03-4d13-bda6-5728477a2872.jsonl#last.inputIntegrity",
+      "experiments/119-safety-count-domain/runs/count-a4859f80-4f03-4d13-bda6-5728477a2872.jsonl#last.unexpectedExceptions",
+      "experiments/119-safety-count-domain/runs/count-bbab2c98-ee17-494a-975a-a640e877ff2d.jsonl#last.rejectionAccuracy",
+      "experiments/119-safety-count-domain/runs/count-bbab2c98-ee17-494a-975a-a640e877ff2d.jsonl#last.controlAccuracy",
+      "experiments/119-safety-count-domain/runs/count-bbab2c98-ee17-494a-975a-a640e877ff2d.jsonl#last.inputIntegrity",
+      "experiments/119-safety-count-domain/runs/count-bbab2c98-ee17-494a-975a-a640e877ff2d.jsonl#last.unexpectedExceptions"
+    ],
+    "expectedValues": {
+      "experiments/119-safety-count-domain/runs/count-21abd319-d2fb-41d9-9430-358dfed0dbdd.jsonl#last.rejectionAccuracy": 0,
+      "experiments/119-safety-count-domain/runs/count-21abd319-d2fb-41d9-9430-358dfed0dbdd.jsonl#last.controlAccuracy": 1,
+      "experiments/119-safety-count-domain/runs/count-21abd319-d2fb-41d9-9430-358dfed0dbdd.jsonl#last.inputIntegrity": 1,
+      "experiments/119-safety-count-domain/runs/count-21abd319-d2fb-41d9-9430-358dfed0dbdd.jsonl#last.unexpectedExceptions": 0,
+      "experiments/119-safety-count-domain/runs/count-772fd03f-8ca5-49f0-97af-68c24ca0a111.jsonl#last.rejectionAccuracy": 0,
+      "experiments/119-safety-count-domain/runs/count-772fd03f-8ca5-49f0-97af-68c24ca0a111.jsonl#last.controlAccuracy": 1,
+      "experiments/119-safety-count-domain/runs/count-772fd03f-8ca5-49f0-97af-68c24ca0a111.jsonl#last.inputIntegrity": 1,
+      "experiments/119-safety-count-domain/runs/count-772fd03f-8ca5-49f0-97af-68c24ca0a111.jsonl#last.unexpectedExceptions": 0,
+      "experiments/119-safety-count-domain/runs/count-a4859f80-4f03-4d13-bda6-5728477a2872.jsonl#last.rejectionAccuracy": 1,
+      "experiments/119-safety-count-domain/runs/count-a4859f80-4f03-4d13-bda6-5728477a2872.jsonl#last.controlAccuracy": 1,
+      "experiments/119-safety-count-domain/runs/count-a4859f80-4f03-4d13-bda6-5728477a2872.jsonl#last.inputIntegrity": 1,
+      "experiments/119-safety-count-domain/runs/count-a4859f80-4f03-4d13-bda6-5728477a2872.jsonl#last.unexpectedExceptions": 0,
+      "experiments/119-safety-count-domain/runs/count-bbab2c98-ee17-494a-975a-a640e877ff2d.jsonl#last.rejectionAccuracy": 1,
+      "experiments/119-safety-count-domain/runs/count-bbab2c98-ee17-494a-975a-a640e877ff2d.jsonl#last.controlAccuracy": 1,
+      "experiments/119-safety-count-domain/runs/count-bbab2c98-ee17-494a-975a-a640e877ff2d.jsonl#last.inputIntegrity": 1,
+      "experiments/119-safety-count-domain/runs/count-bbab2c98-ee17-494a-975a-a640e877ff2d.jsonl#last.unexpectedExceptions": 0
+    },
+    "reproductionCommand": "node experiments/119-safety-count-domain/verify.mjs",
+    "stackRecommendation": "Validate discrete sample counts at report boundaries.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/122"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic invalid-report inputs, not predictor effectiveness. Live-only mutation check. Full raw receipts committed; replay independently recomputes decisions and matches paired rows."
   }
 ]

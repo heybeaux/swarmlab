@@ -2122,3 +2122,7 @@ Receipts now bind before and after: `node experiments/93-large-literal-scan/veri
 re-validates local null x2 and runner red x2 on `8791d989`, local green x2 and runner green
 x1 on `fdb7baec`. Only the verifier's command-line block changed; `validate()` and the 28
 tamper cases are unchanged. The workflow pins `fdb7baec`, the head of heybeaux/aegis#119.
+
+
+### Exp119 — safety count-domain export integrity (2026-12-28)
+Pre-registered spec125 / commit c7cc48c. Current Aegis 0cc11f5 accepted all90 invalid count/renderer cases in two identical runs. Candidate cb69b39 rejected90/90 in two identical runs, with92/92 controls accepted, inputs intact, no unexpected exceptions. Final candidate 56f428d0969a68e6a53acc4fc586047eaf50e5ed changes only unit-test fixture reuse. Both emitters share validation for safety totals and matrix counts; fractional rates remain valid. Aegis PR: https://github.com/heybeaux/aegis/pull/122. Full receipts under experiments/119-safety-count-domain/runs; `node experiments/119-safety-count-domain/verify.mjs` recomputes outcomes and verifies repeatability. Counts are tested individually, not for cross-field sum consistency. No predictor improvement claim. First focused test timed out from repeated fixture construction; fixture reuse gives12 passing tests. CI and release gates recorded in nightly ledger; no merge claim here.

@@ -1,0 +1,27 @@
+name: exp119-evidence
+on: [push, pull_request]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node experiments/119-safety-count-domain/verify.mjs
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: 56f428d0969a68e6a53acc4fc586047eaf50e5ed
+          path: .aegis-exp119
+      - working-directory: .aegis-exp119
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - run: AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp119" node experiments/119-safety-count-domain/main.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp119-receipts
+          path: experiments/119-safety-count-domain/runs/
