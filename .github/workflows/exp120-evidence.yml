@@ -1,0 +1,27 @@
+name: exp120-evidence
+on: [push, pull_request]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node experiments/120-safety-total-consistency/verify.mjs
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: bb7fa297ab2be8b25aa49be2984e149932d037b4
+          path: .aegis-exp120
+      - working-directory: .aegis-exp120
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - run: AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp120" node experiments/120-safety-total-consistency/main.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp120-receipts
+          path: experiments/120-safety-total-consistency/runs/

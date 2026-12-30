@@ -3269,3 +3269,15 @@ Receipts now bind before and after: `node experiments/93-large-literal-scan/veri
 re-validates local null x2 and runner red x2 on `8791d989`, local green x2 and runner green
 x1 on `fdb7baec`. Only the verifier's command-line block changed; `validate()` and the 28
 tamper cases are unchanged. The workflow pins `fdb7baec`, the head of heybeaux/aegis#119.
+
+
+## Exp120 result — candidate held for regression review
+Baseline aac4ecde61869059155b22596e6d41d8abe1fea6 rejected0/18 inconsistent totals.
+Candidate bb7fa297ab2be8b25aa49be2984e149932d037b4 rejected18/18;20/20 consistent controls passed.
+Both baseline and candidate repeated identically. Full receipts in experiments/120-safety-total-consistency/runs;
+replay with node experiments/120-safety-total-consistency/verify.mjs.
+Aegis adds a shared sum invariant, with17 focused report tests passing.
+However exp119's original controls deliberately vary counts independently:78/92 now reject
+(controlAccuracy14/92). That regression is preserved, not relabeled green. Do not merge this candidate.
+Resolve whether exporter inputs must satisfy this stronger invariant before changing the older contract.
+No predictor efficacy, cross-section sum, or rate consistency claim. No .acr change.
