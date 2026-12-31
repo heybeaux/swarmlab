@@ -1,0 +1,31 @@
+name: exp121-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/121-checkpoint-roster-integrity/verify.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: f95c18187b9a094cf0f7f25517e3fd0d438ff617
+          path: .aegis-exp121
+      - working-directory: .aegis-exp121
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - run: AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp121" node experiments/121-checkpoint-roster-integrity/main.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp121-fresh-evidence
+          path: experiments/121-checkpoint-roster-integrity/runs/
