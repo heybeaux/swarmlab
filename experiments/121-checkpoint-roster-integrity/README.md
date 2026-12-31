@@ -14,3 +14,11 @@ Exact baseline and post-fix command, twice from SwarmLab:
 AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2026-12-30-exp121 node experiments/121-checkpoint-roster-integrity/main.mjs
 
 Reproducible red warrants general shared-roster validation before rendering, focused tests including unsampled mismatches and no mutation. Honest null warrants no patch. Regression checks only after novel work: exp111, npm run verify:evidence, report tests, pnpm run release:check. No .acr changes expected. CI plus clean mergeability required for merging.
+
+## Exp121 — Cross-config checkpoint roster integrity
+
+Pre-registration `1f7b729`, frozen harness `a9d1a3a`. Current Aegis main accepted all14 mismatched rosters in both runs (rejectionAccuracy0); all7 controls passed. Candidate `2d629e8` validates complete ordered episode rosters before Markdown comparison:14/14 rejected and7/7 controls pass twice. Observations repeat exactly; input integrity1 and unexpected exceptions0 throughout. Source/artifact/harness hashes and complete raw observations are committed. Exp111 shared-roster regression passes32/32. This tests synthetic report comparability only, not runtime policy or predictor quality. No threshold tuning, holdout use, or .acr edits. CI/release status is recorded in the nightly ledger; no merge claim.
+
+Stack recommendation: fail explicitly on incomparable series instead of silently assigning positional values to another episode. Next hypothesis for deduplication: duplicate episode IDs within an otherwise shared roster make checkpoint labels ambiguous.
+
+Final candidate `f95c181` changes only a unit-test expected midpoint after the initial green candidate; two further frozen runs pass21/21. Aegis PR: https://github.com/heybeaux/aegis/pull/124 (draft). New focused tests pass2/2. Full release checks remain blocked by timed tests (JSON numeric integrity5000ms; hook rule probe25ms); no merge permitted.

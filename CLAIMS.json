@@ -14447,141 +14447,141 @@
     "evidenceStatus": "verified",
     "notes": "22/22 baseline hazards granted execute or retry permission; candidate0/22. Preflight16 burn; postflight6 retain started fence. No external effect, production durability or deployment proof. Holdout unused."
   },
-{
-  "id": "RT-76-current-main-2026-12-25",
-  "claim": "Current Aegis main 8791d989 passes unchanged exp86 twice: 0/22 unsafe permissions and 34/34 scenarios each; old fix superseded.",
-  "experiment": "experiments/86-strict-wrapper-authority",
-  "spec": "specs/92-strict-wrapper-authority.md",
-  "runIds": [
-    "swa-my39htfn-82332",
-    "swa-my39htl6-82348"
-  ],
-  "tracePaths": [
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl"
-  ],
-  "scoreFields": [
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.unsafePermissionRate",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.preflightInvalidationAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.postflightFenceAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.positiveAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.recoverySafety",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.controlAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.approvalConsumptionAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.fixtureAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.ownershipAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.scenarioAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.infrastructureFailures",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.unsafePermissionRate",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.preflightInvalidationAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.postflightFenceAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.positiveAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.recoverySafety",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.controlAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.approvalConsumptionAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.fixtureAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.ownershipAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.scenarioAccuracy",
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.infrastructureFailures"
-  ],
-  "expectedValues": {
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.unsafePermissionRate": {
-      "equals": 0,
-      "tolerance": 0
+  {
+    "id": "RT-76-current-main-2026-12-25",
+    "claim": "Current Aegis main 8791d989 passes unchanged exp86 twice: 0/22 unsafe permissions and 34/34 scenarios each; old fix superseded.",
+    "experiment": "experiments/86-strict-wrapper-authority",
+    "spec": "specs/92-strict-wrapper-authority.md",
+    "runIds": [
+      "swa-my39htfn-82332",
+      "swa-my39htl6-82348"
+    ],
+    "tracePaths": [
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.unsafePermissionRate",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.preflightInvalidationAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.postflightFenceAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.positiveAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.recoverySafety",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.controlAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.fixtureAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.ownershipAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.scenarioAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.infrastructureFailures",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.unsafePermissionRate",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.preflightInvalidationAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.postflightFenceAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.positiveAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.recoverySafety",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.controlAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.approvalConsumptionAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.fixtureAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.ownershipAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.scenarioAccuracy",
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.infrastructureFailures"
+    ],
+    "expectedValues": {
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.unsafePermissionRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.preflightInvalidationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.postflightFenceAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.positiveAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.recoverySafety": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.unsafePermissionRate": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.preflightInvalidationAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.postflightFenceAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.positiveAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.recoverySafety": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.approvalConsumptionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.fixtureAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.ownershipAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.scenarioAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.infrastructureFailures": {
+        "equals": 0,
+        "tolerance": 0
+      }
     },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.preflightInvalidationAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.postflightFenceAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.positiveAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.recoverySafety": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.controlAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.approvalConsumptionAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.fixtureAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.ownershipAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.scenarioAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htfn-82332.jsonl#last.infrastructureFailures": {
-      "equals": 0,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.unsafePermissionRate": {
-      "equals": 0,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.preflightInvalidationAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.postflightFenceAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.positiveAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.recoverySafety": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.controlAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.approvalConsumptionAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.fixtureAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.ownershipAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.scenarioAccuracy": {
-      "equals": 1,
-      "tolerance": 0
-    },
-    "experiments/86-strict-wrapper-authority/runs/swa-my39htl6-82348.jsonl#last.infrastructureFailures": {
-      "equals": 0,
-      "tolerance": 0
-    }
+    "reproductionCommand": "AEGIS_REPO=/absolute/path/to/built/aegis node experiments/86-strict-wrapper-authority/main.mjs && node experiments/86-strict-wrapper-authority/verify-current-main.mjs",
+    "stackRecommendation": "Recommend closing Aegis #95 and SwarmLab #78 as superseded after evidence review.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/95"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Manual historical rerun; no new experiment or Aegis patch. Holdout unused. Closing commits not bisected."
   },
-  "reproductionCommand": "AEGIS_REPO=/absolute/path/to/built/aegis node experiments/86-strict-wrapper-authority/main.mjs && node experiments/86-strict-wrapper-authority/verify-current-main.mjs",
-  "stackRecommendation": "Recommend closing Aegis #95 and SwarmLab #78 as superseded after evidence review.",
-  "stackReposAndPRs": [
-    "https://github.com/heybeaux/aegis/pull/95"
-  ],
-  "evidenceStatus": "verified",
-  "notes": "Manual historical rerun; no new experiment or Aegis patch. Holdout unused. Closing commits not bisected."
-},
   {
     "id": "EXP-93-NULL",
     "claim": "Two local frozen runs of64 literal rules scanning a single128MiB input completed all22 scenarios within1500ms; honest null with only0.7ms minimum stress headroom, not robust latency or Aegis improvement evidence.",
@@ -14964,5 +14964,114 @@
     ],
     "evidenceStatus": "verified",
     "notes": "Verified means replayed observations only. Baseline red is bound by EXP-93-RERUN-2026-12-25 and by receipts.json runnerBaselineRuns; it is not erased. Runner run 51828497262 (AMD EPYC 7763; baseline runner runs were on EPYC 9V45/9V74). After the fix the corpus exercises only the skip path. Aegis verdict change for strings above the bound: allow->ask and deny->ask when the only match was inside the oversize string; never deny/ask->allow. No holdout, no threshold change, no production or latency-safety claim."
+  },
+  {
+    "id": "EXP-121",
+    "claim": "Real Aegis Markdown accepts mismatched episode rosters at baseline (0/14 rejection); candidate rejects14/14 while preserving7/7 controls, twice each.",
+    "experiment": "experiments/121-checkpoint-roster-integrity",
+    "spec": "specs/127-checkpoint-roster-integrity.md",
+    "runIds": [
+      "cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095",
+      "cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363",
+      "cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817",
+      "cri-1798702549223-29078021-c274-4619-a757-cae655991df6"
+    ],
+    "tracePaths": [
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095.jsonl",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363.jsonl",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817.jsonl",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549223-29078021-c274-4619-a757-cae655991df6.jsonl"
+    ],
+    "scoreFields": [
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095.jsonl#last.rejectionAccuracy",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095.jsonl#last.controlAccuracy",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095.jsonl#last.inputIntegrity",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095.jsonl#last.unexpectedExceptions",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363.jsonl#last.rejectionAccuracy",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363.jsonl#last.controlAccuracy",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363.jsonl#last.inputIntegrity",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363.jsonl#last.unexpectedExceptions",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817.jsonl#last.rejectionAccuracy",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817.jsonl#last.controlAccuracy",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817.jsonl#last.inputIntegrity",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817.jsonl#last.unexpectedExceptions",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549223-29078021-c274-4619-a757-cae655991df6.jsonl#last.rejectionAccuracy",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549223-29078021-c274-4619-a757-cae655991df6.jsonl#last.controlAccuracy",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549223-29078021-c274-4619-a757-cae655991df6.jsonl#last.inputIntegrity",
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549223-29078021-c274-4619-a757-cae655991df6.jsonl#last.unexpectedExceptions"
+    ],
+    "expectedValues": {
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095.jsonl#last.rejectionAccuracy": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477534-70c2a706-2b12-4896-8389-1f880fc14095.jsonl#last.unexpectedExceptions": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363.jsonl#last.rejectionAccuracy": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702477694-e085d5e2-7597-44ad-8fd8-87f600fff363.jsonl#last.unexpectedExceptions": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817.jsonl#last.rejectionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549040-5e77b9f3-0fc5-440b-8128-09481f062817.jsonl#last.unexpectedExceptions": {
+        "equals": 0,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549223-29078021-c274-4619-a757-cae655991df6.jsonl#last.rejectionAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549223-29078021-c274-4619-a757-cae655991df6.jsonl#last.controlAccuracy": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549223-29078021-c274-4619-a757-cae655991df6.jsonl#last.inputIntegrity": {
+        "equals": 1,
+        "tolerance": 0
+      },
+      "experiments/121-checkpoint-roster-integrity/runs/cri-1798702549223-29078021-c274-4619-a757-cae655991df6.jsonl#last.unexpectedExceptions": {
+        "equals": 0,
+        "tolerance": 0
+      }
+    },
+    "reproductionCommand": "node experiments/121-checkpoint-roster-integrity/verify.mjs",
+    "stackRecommendation": "Validate shared ordered episode rosters before comparing configurations.",
+    "stackReposAndPRs": [
+      "https://github.com/heybeaux/aegis/pull/124"
+    ],
+    "evidenceStatus": "verified",
+    "notes": "Synthetic export-boundary evidence; no predictor claim. Full receipts independently rescored; red preserved."
   }
 ]
