@@ -2122,3 +2122,10 @@ Receipts now bind before and after: `node experiments/93-large-literal-scan/veri
 re-validates local null x2 and runner red x2 on `8791d989`, local green x2 and runner green
 x1 on `fdb7baec`. Only the verifier's command-line block changed; `validate()` and the 28
 tamper cases are unchanged. The workflow pins `fdb7baec`, the head of heybeaux/aegis#119.
+
+
+### Exp122 — Duplicate checkpoint identity
+
+Synthetic duplicate checkpoint identity: baseline rejects 0/8; candidate rejects 8/8; controls 8/8 both. Two runs each. No predictor efficacy claim. Baseline aac4ecde61869059155b22596e6d41d8abe1fea6; candidate 645aa3d81d35c3570390c221aa461c5897e39e53. Pre-registration f955c3c precedes harness f5ef8db and all runs. Distinct from cross-config roster mismatch: every configuration here has the same roster. Unsampled duplicate identities are checked too. JSON sequence export is out of scope. Full receipts in experiments/122-duplicate-checkpoint-identity/runs; rescore with verify-receipts.mjs. Local report tests 17/17; release and CI gates recorded in nightly ledger.
+
+Aegis PR: https://github.com/heybeaux/aegis/pull/125. Local release:check passed (including 58/58 evidence gates); SwarmLab verify:evidence passed 103 claims,266 traces,2436 assertions. Regression checks are not novel evidence.
