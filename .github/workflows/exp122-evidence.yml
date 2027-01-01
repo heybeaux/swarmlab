@@ -1,0 +1,31 @@
+name: exp122-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/122-duplicate-checkpoint-identity/verify-receipts.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: 645aa3d81d35c3570390c221aa461c5897e39e53
+          path: .aegis-exp122
+      - working-directory: .aegis-exp122
+        run: pnpm install --frozen-lockfile && pnpm --filter @heybeaux/aegis-bench... build
+      - run: AEGIS_REPO="$GITHUB_WORKSPACE/.aegis-exp122" node experiments/122-duplicate-checkpoint-identity/main.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp122-fresh-evidence
+          path: experiments/122-duplicate-checkpoint-identity/runs/
