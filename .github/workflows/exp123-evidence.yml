@@ -1,0 +1,38 @@
+name: exp123-evidence
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  replay-and-real-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.9.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/123-duplicate-config-labels/main.mjs --verify
+      - uses: actions/checkout@v4
+        with:
+          repository: heybeaux/aegis
+          ref: cf109137a3f3f8019453857a21edf623ffcb65cc
+          path: .aegis-exp123
+      - name: Build pinned real package
+        working-directory: .aegis-exp123
+        run: pnpm install --frozen-lockfile && pnpm build
+      - name: Repeat frozen experiment
+        env:
+          AEGIS_REPO: ${{ github.workspace }}/.aegis-exp123
+        run: |
+          node experiments/123-duplicate-config-labels/main.mjs
+          node experiments/123-duplicate-config-labels/main.mjs
+          node experiments/123-duplicate-config-labels/main.mjs --verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exp123-receipts
+          path: experiments/123-duplicate-config-labels/runs/
