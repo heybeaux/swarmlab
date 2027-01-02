@@ -3269,3 +3269,17 @@ Receipts now bind before and after: `node experiments/93-large-literal-scan/veri
 re-validates local null x2 and runner red x2 on `8791d989`, local green x2 and runner green
 x1 on `fdb7baec`. Only the verifier's command-line block changed; `validate()` and the 28
 tamper cases are unchanged. The workflow pins `fdb7baec`, the head of heybeaux/aegis#119.
+
+
+## Exp123 — Duplicate configuration labels (2027-01-01)
+
+Pre-registration 2bd71cd froze two seeds, 12 hazards and 8 controls before implementation.
+Real Aegis aac4ecde accepted all 12 duplicate-label hazards twice (rejectionAccuracy 0),
+while all controls passed. Aegis cf109137 rejects all 12 twice (rejectionAccuracy 1),
+with controlAccuracy/inputIntegrity 1 and unexpectedExceptions 0 throughout.
+The general fix validates unique configuration labels independently within each Markdown
+axis. Shared labels across axes are valid; JSON arrays remain lossless and unchanged.
+Full inputs, Markdown/errors, source/artifact/harness hashes and run IDs are committed in
+experiments/123-duplicate-config-labels/runs; rescore with main.mjs --verify.
+This establishes report identity integrity for the enumerated corpus, not predictor efficacy,
+production validity, or a held-out generalization result. No threshold tuning.

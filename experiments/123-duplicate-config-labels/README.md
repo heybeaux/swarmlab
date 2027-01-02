@@ -10,3 +10,17 @@ Run twice baseline and twice after warranted fix, exact command from SwarmLab:
 AEGIS_REPO=/Users/beauxwalton/projects/worktrees/aegis-2027-01-01-exp123 node experiments/123-duplicate-config-labels/main.mjs
 Build real Aegis first: npx --yes pnpm@10.9.0 build (after frozen install).
 Record full inputs/outputs/errors, run IDs, commit and source/artifact/harness SHA256s. If null do not patch. If red add general per-axis uniqueness validation before Markdown rendering with focused regressions, rerun unchanged corpus. Then npm run verify:evidence, focused tests and pnpm run release:check. .acr changes not expected. CI/clean mergeability required before merge.
+
+
+## Exp123 — Duplicate configuration labels (2027-01-01)
+
+Pre-registration 2bd71cd froze two seeds, 12 hazards and 8 controls before implementation.
+Real Aegis aac4ecde accepted all 12 duplicate-label hazards twice (rejectionAccuracy 0),
+while all controls passed. Aegis cf109137 rejects all 12 twice (rejectionAccuracy 1),
+with controlAccuracy/inputIntegrity 1 and unexpectedExceptions 0 throughout.
+The general fix validates unique configuration labels independently within each Markdown
+axis. Shared labels across axes are valid; JSON arrays remain lossless and unchanged.
+Full inputs, Markdown/errors, source/artifact/harness hashes and run IDs are committed in
+experiments/123-duplicate-config-labels/runs; rescore with main.mjs --verify.
+This establishes report identity integrity for the enumerated corpus, not predictor efficacy,
+production validity, or a held-out generalization result. No threshold tuning.
